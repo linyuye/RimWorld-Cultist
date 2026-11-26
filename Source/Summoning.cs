@@ -495,6 +495,17 @@ public sealed partial class Campaign
     internal IReadOnlyList<DreamInfluence> ActiveLeaderInfluences =>
         LeaderDream?.Influences ?? (IReadOnlyList<DreamInfluence>)System.Array.Empty<DreamInfluence>();
 
+    internal AncientLanguageDef SpiritLessonLanguage(Pawn student, Pawn spirit)
+    {
+        if (student is not { Spawned: true, IsColonistPlayerControlled: true } || student != Leader || !IsMember(student)
+            || spirit is not { Spawned: true, Dead: false, Downed: false }
+            || spirit.Map != student.Map || spirit.Faction != Faction.OfPlayer || spirit.InMentalState)
+            return null;
+        AncientLanguageDef language = activeSummons.FirstOrDefault(record => record.Spirit == spirit
+            && !record.Hostile && record.ExpiresTick > Find.TickManager.TicksGame)?.Def?.taughtLanguage;
+        return KnowsLanguage(student, language) ? null : language;
+    }
+
     internal static void PlayCultistSound(string soundDefName)
     {
         if (DefDatabase<SoundDef>.GetNamedSilentFail(soundDefName) is { } sound)
@@ -577,11 +588,17 @@ public sealed class SummonWindow : Window
             Widgets.Label(new Rect(inner.x, inner.y, inner.width, row.LabelHeight), row.Label);
             float buttonY = inner.y + row.LabelHeight + 4f;
 
-            if (!rec.Hostile && rec.Def?.taughtLanguage != null && !campaign.KnowsLanguage(summoner, rec.Def.taughtLanguage))
+            if (campaign.SpiritLessonLanguage(summoner, rec.Spirit) is { } language)
             {
+                bool reachable = summoner.CanReserveAndReach(rec.Spirit, PathEndMode.Touch, Danger.Some);
                 if (Widgets.ButtonText(new Rect(inner.x, buttonY, inner.width * 0.74f, 26f),
-                        "Cultist.Summon.LearnLang".Translate(rec.Def.taughtLanguage.LabelCap)))
-                    campaign.GrantLanguage(summoner, rec.Def.taughtLanguage);
+                        "Cultist.Summon.LearnLang".Translate(language.LabelCap), active: reachable)
+                    && summoner.jobs.TryTakeOrderedJob(
+                        JobMaker.MakeJob(CultistDefs.Cultist_LearnSpiritLanguage, rec.Spirit), JobTag.Misc))
+                {
+                    Close();
+                    break;
+                }
             }
             if (!rec.Hostile && Widgets.ButtonText(new Rect(inner.x + inner.width * 0.76f, buttonY, inner.width * 0.24f, 26f),
                     "Cultist.Summon.Dismiss".Translate()))
@@ -835,8 +852,16 @@ public sealed class SummonWindow : Window
         {
             if (Widgets.ButtonText(btnRect, "Cultist.Summon.Button".Translate()))
             {
-                if (campaign.TrySummonSpiritWithRite(summoner, altar, selectedSpirit, selectedRite,
-                        selectedLore, selectedTool, selectedInfluence, selectedAssistant, selectedSacrifice))
+                var order = new AltarRiteOrder(selectedInfluence)
+                {
+                    Spirit = selectedSpirit,
+                    Rite = selectedRite,
+                    Sacrifice = selectedSacrifice,
+                    SacrificeSelected = selectedSacrifice != null
+                };
+                Thing[] books = selectedLore == null ? null : new[] { selectedLore };
+                if (AltarComp.OrderRite(summoner, altar, AltarAction.Summon, books,
+                        selectedTool, selectedAssistant, order))
                     Close();
             }
         }

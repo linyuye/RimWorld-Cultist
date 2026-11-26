@@ -152,7 +152,7 @@ public sealed class ScarConsecrationWindow : Window
             if (Widgets.ButtonText(new Rect(inner.x + inner.width * 0.64f, inner.y, inner.width * 0.36f, 32f),
                     "Cultist.Scar.ConsecrateBtn".Translate(aspectName)))
             {
-                if (campaign.TryConsecrateScar(target, infl, altar))
+                if (AltarComp.OrderRite(target, altar, AltarAction.ConsecrateScar, details: new AltarRiteOrder(infl)))
                 {
                     Close();
                     break;

@@ -6,7 +6,11 @@ using Verse.AI;
 
 namespace Cultist;
 
-public enum AltarAction { Succeed, Promote, Mark, Vigil, Expedition, RelieveMemory, RelieveFear, RelieveComfort, AnswerInquiry, SignWitness }
+public enum AltarAction
+{
+    Succeed, Promote, Mark, Vigil, Expedition, RelieveMemory, RelieveFear, RelieveComfort, AnswerInquiry, SignWitness,
+    CalmWeather, GuardianAvatar, GuardianBlessing, ApostleGreatWork, KnockVictory, ConsecrateScar, Summon
+}
 
 public sealed class AltarProperties : CompProperties
 {
@@ -37,8 +41,7 @@ public sealed class AltarComp : ThingComp
             yield return new FloatMenuOption("Cultist.Altar.ConsecrateScar".Translate(),
                 () => Find.WindowStack.Add(new ScarConsecrationWindow(campaign, pawn, parent)));
         if (campaign.CanCalmThresholdWeather(pawn))
-            yield return new FloatMenuOption("Cultist.Altar.CalmWeather".Translate(),
-                () => campaign.CalmThresholdWeather(pawn, parent));
+            yield return Option(pawn, AltarAction.CalmWeather);
         if (campaign.CanRefoundSociety)
             yield return new FloatMenuOption("Cultist.Altar.SpawnRefoundJournal".Translate(),
                 () => campaign.SpawnRefoundJournal(pawn, parent));
@@ -46,10 +49,10 @@ public sealed class AltarComp : ThingComp
         {
             if (campaign.CanInvokeGuardianBoon)
             {
-                yield return new FloatMenuOption("Cultist.Altar.GuardianAvatar".Translate(campaign.GuardianNameTitle),
-                    () => campaign.InvokeGuardianNameAvatar(pawn, parent));
-                yield return new FloatMenuOption("Cultist.Altar.GuardianBlessing".Translate(campaign.GuardianNameTitle),
-                    () => campaign.InvokeGuardianNameBlessing(pawn, parent));
+                yield return Option(pawn, AltarAction.GuardianAvatar,
+                    label: "Cultist.Altar.GuardianAvatar".Translate(campaign.GuardianNameTitle));
+                yield return Option(pawn, AltarAction.GuardianBlessing,
+                    label: "Cultist.Altar.GuardianBlessing".Translate(campaign.GuardianNameTitle));
             }
             else
             {
@@ -59,14 +62,7 @@ public sealed class AltarComp : ThingComp
         if (!campaign.CanLeadRite(pawn))
             yield break;
         if (campaign.CurrentApostleStage == ApostleStage.Active && !campaign.ApostleVigilInProgress)
-        {
-            TaggedString apReq = campaign.ApostleGreatWorkRequirement(pawn, parent);
-            if (!apReq.NullOrEmpty())
-                yield return new FloatMenuOption("Cultist.Altar.ApostleGreatWork".Translate() + ": " + apReq, null);
-            else
-                yield return new FloatMenuOption("Cultist.Altar.ApostleGreatWork".Translate(),
-                    () => campaign.BeginApostleGreatWork(pawn, parent));
-        }
+            yield return Option(pawn, AltarAction.ApostleGreatWork, campaign.ApostleGreatWorkRequirement(pawn, parent));
         if (campaign.CanAnswerInquiry(pawn))
             yield return Option(pawn, AltarAction.AnswerInquiry);
         yield return new FloatMenuOption("Cultist.Altar.Summon".Translate(),
@@ -80,14 +76,7 @@ public sealed class AltarComp : ThingComp
             yield return new FloatMenuOption("Cultist.Altar.RivalFortress".Translate(),
                 () => campaign.OpenRivalStage4Dialog(pawn.Map));
         if (campaign.ChurchAspect == Aspect.Knock && !campaign.Completed)
-        {
-            TaggedString req = campaign.KnockVictoryRequirement();
-            if (!req.NullOrEmpty())
-                yield return new FloatMenuOption("Cultist.Altar.KnockVictory".Translate() + ": " + req, null);
-            else
-                yield return new FloatMenuOption("Cultist.Altar.KnockVictory".Translate(),
-                    () => campaign.TriggerKnockSevenScarsVictory(pawn, parent));
-        }
+            yield return Option(pawn, AltarAction.KnockVictory, campaign.KnockVictoryRequirement());
 
         if (campaign.Marks is >= 3 and < 5)
             yield return Option(pawn, AltarAction.Expedition, campaign.ExpeditionRequirement(pawn));
@@ -97,10 +86,10 @@ public sealed class AltarComp : ThingComp
             yield return Option(pawn, AltarAction.Vigil, campaign.VigilRequirement(parent));
     }
 
-    private FloatMenuOption Option(Pawn pawn, AltarAction action, TaggedString why = default)
+    private FloatMenuOption Option(Pawn pawn, AltarAction action, TaggedString why = default, TaggedString label = default)
     {
         Campaign campaign = Campaign.Current;
-        TaggedString title = ("Cultist.Altar." + action).Translate();
+        TaggedString title = label.NullOrEmpty() ? ("Cultist.Altar." + action).Translate() : label;
         if (!why.NullOrEmpty())
             return new FloatMenuOption(title + ": " + why, null);
         if (!pawn.CanReserveAndReach(parent, PathEndMode.Touch, Danger.Some))
@@ -114,7 +103,7 @@ public sealed class AltarComp : ThingComp
             return new FloatMenuOption(title + ": " + "Cultist.NeedRiteBooks".Translate(count, Campaign.RiteRadius), null);
         if (action == AltarAction.Vigil)
             return new FloatMenuOption(title, () => ChooseVigilInputs(pawn, books));
-        return new FloatMenuOption(title, () => OrderRite(pawn, action, books.Take(count)));
+        return new FloatMenuOption(title, () => OrderRite(pawn, parent, action, books.Take(count)));
     }
 
     private void ChooseVigilInputs(Pawn pawn, IEnumerable<Thing> books)
@@ -145,24 +134,39 @@ public sealed class AltarComp : ThingComp
         var helpers = parent.Map.mapPawns.FreeColonistsSpawned
             .Where(other => campaign.IsVigilAssistant(pawn, parent, other, near: true))
             .Select(helper => new FloatMenuOption("Cultist.ChooseRiteAssistant".Translate(helper.LabelShortCap),
-                () => OrderRite(pawn, AltarAction.Vigil, new[] { book }, tool, helper))).ToList();
+                () => OrderRite(pawn, parent, AltarAction.Vigil, new[] { book }, tool, helper))).ToList();
         if (helpers.Count == 0)
             Messages.Message("Cultist.NeedRiteAssistant".Translate(Campaign.RiteRadius), parent, MessageTypeDefOf.RejectInput);
         else
             Find.WindowStack.Add(new FloatMenu(helpers));
     }
 
-    private void OrderRite(Pawn pawn, AltarAction action, IEnumerable<Thing> books,
-        Thing tool = null, Pawn helper = null)
+    internal static bool OrderRite(Pawn pawn, Thing altar, AltarAction action, IEnumerable<Thing> books = null,
+        Thing tool = null, Pawn helper = null, AltarRiteOrder details = null)
     {
-        Job job = JobMaker.MakeJob(CultistDefs.Cultist_AltarRite, parent);
+        if (Campaign.Current is not { } campaign || !pawn.IsColonistPlayerControlled
+            || pawn.Drafted || pawn.Downed || altar is not { Spawned: true }
+            || pawn.Map != altar.Map || !pawn.CanReserveAndReach(altar, PathEndMode.Touch, Danger.Some))
+        {
+            Messages.Message("Cultist.Unreachable".Translate(altar?.LabelCap ?? TaggedString.Empty),
+                MessageTypeDefOf.RejectInput);
+            return false;
+        }
+        Job job = JobMaker.MakeJob(CultistDefs.Cultist_AltarRite, altar);
         job.count = (int)action;
-        job.targetQueueB = books.Select(book => new LocalTargetInfo(book)).ToList();
+        job.targetQueueB = books?.Select(book => new LocalTargetInfo(book)).ToList();
         if (tool != null)
             job.targetB = tool;
         if (helper != null)
             job.targetC = helper;
-        pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+        int jobId = job.loadID;
+        if (details != null)
+            campaign.TrackAltarRiteOrder(jobId, pawn, details);
+        if (pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc))
+            return true;
+        if (details != null)
+            campaign.DiscardAltarRiteOrder(jobId);
+        return false;
     }
 
     public override string CompInspectStringExtra()
@@ -198,10 +202,12 @@ public sealed class AltarRiteJob : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => pawn.Drafted || pawn.Downed || Campaign.Current?.IsMember(pawn) != true);
+        this.FailOn(() => pawn.Drafted || pawn.Downed || job.targetA.Thing.IsForbidden(pawn)
+            || Campaign.Current?.IsMember(pawn) != true);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         int riteTicks = Campaign.EvaluateHqTraits(job.targetA.Thing).HasFlag(HqTrait.Sanctuary) ? 210 : 300;
-        yield return Toils_General.Wait(riteTicks).WithProgressBarToilDelay(TargetIndex.A);
+        yield return Toils_General.Wait(riteTicks).WithProgressBarToilDelay(TargetIndex.A)
+            .FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch);
         yield return Toils_General.Do(() =>
         {
             if (Campaign.Current is not { } campaign)
@@ -227,6 +233,18 @@ public sealed class AltarRiteJob : JobDriver
                 case AltarAction.RelieveFear:
                 case AltarAction.RelieveComfort: campaign.Relieve(pawn, (AltarAction)job.count); break;
                 case AltarAction.Vigil: campaign.BeginVigil(pawn, site, books[0], job.targetB.Thing, job.targetC.Thing as Pawn); break;
+                case AltarAction.CalmWeather: campaign.CalmThresholdWeather(pawn, site); break;
+                case AltarAction.GuardianAvatar: campaign.InvokeGuardianNameAvatar(pawn, site); break;
+                case AltarAction.GuardianBlessing: campaign.InvokeGuardianNameBlessing(pawn, site); break;
+                case AltarAction.ApostleGreatWork: campaign.BeginApostleGreatWork(pawn, site); break;
+                case AltarAction.KnockVictory:
+                    if (campaign.CanLeadRite(pawn))
+                        campaign.TriggerKnockSevenScarsVictory(pawn, site);
+                    break;
+                case AltarAction.ConsecrateScar:
+                case AltarAction.Summon:
+                    campaign.FinishAltarRiteOrder(job, pawn, site, books.FirstOrDefault());
+                    break;
             }
         });
     }

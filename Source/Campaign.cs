@@ -22,6 +22,7 @@ public static class CultistDefs
     public static JobDef Cultist_ReadJournal;
     public static JobDef Cultist_EnterDream;
     public static JobDef Cultist_AltarRite;
+    public static JobDef Cultist_LearnSpiritLanguage;
     public static JobDef Cultist_DiscussDoctrine;
 
     static CultistDefs() => DefOfHelper.EnsureInitializedInCtor(typeof(CultistDefs));
@@ -93,6 +94,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
         ExposeApostleLegacy();
         ExposeVaultSites();
         ExposeRites();
+        ExposeAltarRiteOrders();
         ExposeBureauCounterOffensive();
         ExposeDailyOccultEvents();
         ExposeOccultBounties();
@@ -134,6 +136,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
         TickExaltedTraits(now);
         TickApostleLegacy(now);
         TickDailyOccultEvents(now);
+        PruneAltarRiteOrders();
         TickRivalLongArc(now);
         TickPostOffice(now);
         DeliverLore();

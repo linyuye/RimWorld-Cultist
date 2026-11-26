@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace Cultist;
 
@@ -39,16 +40,25 @@ public sealed class AncientCodexComp : ThingComp
             yield break;
         }
 
-        yield return new FloatMenuOption(
-            "Cultist.TranslateCodex".Translate(Props.requiredLanguage.LabelCap),
-            () => TranslateNow(pawn));
+        TaggedString label = "Cultist.TranslateCodex".Translate(Props.requiredLanguage.LabelCap);
+        if (!pawn.CanReserveAndReach(parent, PathEndMode.Touch, Danger.Some))
+        {
+            yield return new FloatMenuOption("Cultist.Unreachable".Translate(label), null);
+            yield break;
+        }
+        yield return new FloatMenuOption(label, () => pawn.jobs.TryTakeOrderedJob(
+            JobMaker.MakeJob(CultistDefs.Cultist_ReadJournal, parent), JobTag.Misc));
     }
 
-    private void TranslateNow(Pawn pawn)
+    internal bool CanTranslate(Pawn pawn, Campaign campaign) =>
+        parent.Spawned && parent.Map == pawn.Map && pawn.IsColonistPlayerControlled
+        && campaign.IsMember(pawn) && campaign.KnowsLanguage(pawn, Props.requiredLanguage);
+
+    internal void FinishTranslation(Pawn pawn, Campaign campaign)
     {
-        if (parent.Destroyed || pawn.Map == null)
+        if (!CanTranslate(pawn, campaign))
             return;
-        ThingDef rewardDef = Props.rewardLoreDef ?? Campaign.Current?.ActivePath.tier1LoreDef;
+        ThingDef rewardDef = Props.rewardLoreDef ?? campaign.ActivePath.tier1LoreDef;
         if (rewardDef != null)
         {
             Thing lore = ThingMaker.MakeThing(rewardDef);

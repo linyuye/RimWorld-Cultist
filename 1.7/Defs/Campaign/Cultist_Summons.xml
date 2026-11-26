@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <JobDef>
+    <defName>Cultist_LearnSpiritLanguage</defName>
+    <driverClass>Cultist.CultistInteractionJob</driverClass>
+    <reportString>studying a language with TargetA.</reportString>
+  </JobDef>
+  <JobDef>
     <defName>Cultist_PacifySpirit</defName>
     <driverClass>Cultist.PacifySpiritJobDriver</driverClass>
     <reportString>pacifying TargetA.</reportString>

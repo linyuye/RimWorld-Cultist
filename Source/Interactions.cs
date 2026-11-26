@@ -157,14 +157,27 @@ public sealed class CultistInteractionJob : JobDriver
         }
 
         this.FailOn(() => job.targetA.Thing.IsForbidden(pawn));
+        bool isSpiritLesson = job.def == CultistDefs.Cultist_LearnSpiritLanguage;
+        if (isSpiritLesson)
+            this.FailOn(() => pawn.Drafted || pawn.Downed
+                || Campaign.Current?.SpiritLessonLanguage(pawn, job.targetA.Thing as Pawn) == null);
+        this.FailOn(() => job.targetA.Thing.TryGetComp<AncientCodexComp>() is { } codex
+            && (pawn.Drafted || pawn.Downed || Campaign.Current is not { } campaign
+                || !codex.CanTranslate(pawn, campaign)));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-        int studyTicks = Campaign.CalculateStudyTicks(pawn, job.targetA.Thing, 600);
-        yield return Toils_General.Wait(studyTicks).WithProgressBarToilDelay(TargetIndex.A);
+        bool isAncient = isSpiritLesson || job.targetA.Thing.TryGetComp<AncientCodexComp>() != null;
+        int studyTicks = Campaign.CalculateStudyTicks(pawn, job.targetA.Thing, 600, isAncient);
+        yield return Toils_General.Wait(studyTicks).WithProgressBarToilDelay(TargetIndex.A)
+            .FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch);
         yield return Toils_General.Do(() =>
         {
             if (Campaign.Current is not { } campaign)
                 return;
-            if (job.targetA.Thing.TryGetComp<CultistInteraction>() is { IsStudyMaterial: true } interaction)
+            if (isSpiritLesson)
+                campaign.GrantLanguage(pawn, campaign.SpiritLessonLanguage(pawn, job.targetA.Thing as Pawn));
+            else if (job.targetA.Thing.TryGetComp<AncientCodexComp>() is { } codex)
+                codex.FinishTranslation(pawn, campaign);
+            else if (job.targetA.Thing.TryGetComp<CultistInteraction>() is { IsStudyMaterial: true } interaction)
             {
                 interaction.Study(pawn, campaign);
                 Campaign.ApplyLibraryStudyBonus(pawn, job.targetA.Thing);
