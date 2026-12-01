@@ -47,12 +47,14 @@ public sealed partial class Campaign : GameComponent, IThingHolder
     public override void LoadedGame()
     {
         base.LoadedGame();
+        EnsureChurchFactions();
         EnsureWorldFactionsWithSettlements(notifyIfAdded: true);
     }
 
     public override void StartedNewGame()
     {
         base.StartedNewGame();
+        EnsureChurchFactions();
         EnsureWorldFactionsWithSettlements(notifyIfAdded: false);
     }
 
@@ -286,6 +288,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
             path.churchNameKey.Translate().ToString(), null, null, false,
             path.churchDescriptionKey.Translate().ToString(), true));
         Find.IdeoManager.Add(church);
+        BindChurchToFaction(path);
         EnsurePathDoctrine();
         leader.ideo.SetIdeo(church);
         SyncLeaderIdeoRole();

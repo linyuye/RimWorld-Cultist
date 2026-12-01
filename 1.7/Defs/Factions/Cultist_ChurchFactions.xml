@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FactionDef Name="Cultist_ChurchFactionBase" ParentName="FactionBase" Abstract="True">
+    <hidden>true</hidden>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <humanlikeFaction>false</humanlikeFaction>
+    <techLevel>Industrial</techLevel>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <canMakeRandomly>false</canMakeRandomly>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <raidsForbidden>true</raidsForbidden>
+    <canGenerateQuestSites>false</canGenerateQuestSites>
+    <canRequestTraders>false</canRequestTraders>
+    <canRequestMilitaryAid>false</canRequestMilitaryAid>
+    <canRequestOrbitalTrader>false</canRequestOrbitalTrader>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <factionIconPath>World/WorldObjects/Expanding/Town</factionIconPath>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_Lantern</defName>
+    <label>Mirror of Glory</label>
+    <fixedName>Mirror of Glory</fixedName>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_Forge</defName>
+    <label>Unflinching Order</label>
+    <fixedName>Unflinching Order</fixedName>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_Grail</defName>
+    <label>Order of the Bloody Cup</label>
+    <fixedName>Order of the Bloody Cup</fixedName>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_Edge</defName>
+    <label>Church of the Bright Edge</label>
+    <fixedName>Church of the Bright Edge</fixedName>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_Winter</defName>
+    <label>Children of Silence</label>
+    <fixedName>Children of Silence</fixedName>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_Heart</defName>
+    <label>Temple Unceasing</label>
+    <fixedName>Temple Unceasing</fixedName>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_Moth</defName>
+    <label>Wildwood Club</label>
+    <fixedName>Wildwood Club</fixedName>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_Knock</defName>
+    <label>Society of the Holy Wound</label>
+    <fixedName>Society of the Holy Wound</fixedName>
+  </FactionDef>
+
+  <FactionDef ParentName="Cultist_ChurchFactionBase">
+    <defName>Cultist_ChurchFaction_SecretHistories</defName>
+    <label>Society of St Hydra</label>
+    <fixedName>Society of St Hydra</fixedName>
+  </FactionDef>
+</Defs>

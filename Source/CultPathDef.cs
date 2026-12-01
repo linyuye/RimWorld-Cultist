@@ -12,6 +12,7 @@ public sealed class CultPathDef : Def
     public string churchNameKey = "Cultist.ChurchName";
     public string churchDescriptionKey = "Cultist.ChurchDescription";
     public MemeDef memeDef;
+    public FactionDef churchFaction;
     public List<PreceptDef> lockedPrecepts = new();
     public IdeoIconDef iconDef;
     public ColorDef colorDef;
