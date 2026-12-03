@@ -12,16 +12,14 @@ SOURCE = Path(__file__).resolve().parent
 WORKSHOP = "https://steamcommunity.com/sharedfiles/filedetails/?id=3845153052"
 GITHUB = "https://github.com/linyuye/RimWorld-Cultist"
 MAIN = "https://yycoding.cc/"
-LOG = "https://cultist.yycoding.cc/"
+CULTIST = "https://cultist.yycoding.cc/"
+LOG = CULTIST + "updates/"
 TYPES = {"release": "版本", "fix": "修复", "work": "开发", "test": "实测"}
 
 
 def page(title, description, canonical, active, body, script=""):
-    overview = "/cultist/" if active == "overview" else MAIN + "cultist/"
-    log = "/" if active == "log" else LOG
     overview_active = ' aria-current="page"' if active == "overview" else ""
     log_active = ' aria-current="page"' if active == "log" else ""
-    wiki_nav = '\n      <a class="nav-link" href="/wiki/">百科</a>' if active == "log" else ""
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -41,10 +39,11 @@ def page(title, description, canonical, active, body, script=""):
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="shell bar">
-    <a class="brand" href="{overview}"><span class="mark" aria-hidden="true">✦</span>cultist</a>
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">✦</span>cultist</a>
     <nav aria-label="主导航">
-      <a class="nav-link" href="{overview}"{overview_active}>Mod 介绍</a>
-      <a class="nav-link" href="{log}"{log_active}>更新日志</a>{wiki_nav}
+      <a class="nav-link" href="/"{overview_active}>Mod 介绍</a>
+      <a class="nav-link" href="/updates/"{log_active}>更新日志</a>
+      <a class="nav-link" href="/wiki/">百科</a>
     </nav>
   </header>
   <main class="shell" id="main">{body}</main>
@@ -96,7 +95,7 @@ def render_overview():
       </ol>
       <a class="pill" href="{GITHUB}/releases">GitHub Releases</a>
     </section>"""
-    return page("cultist · 环世界密教模拟器 Mod", "Cultist 为 RimWorld 加入密教结社、漫宿、秘传与飞升路线。", MAIN + "cultist/", "overview", body)
+    return page("cultist · 环世界密教模拟器 Mod", "Cultist 为 RimWorld 加入密教结社、漫宿、秘传与飞升路线。", CULTIST, "overview", body)
 
 
 def date_label(day):
@@ -135,7 +134,7 @@ def render_log(entries):
         "cultist · RimWorld Mod",
         "更新日志",
         "按日期查看每次版本更新、玩法改动、修复与实机测试。",
-        "#updates", "浏览更新", MAIN + "cultist/", "Mod 介绍",
+        "#updates", "浏览更新", CULTIST, "Mod 介绍",
     ) + f"""
     <div class="timeline" id="updates">
       <aside class="index"><h2>按日期</h2>{date_links}</aside>

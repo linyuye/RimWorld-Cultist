@@ -16,4 +16,4 @@ npm run preview -- --host 127.0.0.1 --port 4321
 python scripts/import-release.py 'C:\path\to\Cultist-v0.9.7'
 ```
 
-静态产物位于 dist。正式部署时将其内容放在站点的 wiki/ 目录。
+静态产物位于 dist。正式部署时将其内容放在cultist.yycoding.cc 的 wiki/ 目录。
