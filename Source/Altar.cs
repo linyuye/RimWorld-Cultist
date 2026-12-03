@@ -33,8 +33,13 @@ public sealed class AltarComp : ThingComp
             yield return Option(pawn, AltarAction.RelieveMemory);
         if (campaign.CanRelieve(pawn, AltarAction.RelieveFear))
             yield return Option(pawn, AltarAction.RelieveFear);
+        string despairHours = campaign.DespairHoursLeft(pawn);
         if (campaign.CanRelieve(pawn, AltarAction.RelieveComfort))
-            yield return Option(pawn, AltarAction.RelieveComfort);
+            yield return Option(pawn, AltarAction.RelieveComfort, label: despairHours == null
+                ? default : "Cultist.Altar.RelieveComfortCountdown".Translate(despairHours));
+        else if (despairHours != null && campaign.Comfort == 0)
+            yield return Option(pawn, AltarAction.RelieveComfort,
+                "Cultist.Altar.DespairMissingComfort".Translate(despairHours));
         if (campaign.CanSignWitness(pawn))
             yield return Option(pawn, AltarAction.SignWitness);
         if (campaign.CanConsecrateScar(pawn))

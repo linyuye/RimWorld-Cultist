@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Cultist_Mark1.label>第一印：辨认印记</Cultist_Mark1.label>
-  <Cultist_Mark1.description>从漫宿林地带回结社秘传，或向异货商购买勘测抄本。让教徒研读秘传，把一本实体秘传放在祭坛附近，由教主举行第一次刻印仪式。</Cultist_Mark1.description>
+  <Cultist_Mark1.description>从漫宿林地带回结社秘传，或向异货商购买勘测抄本。让教徒研读秘传，并在观测祭坛 8 格内放一本实体秘传。选中现任教主，右键观测祭坛，选择「刻录下一道印记」。「祝圣永久伤疤…」是另一项仪式。</Cultist_Mark1.description>
   <Cultist_Mark2.label>第二印：丈量微光</Cultist_Mark2.label>
   <Cultist_Mark2.description>在研究页完成「光之研习」，再由教主将成果记入祭坛。</Cultist_Mark2.description>
   <Cultist_Mark3.label>第三印：携兆归来</Cultist_Mark3.label>

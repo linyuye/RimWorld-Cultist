@@ -35,9 +35,11 @@
   <Cultist.Altar.RelieveMemory>以追忆平复入迷</Cultist.Altar.RelieveMemory>
   <Cultist.Altar.RelieveFear>以恐惧平复入迷</Cultist.Altar.RelieveFear>
   <Cultist.Altar.RelieveComfort>以安逸缓解恐惧</Cultist.Altar.RelieveComfort>
+  <Cultist.Altar.RelieveComfortCountdown>以安逸缓解恐惧（剩余 {0} 小时）</Cultist.Altar.RelieveComfortCountdown>
   <Cultist.Relieved>{0}的心绪平复了一些。</Cultist.Relieved>
   <Cultist.FearWarning>恐惧正在逼近{0}。</Cultist.FearWarning>
-  <Cultist.DespairCrisis>{0}陷入了绝望。请在六小时内到祭坛使用安逸。</Cultist.DespairCrisis>
+  <Cultist.DespairCrisis>{0}陷入了绝望。选中教主，右键观测祭坛，在「以安逸缓解恐惧」查看剩余时间和缓解办法。</Cultist.DespairCrisis>
+  <Cultist.Altar.DespairMissingComfort>剩余 {0} 小时。缺少安逸，可在漫宿林地的古井寻找「回返的生机」。</Cultist.Altar.DespairMissingComfort>
   <Cultist.Reward.Fear>面对令人不安的倒影</Cultist.Reward.Fear>
   <Cultist.Reward.Comfort>带回片刻安逸</Cultist.Reward.Comfort>
   <Cultist.DarkSeason>长影漫延的时节让教主又添一份恐惧。</Cultist.DarkSeason>

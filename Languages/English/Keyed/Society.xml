@@ -35,9 +35,11 @@
   <Cultist.Altar.RelieveMemory>Recall a waking memory</Cultist.Altar.RelieveMemory>
   <Cultist.Altar.RelieveFear>Dispel fascination with fear</Cultist.Altar.RelieveFear>
   <Cultist.Altar.RelieveComfort>Relieve fear with comfort</Cultist.Altar.RelieveComfort>
+  <Cultist.Altar.RelieveComfortCountdown>Relieve fear with comfort ({0} hours left)</Cultist.Altar.RelieveComfortCountdown>
   <Cultist.Relieved>{0} has steadied their mind.</Cultist.Relieved>
   <Cultist.FearWarning>Fear is closing in on {0}.</Cultist.FearWarning>
-  <Cultist.DespairCrisis>{0} is overwhelmed by despair. Use comfort at an altar within six hours.</Cultist.DespairCrisis>
+  <Cultist.DespairCrisis>{0} is overwhelmed by despair. Select the cult leader and right-click the observatory altar for “Relieve fear with comfort”.</Cultist.DespairCrisis>
+  <Cultist.Altar.DespairMissingComfort>{0} hours left. No comfort. Look for “Returning strength” at the well in the Wood.</Cultist.Altar.DespairMissingComfort>
   <Cultist.Reward.Fear>Face a disturbing reflection</Cultist.Reward.Fear>
   <Cultist.Reward.Comfort>Carry home a moment of comfort</Cultist.Reward.Comfort>
   <Cultist.DarkSeason>A season of long shadows leaves the leader with a new fear.</Cultist.DarkSeason>

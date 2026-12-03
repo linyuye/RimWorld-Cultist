@@ -131,6 +131,15 @@ public sealed partial class Campaign
         };
     }
 
+    internal string DespairHoursLeft(Pawn pawn)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (pawn == leader && LeaderDream is { DespairCrisis: >= 0 } state
+            && state.DespairCrisis >= now && state.Fear.Count >= 3)
+            return HoursLeft(state.DespairCrisis, now);
+        return null;
+    }
+
     public void Relieve(Pawn pawn, AltarAction action)
     {
         if (!CanRelieve(pawn, action))

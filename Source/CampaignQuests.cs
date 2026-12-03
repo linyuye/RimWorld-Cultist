@@ -149,6 +149,12 @@ public sealed partial class Campaign
         OfferJournal();
     }
 
+    private void RefreshFirstMarkQuestDescription()
+    {
+        if (chapterQuestNumber == 1 && chapterQuest?.State == QuestState.Ongoing && ActiveMark is { number: 1 } node)
+            chapterQuest.description = node.description;
+    }
+
     private void SyncChapterQuest()
     {
         if (chapterQuestNumber <= marks && chapterQuest != null)

@@ -47,6 +47,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
     public override void LoadedGame()
     {
         base.LoadedGame();
+        RefreshFirstMarkQuestDescription();
         EnsureChurchFactions();
         EnsureWorldFactionsWithSettlements(notifyIfAdded: true);
     }

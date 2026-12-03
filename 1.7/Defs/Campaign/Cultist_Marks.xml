@@ -3,7 +3,7 @@
   <Cultist.MarkDef>
     <defName>Cultist_Mark1</defName>
     <label>Identify the sign</label>
-    <description>Bring back a lore book from the Wood, or ask an exotic trader for a survey transcript. Have a society member study a book, then place a copy near the altar and have the leader perform the first rite.</description>
+    <description>Bring back lore from the Wood or buy a survey transcript from an exotic trader. Have a cult member study lore and place a lore book within 8 tiles of the observatory altar. Select the current cult leader, right-click the observatory altar, and choose “Record the next mark”. “Consecrate permanent scar…” is a separate rite.</description>
     <number>1</number>
     <books>1</books>
     <readTier>1</readTier>
