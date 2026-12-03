@@ -1,0 +1,65 @@
+---
+import data from '../data/release.json';
+const { kind, lang } = Astro.props;
+const l = lang as 'zh' | 'en';
+const zh = l === 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + (zh ? '' : '/en');
+const image = (row: { image?: string }) => row.image ? import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + row.image : null;
+const link = (type: string, id: string) => base + '/entries/' + type + '/' + id + '/';
+const cell = (name: { zh: string; en: string }) => name[l];
+const labels = { tools: zh ? '仪式器' : 'Ritual tools', lore: zh ? '秘传' : 'Lore' };
+---
+{kind === 'items' && <>
+  <nav class="catalog-nav" aria-label={zh ? '按性相浏览' : 'Browse by Aspect'}>
+    {data.societies.map(({id, aspect}) => <a href={'#lore-' + id}>{cell(aspect)}</a>)}
+  </nav>
+  {data.societies.map(({ id, aspect }) => <section id={'lore-' + id} class="catalog-section">
+    <h2>{cell(aspect)}</h2>
+    <div class="catalog-columns">
+      {(['tools','lore'] as const).map(group => <section>
+        <h3>{labels[group]}</h3>
+        <ul class="catalog-list">
+          {data[group].filter(x => x.aspect.id === aspect.id).sort((a,b) => a.tier - b.tier).map(row => <li>
+            <a href={link(group,row.id)}>{image(row) && <img src={image(row)} alt="" width="28" height="28" loading="lazy" />}
+              <span>{cell(row.name)}</span><small>{zh ? row.tier + ' 阶' : 'Tier ' + row.tier} · {row.points} {zh ? '点' : 'pts'}</small>
+            </a>
+          </li>)}
+        </ul>
+      </section>)}
+    </div>
+  </section>)}
+</>}
+{kind === 'followers' && data.societies.map(({id, aspect}) => {
+  const members = data.followers.filter(row => row.aspect.id === aspect.id);
+  return members.length > 0 && <section class="catalog-section">
+    <h2>{cell(aspect)}</h2>
+    <ul class="catalog-list followers-list">
+      {members.map(row => <li>
+        <a href={link('followers',row.id)}>{image(row) && <img src={image(row)} alt="" width="34" height="34" loading="lazy" />}<span>{cell(row.name)}</span></a>
+      </li>)}
+    </ul>
+  </section>;
+})}
+{kind === 'marks' && <ol class="mark-list">
+  {data.marks.map(row => <li><a href={link('marks',row.id)}>{cell(row.name)}</a><p>{cell(row.description)}</p></li>)}
+</ol>}
+<style>
+.catalog-nav{display:flex;gap:.35rem;flex-wrap:wrap}
+.catalog-nav a{border:1px solid var(--sl-color-gray-5);border-radius:999px;padding:.2rem .66rem;margin:0;text-decoration:none}
+.catalog-nav a:hover{border-color:var(--sl-color-accent)}
+.catalog-section{scroll-margin-top:calc(var(--sl-nav-height) + 1rem);margin-top:1.7rem}
+.catalog-section h2{border-block-start:1px solid var(--sl-color-gray-5);padding-block-start:.8rem}
+.catalog-columns{display:grid;grid-template-columns:1fr 1.5fr;gap:1rem}
+.catalog-columns section,.catalog-columns h3{margin-top:0}
+.catalog-list{padding:0;list-style:none}
+.catalog-list li+li{margin-top:.1rem}
+.catalog-list a{display:flex;align-items:center;gap:.5rem;padding:.3rem .5rem;min-height:36px;border-radius:10px;text-decoration:none;color:var(--sl-color-white)}
+.catalog-list a:hover{background:var(--sl-color-gray-6);color:var(--sl-color-accent-high)}
+.catalog-list img{object-fit:contain;margin:0}
+.catalog-list small{margin-inline-start:auto;color:var(--sl-color-gray-2);white-space:nowrap}
+.followers-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:.4rem}
+.followers-list a{border:1px solid var(--sl-color-gray-5);background:var(--sl-color-gray-7);min-height:48px}
+.mark-list li{padding:.75rem;border-bottom:1px solid var(--sl-color-gray-5)}
+.mark-list p{margin-block-start:.35rem}
+@media(max-width:600px){.catalog-columns{grid-template-columns:1fr}.catalog-list a{padding-inline:.15rem}}
+</style>

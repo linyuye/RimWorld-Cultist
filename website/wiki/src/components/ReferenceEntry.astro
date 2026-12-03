@@ -1,0 +1,119 @@
+---
+import data from '../data/release.json';
+const { kind, id, lang } = Astro.props;
+const l = lang as 'zh' | 'en';
+const zh = l === 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const locale = zh ? base : base + '/en';
+const url = (slug: string) => locale + '/' + slug + '/';
+const index: Record<string, [string, string, string]> = {
+  tools: ['items','物品图鉴','Item catalogue'], lore: ['items','物品图鉴','Item catalogue'],
+  followers: ['followers','具名追随者','Named followers'],
+  spirits: ['rites','仪式与召唤','Rites & summons'],
+  societies: ['societies','九相教会','The nine societies'],
+  pools: ['mansus','漫宿与危机','The Mansus & crises'],
+  marks: ['marks','主线任务','Campaign quests'],
+};
+const group = index[kind];
+const entries = data[kind as keyof typeof index];
+const entry = entries.find(row => row.id === id) as any;
+if (!entry) throw new Error(`Unknown wiki entry: ${kind}/${id}`);
+const local = (text: { zh: string; en: string }) => text[l];
+const tr = (cn: string, en: string) => zh ? cn : en;
+const link = (type: string, slug: string) => url('entries/' + type + '/' + slug);
+const sameAspect = entry.aspect && data.societies.find(row => row.aspect.id === entry.aspect.id);
+const relatedItems = kind === 'tools' || kind === 'lore'
+  ? (entries as typeof data.tools).filter(row => row.aspect.id === entry.aspect.id && row.id !== id)
+  : [];
+const matchingTools = kind === 'societies' ? data.tools.filter(row => row.aspect.id === entry.aspect.id) : [];
+const matchingFollowers = kind === 'societies' ? data.followers.filter(row => row.aspect.id === entry.aspect.id) : [];
+const otherRegions = kind === 'pools' ? data.pools.filter(row => row.gate === entry.gate && row.id !== id) : [];
+const next = kind === 'marks' ? data.marks.find(row => row.number === entry.number + 1) : undefined;
+const previous = kind === 'marks' ? data.marks.find(row => row.number === entry.number - 1) : undefined;
+const portrait = entry.image ?? (kind === 'societies' ? 'art/aspects/' + entry.aspect.id + '.png' : null);
+const bonus = (amount: number) => entry.stat === 'ComfyTemperatureMin' ? '−' + amount + ' °C' : '+' + amount + '%';
+const statNames: Record<string,[string,string]> = {
+  ResearchSpeed: ['研究速度','Research speed'], GeneralLaborSpeed: ['全局工作速度','Global work speed'],
+  SocialImpact: ['社交影响力','Social impact'], MeleeDamageFactor: ['近战伤害','Melee damage'],
+  ComfyTemperatureMin: ['最低舒适温度','Minimum comfortable temperature'],
+  ImmunityGainSpeed: ['免疫获得速度','Immunity gain speed'], MoveSpeed: ['移动速度','Move speed'],
+};
+const riteValues = entry.requirements?.map((r: typeof data.spirits[number]['requirements'][number]) => `${local(r.aspect)} ${r.points}`).join(' + ');
+---
+<nav class="entry-breadcrumb" aria-label={tr('条目路径','Entry path')}>
+  <a href={url('index-of-entries')}>{tr('百科索引','Encyclopedia')}</a>
+  <span aria-hidden="true"> / </span>
+  <a href={url(group[0])}>{group[zh ? 1 : 2]}</a>
+</nav>
+<div class:list={['entry-summary', { 'without-portrait': !portrait }]}>
+  {portrait && <div class="entry-image"><img src={base + '/' + portrait} alt={local(entry.name)} loading="lazy" /></div>}
+  <dl>
+    {sameAspect && <><dt>{tr('性相','Aspect')}</dt><dd><a href={link('societies', sameAspect.id)}>{local(entry.aspect)}</a></dd></>}
+    {kind === 'societies' && <>
+      <dt>{tr('核心教义','Core doctrine')}</dt><dd>{local(entry.doctrine)}</dd>
+      <dt>{statNames[entry.stat][zh ? 0 : 1]}</dt><dd>{bonus(entry.bonus)}</dd>
+      <dt>{tr('长生者传承后的成员加成','Member bonus after the Long legacy')}</dt><dd>{bonus(entry.legacyBonus)}</dd>
+    </>}
+    {(kind === 'tools' || kind === 'lore') && <>
+      <dt>{tr('阶数','Tier')}</dt><dd>{entry.tier}</dd>
+      <dt>{tr('贡献点数','Aspect points')}</dt><dd>{entry.points}</dd>
+      {entry.marketValue && <><dt>{tr('基础市值','Base market value')}</dt><dd>{entry.marketValue}</dd></>}
+    </>}
+    {kind === 'followers' && <>
+      <dt>{tr('性别','Gender')}</dt><dd>{entry.gender === 'Female' ? tr('女','Female') : entry.gender === 'Male' ? tr('男','Male') : tr('随机','Random')}</dd>
+      <dt>{tr('门徒称呼','Disciple title')}</dt><dd>{local(entry.disciple)}</dd>
+      <dt>{tr('崇高称呼','Exalted title')}</dt><dd>{local(entry.exalted)}</dd>
+    </>}
+    {kind === 'spirits' && <>
+      <dt>{tr('性相阈值','Aspect thresholds')}</dt><dd>{riteValues}</dd>
+      <dt>{tr('基础持续时间','Base duration')}</dt><dd>{entry.days} {tr('天','days')}</dd>
+      <dt>{tr('基础反噬','Base backlash')}</dt><dd>{entry.backlash}%</dd>
+      {entry.language && <><dt>{tr('可教授','Teaches')}</dt><dd>{local(entry.language)}</dd></>}
+    </>}
+    {kind === 'pools' && <>
+      <dt>{tr('入口','Gate')}</dt><dd><a href={url('mansus')}>{local(data.gates[entry.gate])}</a></dd>
+      <dt>{tr('解锁条件','Unlock')}</dt><dd>{entry.gate === 0 ? tr('创立教会','Found the society') : <a href={link('marks','mark-' + entry.gate)}>{tr('完成第 ' + entry.gate + ' 印', 'Complete Mark ' + entry.gate)}</a>}</dd>
+      <dt>{tr('秘传奖励阶数','Lore reward tier')}</dt><dd>{entry.tier}</dd>
+    </>}
+    {kind === 'marks' && <><dt>{tr('主线印记','Campaign mark')}</dt><dd>{entry.number} / {data.marks.length}</dd></>}
+    <dt>{tr('适用版本','Applies to')}</dt><dd>{data.version}</dd>
+  </dl>
+</div>
+{kind === 'marks' && <p>{local(entry.description)}</p>}
+{kind === 'tools' && <p>{tr('在召唤窗口将它放入仪式器槽，贡献上表的性相点数。当前版本的召唤仪式会保留仪式器。可在秘教遗迹或奥里弗拉姆拍卖中寻找仪式器。', 'Place it in the tool slot to contribute the listed Aspect points. Summoning rites in this version preserve the ritual tool. Look for ritual tools in occult ruins and at Oriflamme auctions.')}</p>}
+{kind === 'lore' && <p>{tr('让教徒研读可推进教会的秘传研读阶数。将实体秘传放进召唤仪式的秘传槽时，按上表提供性相点数，是否消耗取决于所选仪式。', 'Have a member study the book to advance learned lore. A physical copy contributes the listed points when placed in a summoning rite’s lore slot. The chosen rite determines whether the book is consumed.')}</p>}
+{kind === 'followers' && <p>{tr('奥里弗拉姆拍卖有机会提供具名追随者的招募线索，每条线索花费 6 古币。通过拍卖招募的具名追随者以二阶门徒加入。', 'Oriflamme can offer a named follower lead for 6 Spintriae. Named followers recruited through the auction join as rank 2 Disciples.')}</p>}
+{kind === 'spirits' && <p>{tr('在「观测祭坛」的召唤窗口选择该灵体，再按表中顺序检查各项性相是否已满足。实际反噬以仪式窗口为准。', 'Select this spirit in the observatory altar’s summoning window and check each threshold in the order listed. The window shows the actual backlash chance.')}</p>}
+{kind === 'pools' && <section>
+  <h2>{tr('可能抽到的奖励','Possible rewards')}</h2>
+  <ul>{entry.rewards.map((reward: {zh:string;en:string}, i: number) => <li>{local(reward)}</li>)}
+  {entry.unique && <li>{local(entry.unique)} <small>({tr('一次性奖励','one-time reward')})</small></li>}</ul>
+  <p>{tr('每次独立抽取三张候选卡，从中带回一份。候选可以重复。', 'Three candidates are drawn independently. Choose one reward to bring back. Duplicate candidates can appear.')}</p>
+</section>}
+<section class="entry-related">
+  <h2>{tr('相关条目','Related entries')}</h2>
+  <ul>
+    <li><a href={url(group[0])}>{group[zh ? 1 : 2]}</a></li>
+    {(kind === 'tools' || kind === 'lore' || kind === 'spirits') && <li><a href={url('rites')}>{tr('仪式槽位与消耗','Rite slots and costs')}</a></li>}
+    {relatedItems.map(row => <li><a href={link(kind,row.id)}>{local(row.name)}</a></li>)}
+    {matchingTools.map(row => <li><a href={link('tools',row.id)}>{local(row.name)}</a></li>)}
+    {matchingFollowers.map(row => <li><a href={link('followers',row.id)}>{local(row.name)}</a></li>)}
+    {otherRegions.map(row => <li><a href={link('pools',row.id)}>{local(row.name)}</a></li>)}
+    {previous && <li><a href={link('marks',previous.id)}>{local(previous.name)}</a></li>}
+    {next && <li><a href={link('marks',next.id)}>{local(next.name)}</a></li>}
+    {kind === 'societies' && <li><a href={url('items') + '#lore-' + entry.id}>{tr('本相秘传','Lore for this Aspect')}</a></li>}
+  </ul>
+</section>
+<p class="entry-source"><a href={data.release}>{tr('版本依据 · Cultist v0.9.7','Source version · Cultist v0.9.7')}</a></p>
+<style>
+.entry-breadcrumb{color:var(--sl-color-gray-2);font-size:.9rem}
+.entry-summary{display:grid;grid-template-columns:minmax(100px,180px) minmax(0,1fr);gap:1.3rem;align-items:center;border:1px solid var(--sl-color-gray-5);border-radius:20px;background:var(--sl-color-gray-7);padding:1rem}
+.entry-summary.without-portrait{grid-template-columns:1fr}
+.entry-image{display:grid;place-items:center;min-height:140px;background:var(--sl-color-gray-6);border-radius:14px;padding:.75rem}
+.entry-image img{max-height:160px;object-fit:contain;margin:0}
+.entry-summary dl{display:grid;grid-template-columns:minmax(5.5rem,1fr) minmax(6.5rem,1.4fr);gap:.45rem 1rem;margin:0}
+.entry-summary dt,.entry-summary dd{border-block-end:1px solid var(--sl-color-gray-5);padding-block:.35rem;margin:0;line-height:1.35}
+.entry-summary dt,.entry-source{color:var(--sl-color-gray-2)}
+.entry-related ul{columns:2}
+@media(max-width:550px){.entry-summary{grid-template-columns:1fr}.entry-image{min-height:100px}.entry-image img{max-height:108px}.entry-related ul{columns:1}}
+</style>

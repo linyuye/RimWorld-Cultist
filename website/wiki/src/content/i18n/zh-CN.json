@@ -1,0 +1,9 @@
+{
+  "pagefind.clear_search": "清空搜索",
+  "pagefind.search_label": "站内搜索",
+  "pagefind.load_more": "显示更多结果",
+  "pagefind.searching": "正在搜索「[SEARCH_TERM]」",
+  "pagefind.zero_results": "未找到「[SEARCH_TERM]」的相关内容",
+  "pagefind.one_result": "「[SEARCH_TERM]」有 1 条结果",
+  "pagefind.many_results": "「[SEARCH_TERM]」有 [COUNT] 条结果"
+}

@@ -1,0 +1,59 @@
+---
+import data from '../data/release.json';
+import { Icon } from '@astrojs/starlight/components';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const section = zh ? base : base + '/en';
+const pages = zh
+  ? ([['start', '新手指南', '从无光之天手记到第一印。', 'open-book'], ['mansus', '漫宿与危机', '门、区域、影响与安逸。', 'moon'], ['societies', '九相教会', '会名、教义与成员加成。', 'star'], ['rites', '仪式与召唤', '槽位、消耗和灵体阈值。', 'list-format'], ['faq', '常见问题', '祭坛选项、远征与旧档。', 'information']] as const)
+  : ([['start', 'Getting started', 'From the journal to the First Mark.', 'open-book'], ['mansus', 'The Mansus & crises', 'Gates, rewards, influence, and comfort.', 'moon'], ['societies', 'The nine societies', 'Church names, doctrines, and bonuses.', 'star'], ['rites', 'Rites & summons', 'Slots, costs, and spirit thresholds.', 'list-format'], ['faq', 'FAQ', 'Altar actions, expeditions, and saves.', 'information']] as const);
+---
+<section class="atlas-cover" aria-labelledby="atlas-title" style={`--cover:url(${base}/art/hero.webp)`}>
+  <div class="atlas-copy">
+    <p class="atlas-version">RimWorld 1.7 · Cultist {data.version}</p>
+    <h1 id="atlas-title">{zh ? 'Cultist 百科' : 'Cultist Wiki'}</h1>
+    <p>{zh ? '从《无光之天手记》开始，在殖民地创立教会。查阅漫宿诸门、九相教义与召唤仪式。' : 'Found a cult on the Rim. Find your way through the Mansus and look up societies, rites, and summons.'}</p>
+    <div class="atlas-actions">
+      <a class="atlas-primary" href={section + '/start/'}>{zh ? '开始阅读' : 'Start here'} <Icon name="right-arrow" /></a>
+      <a class="atlas-secondary" href="https://cultist.yycoding.cc/">{zh ? '更新日志' : 'Changelog'}</a>
+      <a class="atlas-secondary" href={section + '/index-of-entries/'}>{zh ? '百科索引' : 'Encyclopedia'}</a>
+    </div>
+  </div>
+</section>
+<section class="atlas-section" aria-labelledby="atlas-guides">
+  <h2 id="atlas-guides">{zh ? '指南与资料' : 'Guides & reference'}</h2>
+  <div class="atlas-grid">
+    {pages.map(([path, title, text, icon]) => <a class="atlas-card" href={section + '/' + path + '/'}>
+      <Icon name={icon} />
+      <span><strong>{title}</strong><span>{text}</span></span>
+      <Icon name="right-arrow" />
+    </a>)}
+  </div>
+</section>
+<section class="atlas-section" aria-labelledby="atlas-reference">
+  <h2 id="atlas-reference">{zh ? '百科图鉴' : 'Encyclopedia'}</h2>
+  <div class="atlas-grid">
+    {[
+      ['items', zh ? '物品图鉴' : 'Item catalogue', zh ? '90 件秘传与仪式器' : '90 lore books and ritual tools'],
+      ['followers', zh ? '具名追随者' : 'Named followers', zh ? '23 位追随者与晋升称呼' : '23 followers and rank titles'],
+      ['marks', zh ? '主线任务' : 'Campaign quests', zh ? '六道印记的条件与顺序' : 'Requirements for the six marks'],
+    ].map(([path,title,notes]) => <a class="atlas-card" href={section + '/' + path + '/'}>
+      <Icon name="open-book" />
+      <span><strong>{title}</strong><span>{notes}</span></span>
+      <Icon name="right-arrow" />
+    </a>)}
+  </div>
+</section>
+<section class="atlas-section" aria-labelledby="atlas-aspects">
+  <h2 id="atlas-aspects">{zh ? '按性相查阅' : 'Browse by Aspect'}</h2>
+  <div class="atlas-aspects">
+    {data.societies.map(({ id, aspect, name }) => <a href={section + '/entries/societies/' + id + '/'}>
+      <img src={base + '/art/aspects/' + aspect.id + '.png'} alt="" width="36" height="36" />
+      <span>{zh ? aspect.zh : aspect.en}</span>
+      <small>{zh ? name.zh : name.en}</small>
+    </a>)}
+  </div>
+</section>
+<footer class="atlas-footer"><a href={data.release}>{zh ? 'v0.9.7 发布记录' : 'v0.9.7 release'}</a></footer>

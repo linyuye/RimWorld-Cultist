@@ -1,0 +1,44 @@
+---
+title: "The Mansus & crises"
+description: "Five gates, fifteen regions, and the risks of dreaming."
+---
+
+import Reference from '../../../components/Reference.astro';
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+## Dream at night
+
+Only the current cult leader can dream. Between **18:00 and 06:00 local time**, select the leader, right-click an available bed, and enter the dream. Auto-dream starts when the leader sleeps at night. The leader can enter once per night, with at least half an in-game day between successful entries.
+
+The game pauses in the Mansus. Pick a gate and region, then take one of three rewards. Each card is drawn independently. Duplicates are possible and unpicked cards stay eligible for later draws.
+
+## Map and gate unlocks
+
+<figure><img src={base + '/art/mansus.png'} alt="The in-game map of the Mansus" width="2048" height="1152" /></figure>
+
+| Gate | Unlock |
+| --- | --- |
+| The Wood | Found the society |
+| The White Gate | First Mark |
+| The Antler Gate | Second Mark |
+| The Silk Gate | Third Mark |
+| The Iridescent Gate | Fourth Mark |
+
+## Fear, fascination, and comfort
+
+| State | Crisis | Relief at the altar |
+| --- | --- | --- |
+| 3 Fear | Despair, 6 in-game hours | Spend 1 Comfort to remove 1 Fear. |
+| 3 Fascination | Fascination crisis, 6 in-game hours | Spend 1 Memory or Fear to remove 1 Fascination. |
+
+Dropping below three resolves the corresponding crisis. If the countdown ends with three or more, the leader dies. A warning appears at two. Influence decays through its tiers, and some influences turn into Fascination or Fear when they expire.
+
+:::tip[Where to find Comfort]
+Look for **Returning strength** at **the well in the Wood**. Some seasonal events also grant Comfort. During despair, right-click the observatory altar to see the time left. The relief option stays visible and disabled when you have no Comfort.
+:::
+
+## Regional rewards
+
+<Reference kind="pools" lang="en" />
+
+[Cultist v0.9.7 release](https://github.com/linyuye/RimWorld-Cultist/releases/tag/v0.9.7)

@@ -1,0 +1,62 @@
+---
+import data from '../data/release.json';
+const { kind, lang } = Astro.props;
+const l = lang as 'zh' | 'en';
+const zh = l === 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const locale = l === 'en' ? base + '/en' : base;
+const entry = (kind: string, id: string) => locale + '/entries/' + kind + '/' + id + '/';
+const stats: Record<string, [string, string]> = {
+  ResearchSpeed: ['研究速度', 'Research speed'],
+  GeneralLaborSpeed: ['全局工作速度', 'Global work speed'],
+  SocialImpact: ['社交影响力', 'Social impact'],
+  MeleeDamageFactor: ['近战伤害', 'Melee damage'],
+  ComfyTemperatureMin: ['最低舒适温度', 'Minimum comfortable temperature'],
+  ImmunityGainSpeed: ['免疫获得速度', 'Immunity gain speed'],
+  MoveSpeed: ['移动速度', 'Move speed'],
+};
+const slots: Record<string, [string, string]> = {
+  Lore: ['秘传','Lore'], Tool: ['仪式器','Tool'], Influence: ['影响','Influence'],
+  Assistant: ['助手','Assistant'], Sacrifice: ['献祭对象','Sacrifice'],
+};
+const names = (items: string[]) => items.map(item => slots[item][zh ? 0 : 1]).join(zh ? '、' : ', ');
+const fmt = (kind: string, value: number) => kind === 'ComfyTemperatureMin' ? `−${value} °C` : `+${value}%`;
+---
+{kind === 'societies' && <div class="reference-wrap"><table>
+  <thead><tr>{(zh ? ['性相', '教会', '核心教义', '成员加成'] : ['Aspect', 'Society', 'Core doctrine', 'Member bonus']).map(t => <th scope="col">{t}</th>)}</tr></thead>
+  <tbody>{data.societies.map(row => <tr id={row.aspect.en.toLowerCase().replaceAll(' ', '-')}>
+    <th scope="row"><span class="reference-aspect"><img src={base + '/art/aspects/' + row.aspect.id + '.png'} width="26" height="26" alt="" /> {row.aspect[l]}</span></th>
+    <td><a href={entry('societies', row.id)}>{row.name[l]}</a></td><td>{row.doctrine[l]}</td>
+    <td>{stats[row.stat][zh ? 0 : 1]} {fmt(row.stat, row.bonus)}</td>
+  </tr>)}</tbody>
+</table></div>}
+{kind === 'pools' && <div class="reference-wrap"><table>
+  <thead><tr>{(zh ? ['入口', '区域', '候选奖励'] : ['Gate', 'Region', 'Possible rewards']).map(t => <th scope="col">{t}</th>)}</tr></thead>
+  <tbody>{data.pools.map(row => <tr>
+    <td>{data.gates[row.gate][l]}</td><th scope="row"><a href={entry('pools', row.id)}>{row.name[l]}</a></th>
+    <td>{row.rewards.map(item => item[l]).join(zh ? '、' : ', ')}{row.unique && <small class="reference-note">{zh ? '一次性奖励 ' : 'One-time reward: '}{row.unique[l]}</small>}</td>
+  </tr>)}</tbody>
+</table></div>}
+{kind === 'rites' && <div class="reference-wrap"><table>
+  <thead><tr>{(zh ? ['仪式', '可用槽位', '消耗已放入的材料', '反噬修正'] : ['Rite', 'Available slots', 'Consumes from filled slots', 'Backlash modifier']).map(t => <th scope="col">{t}</th>)}</tr></thead>
+  <tbody>{data.rites.map(row => <tr>
+    <th scope="row">{row.name[l]}{row.starter && <small class="reference-note">{zh ? '初始解锁' : 'Unlocked at start'}</small>}</th>
+    <td>{names(row.slots)}</td><td>{names(row.consumed)}</td><td>{row.backlash > 0 ? '+' : row.backlash < 0 ? '−' : ''}{Math.abs(row.backlash)} {zh ? '百分点' : 'pp'}</td>
+  </tr>)}</tbody>
+</table></div>}
+{kind === 'spirits' && <div class="reference-wrap"><table>
+  <thead><tr>{(zh ? ['灵体', '性相阈值', '持续天数', '基础反噬'] : ['Spirit', 'Aspect thresholds', 'Duration (days)', 'Base backlash']).map(t => <th scope="col">{t}</th>)}</tr></thead>
+  <tbody>{data.spirits.map(row => <tr>
+    <th scope="row"><a href={entry('spirits', row.id)}>{row.name[l]}</a></th><td>{row.requirements.map(req => req.aspect[l] + ' ' + req.points).join(' + ')}</td>
+    <td>{row.days}</td><td>{row.backlash}%</td>
+  </tr>)}</tbody>
+</table></div>}
+<style>
+.reference-wrap { overflow-x: auto; }
+.reference-wrap table { width: 100%; }
+.reference-wrap tr[id] { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+.reference-wrap tr:target { outline: 1px solid var(--sl-color-accent); outline-offset: -1px; }
+.reference-aspect { display: inline-flex; align-items: center; gap: .5rem; min-width: max-content; }
+.reference-aspect img { margin: 0; object-fit: contain; }
+.reference-note { display: block; color: var(--sl-color-gray-2); }
+</style>

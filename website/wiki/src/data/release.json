@@ -1,0 +1,3286 @@
+{
+  "version": "v0.9.7",
+  "release": "https://github.com/linyuye/RimWorld-Cultist/releases/tag/v0.9.7",
+  "source": "https://github.com/linyuye/RimWorld-Cultist/tree/17502d70ea9382dca65557fe81600144db47efac",
+  "societies": [
+    {
+      "id": "lantern",
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "name": {
+        "zh": "辉光之镜",
+        "en": "Mirror of Glory"
+      },
+      "doctrine": {
+        "zh": "谨记所见",
+        "en": "keep a record of discoveries"
+      },
+      "stat": "ResearchSpeed",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    },
+    {
+      "id": "forge",
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "name": {
+        "zh": "不屈教团",
+        "en": "Unflinching Order"
+      },
+      "doctrine": {
+        "zh": "烈火重塑",
+        "en": "remake through fire"
+      },
+      "stat": "GeneralLaborSpeed",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    },
+    {
+      "id": "grail",
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "name": {
+        "zh": "血杯教团",
+        "en": "Order of the Bloody Cup"
+      },
+      "doctrine": {
+        "zh": "永飨圣宴",
+        "en": "honour the thirst"
+      },
+      "stat": "SocialImpact",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    },
+    {
+      "id": "edge",
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "name": {
+        "zh": "闪刃教会",
+        "en": "Church of the Bright Edge"
+      },
+      "doctrine": {
+        "zh": "以锋试道",
+        "en": "sharpen through conflict"
+      },
+      "stat": "MeleeDamageFactor",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    },
+    {
+      "id": "winter",
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "name": {
+        "zh": "静默之子",
+        "en": "Children of Silence"
+      },
+      "doctrine": {
+        "zh": "归于静默",
+        "en": "keep the quiet vigil"
+      },
+      "stat": "ComfyTemperatureMin",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    },
+    {
+      "id": "heart",
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "name": {
+        "zh": "不休圣堂",
+        "en": "Temple Unceasing"
+      },
+      "doctrine": {
+        "zh": "永续鼓点",
+        "en": "never cease the beat"
+      },
+      "stat": "ImmunityGainSpeed",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    },
+    {
+      "id": "moth",
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "name": {
+        "zh": "荒林俱乐部",
+        "en": "Wildwood Club"
+      },
+      "doctrine": {
+        "zh": "林中蜕羽",
+        "en": "shed what binds"
+      },
+      "stat": "MoveSpeed",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    },
+    {
+      "id": "knock",
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "name": {
+        "zh": "神圣伤口会",
+        "en": "Society of the Holy Wound"
+      },
+      "doctrine": {
+        "zh": "创口即门",
+        "en": "sanctify the wound"
+      },
+      "stat": "MoveSpeed",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    },
+    {
+      "id": "secrethistories",
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "name": {
+        "zh": "圣许德拉会",
+        "en": "Society of St Hydra"
+      },
+      "doctrine": {
+        "zh": "诸史合流",
+        "en": "record every branch"
+      },
+      "stat": "ResearchSpeed",
+      "bonus": 5,
+      "legacyBonus": 10,
+      "promotion": 6
+    }
+  ],
+  "rites": [
+    {
+      "name": {
+        "en": "Sunset Rite",
+        "zh": "日落仪式"
+      },
+      "starter": true,
+      "slots": [
+        "Lore",
+        "Tool",
+        "Influence",
+        "Assistant"
+      ],
+      "consumed": [
+        "Lore",
+        "Influence"
+      ],
+      "backlash": 0
+    },
+    {
+      "name": {
+        "en": "Rite of the Watchman's Sorrow",
+        "zh": "守夜人之殇"
+      },
+      "starter": false,
+      "slots": [
+        "Lore",
+        "Tool",
+        "Influence"
+      ],
+      "consumed": [
+        "Lore",
+        "Influence"
+      ],
+      "backlash": -8
+    },
+    {
+      "name": {
+        "en": "Rite of the Crucible Soul",
+        "zh": "坩埚魂仪式"
+      },
+      "starter": false,
+      "slots": [
+        "Lore",
+        "Tool",
+        "Sacrifice"
+      ],
+      "consumed": [
+        "Sacrifice"
+      ],
+      "backlash": -4
+    },
+    {
+      "name": {
+        "en": "Rite of the Mother's Mercy",
+        "zh": "母蚁仪式"
+      },
+      "starter": false,
+      "slots": [
+        "Lore",
+        "Tool",
+        "Influence",
+        "Sacrifice"
+      ],
+      "consumed": [
+        "Influence",
+        "Sacrifice"
+      ],
+      "backlash": -6
+    },
+    {
+      "name": {
+        "en": "Rite of the Beast's Division",
+        "zh": "兽皮仪式"
+      },
+      "starter": false,
+      "slots": [
+        "Tool",
+        "Influence",
+        "Sacrifice"
+      ],
+      "consumed": [
+        "Influence",
+        "Sacrifice"
+      ],
+      "backlash": 3
+    }
+  ],
+  "spirits": [
+    {
+      "id": "hint",
+      "sprite": "Hint_south.png",
+      "language": null,
+      "name": {
+        "en": "Hint",
+        "zh": "迹形"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Lantern",
+            "zh": "灯",
+            "en": "Lantern"
+          },
+          "points": 6
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 2
+        },
+        {
+          "aspect": {
+            "id": "Edge",
+            "zh": "刃",
+            "en": "Edge"
+          },
+          "points": 2
+        }
+      ],
+      "days": 2.0,
+      "backlash": 12,
+      "image": "art/spirits/hint.png"
+    },
+    {
+      "id": "caligine",
+      "sprite": "Caligine_south.png",
+      "language": null,
+      "name": {
+        "en": "Caligine",
+        "zh": "汽灵"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Forge",
+            "zh": "铸",
+            "en": "Forge"
+          },
+          "points": 6
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 2
+        },
+        {
+          "aspect": {
+            "id": "Winter",
+            "zh": "冬",
+            "en": "Winter"
+          },
+          "points": 2
+        }
+      ],
+      "days": 2.0,
+      "backlash": 15,
+      "image": "art/spirits/caligine.png"
+    },
+    {
+      "id": "percussigant",
+      "sprite": "Percussigant_south.png",
+      "language": null,
+      "name": {
+        "en": "Percussigant",
+        "zh": "擂击者"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Heart",
+            "zh": "心",
+            "en": "Heart"
+          },
+          "points": 6
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 2
+        },
+        {
+          "aspect": {
+            "id": "Edge",
+            "zh": "刃",
+            "en": "Edge"
+          },
+          "points": 2
+        }
+      ],
+      "days": 2.5,
+      "backlash": 18,
+      "image": "art/spirits/percussigant.png"
+    },
+    {
+      "id": "maid-in-mirror",
+      "sprite": "MaidInMirror_south.png",
+      "language": null,
+      "name": {
+        "en": "Maid-in-the-Mirror",
+        "zh": "镜中少女"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Winter",
+            "zh": "冬",
+            "en": "Winter"
+          },
+          "points": 8
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 2
+        },
+        {
+          "aspect": {
+            "id": "Edge",
+            "zh": "刃",
+            "en": "Edge"
+          },
+          "points": 4
+        }
+      ],
+      "days": 2.5,
+      "backlash": 22,
+      "image": "art/spirits/maid-in-mirror.png"
+    },
+    {
+      "id": "king-crucible",
+      "sprite": "KingCrucible_south.png",
+      "language": {
+        "en": "Phrygian",
+        "zh": "弗里吉亚语"
+      },
+      "name": {
+        "en": "King Crucible",
+        "zh": "坩埚王"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Forge",
+            "zh": "铸",
+            "en": "Forge"
+          },
+          "points": 10
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 5
+        },
+        {
+          "aspect": {
+            "id": "Lantern",
+            "zh": "灯",
+            "en": "Lantern"
+          },
+          "points": 2
+        }
+      ],
+      "days": 3.0,
+      "backlash": 28,
+      "image": "art/spirits/king-crucible.png"
+    },
+    {
+      "id": "teresa",
+      "sprite": "Teresa_south.png",
+      "language": {
+        "en": "Deep Mandaic",
+        "zh": "渊深曼达安语"
+      },
+      "name": {
+        "en": "Teresa",
+        "zh": "特蕾莎"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Lantern",
+            "zh": "灯",
+            "en": "Lantern"
+          },
+          "points": 10
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 5
+        },
+        {
+          "aspect": {
+            "id": "SecretHistories",
+            "zh": "秘史",
+            "en": "Secret Histories"
+          },
+          "points": 2
+        }
+      ],
+      "days": 3.0,
+      "backlash": 18,
+      "image": "art/spirits/teresa.png"
+    },
+    {
+      "id": "shattered-risen",
+      "sprite": "ShatteredRisen_south.png",
+      "language": null,
+      "name": {
+        "en": "Shattered Risen",
+        "zh": "破碎行尸"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Winter",
+            "zh": "冬",
+            "en": "Winter"
+          },
+          "points": 4
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 2
+        },
+        {
+          "aspect": {
+            "id": "Edge",
+            "zh": "刃",
+            "en": "Edge"
+          },
+          "points": 2
+        }
+      ],
+      "days": 2.0,
+      "backlash": 10,
+      "image": "art/spirits/shattered-risen.png"
+    },
+    {
+      "id": "burgeoning-risen",
+      "sprite": "BurgeoningRisen_south.png",
+      "language": null,
+      "name": {
+        "en": "Burgeoning Risen",
+        "zh": "抽芽行尸"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Moth",
+            "zh": "蛾",
+            "en": "Moth"
+          },
+          "points": 4
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 2
+        },
+        {
+          "aspect": {
+            "id": "Winter",
+            "zh": "冬",
+            "en": "Winter"
+          },
+          "points": 2
+        }
+      ],
+      "days": 2.0,
+      "backlash": 10,
+      "image": "art/spirits/burgeoning-risen.png"
+    },
+    {
+      "id": "voiceless-dead",
+      "sprite": "VoicelessDead_south.png",
+      "language": null,
+      "name": {
+        "en": "Voiceless Dead",
+        "zh": "无声亡者"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Winter",
+            "zh": "冬",
+            "en": "Winter"
+          },
+          "points": 6
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 2
+        },
+        {
+          "aspect": {
+            "id": "Heart",
+            "zh": "心",
+            "en": "Heart"
+          },
+          "points": 2
+        }
+      ],
+      "days": 2.5,
+      "backlash": 14,
+      "image": "art/spirits/voiceless-dead.png"
+    },
+    {
+      "id": "raw-prophet",
+      "sprite": "RawProphet_south.png",
+      "language": null,
+      "name": {
+        "en": "Raw Prophet",
+        "zh": "原生先知"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Grail",
+            "zh": "杯",
+            "en": "Grail"
+          },
+          "points": 6
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 2
+        },
+        {
+          "aspect": {
+            "id": "Moth",
+            "zh": "蛾",
+            "en": "Moth"
+          },
+          "points": 2
+        }
+      ],
+      "days": 2.5,
+      "backlash": 20,
+      "image": "art/spirits/raw-prophet.png"
+    },
+    {
+      "id": "ezeem",
+      "sprite": "Ezeem_south.png",
+      "language": {
+        "en": "Phrygian",
+        "zh": "弗里吉亚语"
+      },
+      "name": {
+        "en": "Ezeem, the Second Thirstly",
+        "zh": "第二干渴者伊泽姆"
+      },
+      "requirements": [
+        {
+          "aspect": {
+            "id": "Grail",
+            "zh": "杯",
+            "en": "Grail"
+          },
+          "points": 10
+        },
+        {
+          "aspect": {
+            "id": "Knock",
+            "zh": "启",
+            "en": "Knock"
+          },
+          "points": 5
+        },
+        {
+          "aspect": {
+            "id": "Forge",
+            "zh": "铸",
+            "en": "Forge"
+          },
+          "points": 2
+        }
+      ],
+      "days": 3.0,
+      "backlash": 30,
+      "image": "art/spirits/ezeem.png"
+    }
+  ],
+  "pools": [
+    {
+      "id": "wood-0",
+      "gate": 0,
+      "tier": 1,
+      "name": {
+        "en": "the dark wood",
+        "zh": "幽暗林地"
+      },
+      "rewards": [
+        {
+          "zh": "颅中低语",
+          "en": "A whisper under the skull"
+        },
+        {
+          "zh": "残缺书页",
+          "en": "A torn page"
+        },
+        {
+          "zh": "低传的流言",
+          "en": "A whispered rumor"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "wood-1",
+      "gate": 0,
+      "tier": 1,
+      "name": {
+        "en": "the well",
+        "zh": "古井"
+      },
+      "rewards": [
+        {
+          "zh": "复苏的食欲",
+          "en": "A returning appetite"
+        },
+        {
+          "zh": "回返的生机",
+          "en": "Returning strength"
+        },
+        {
+          "zh": "暗藏的记述",
+          "en": "A concealed account"
+        },
+        {
+          "zh": "低传的流言",
+          "en": "A whispered rumor"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "wood-2",
+      "gate": 0,
+      "tier": 1,
+      "name": {
+        "en": "the temple of the wheel",
+        "zh": "车轮神庙"
+      },
+      "rewards": [
+        {
+          "zh": "细如发丝的裂纹",
+          "en": "A hairline crack"
+        },
+        {
+          "zh": "如刃的吐息",
+          "en": "A breath like a blade"
+        },
+        {
+          "zh": "暗藏的记述",
+          "en": "A concealed account"
+        },
+        {
+          "zh": "低传的流言",
+          "en": "A whispered rumor"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "white-0",
+      "gate": 1,
+      "tier": 1,
+      "name": {
+        "en": "the white door",
+        "zh": "纯白之门"
+      },
+      "rewards": [
+        {
+          "zh": "凝滞的霜气",
+          "en": "A still frost"
+        },
+        {
+          "zh": "暗藏的记述",
+          "en": "A concealed account"
+        },
+        {
+          "zh": "焦躁的回响",
+          "en": "A restless echo"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "white-1",
+      "gate": 1,
+      "tier": 1,
+      "name": {
+        "en": "lodge of the sage knight",
+        "zh": "贤者骑士小屋"
+      },
+      "rewards": [
+        {
+          "zh": "门闩留下的隙缝",
+          "en": "A sliver in the latch"
+        },
+        {
+          "zh": "忘却的纪事",
+          "en": "A forgotten chronicle"
+        },
+        {
+          "zh": "忽至的灵感",
+          "en": "A sudden insight"
+        },
+        {
+          "zh": "页边批注",
+          "en": "Notes in the margin"
+        },
+        {
+          "zh": "追随令人不安的微光",
+          "en": "Follow the unsettling glimmer"
+        },
+        {
+          "zh": "庇护者的印信",
+          "en": "A seal of patronage"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "white-2",
+      "gate": 1,
+      "tier": 1,
+      "name": {
+        "en": "the orchard of lights",
+        "zh": "光之果园"
+      },
+      "rewards": [
+        {
+          "zh": "带回一缕光的印象",
+          "en": "Carry an impression of light"
+        },
+        {
+          "zh": "忽至的灵感",
+          "en": "A sudden insight"
+        },
+        {
+          "zh": "地底的脉搏",
+          "en": "A pulse in the earth"
+        },
+        {
+          "zh": "忘却的纪事",
+          "en": "A forgotten chronicle"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "stag-0",
+      "gate": 2,
+      "tier": 2,
+      "name": {
+        "en": "the stag door",
+        "zh": "牡鹿之门"
+      },
+      "rewards": [
+        {
+          "zh": "断开的门槛",
+          "en": "A split threshold"
+        },
+        {
+          "zh": "忘却的纪事",
+          "en": "A forgotten chronicle"
+        },
+        {
+          "zh": "振颤的暖流",
+          "en": "A trembling warmth"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "stag-1",
+      "gate": 2,
+      "tier": 2,
+      "name": {
+        "en": "the ascent of knives",
+        "zh": "刀刃阶梯"
+      },
+      "rewards": [
+        {
+          "zh": "怒意的锋芒",
+          "en": "An edge of anger"
+        },
+        {
+          "zh": "迫切的饥渴",
+          "en": "An urgent hunger"
+        },
+        {
+          "zh": "凛冽的冷意",
+          "en": "A killing chill"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "stag-2",
+      "gate": 2,
+      "tier": 2,
+      "name": {
+        "en": "the painted river",
+        "zh": "彩绘之河"
+      },
+      "rewards": [
+        {
+          "zh": "追随令人不安的微光",
+          "en": "Follow the unsettling glimmer"
+        },
+        {
+          "zh": "讳禁的史诗",
+          "en": "A suppressed epic"
+        },
+        {
+          "zh": "学者笔记",
+          "en": "A scholar's notebook"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "spider-0",
+      "gate": 3,
+      "tier": 2,
+      "name": {
+        "en": "the spider door",
+        "zh": "蜘蛛之门"
+      },
+      "rewards": [
+        {
+          "zh": "吞噬一切的饥渴",
+          "en": "A devouring appetite"
+        },
+        {
+          "zh": "地板下的鼓点",
+          "en": "A beat beneath the floor"
+        },
+        {
+          "zh": "讳禁的史诗",
+          "en": "A suppressed epic"
+        },
+        {
+          "zh": "庇护者的印信",
+          "en": "A seal of patronage"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "spider-1",
+      "gate": 3,
+      "tier": 2,
+      "name": {
+        "en": "the malleary",
+        "zh": "锤炼场"
+      },
+      "rewards": [
+        {
+          "zh": "熔炉吐息",
+          "en": "The furnace's breath"
+        },
+        {
+          "zh": "两解之谜",
+          "en": "A riddle with two answers"
+        },
+        {
+          "zh": "赭红沉淀",
+          "en": "Red sediment"
+        },
+        {
+          "zh": "带回一缕炽烈的光",
+          "en": "Carry a fierce impression of light"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "spider-2",
+      "gate": 3,
+      "tier": 2,
+      "name": {
+        "en": "the chamber of ways",
+        "zh": "道路之室"
+      },
+      "rewards": [
+        {
+          "zh": "错置之门",
+          "en": "A door out of place"
+        },
+        {
+          "zh": "带回一缕炽烈的光",
+          "en": "Carry a fierce impression of light"
+        },
+        {
+          "zh": "凛冽的冷意",
+          "en": "A killing chill"
+        },
+        {
+          "zh": "肋间轰鸣",
+          "en": "A roar behind the ribs"
+        },
+        {
+          "zh": "猛烈的敌意",
+          "en": "a fierce enmity"
+        },
+        {
+          "zh": "忘却的纪事",
+          "en": "A forgotten chronicle"
+        },
+        {
+          "zh": "追随令人不安的微光",
+          "en": "Follow the unsettling glimmer"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "peacock-0",
+      "gate": 4,
+      "tier": 3,
+      "name": {
+        "en": "the peacock door",
+        "zh": "孔雀之门"
+      },
+      "rewards": [
+        {
+          "zh": "两解之谜",
+          "en": "A riddle with two answers"
+        },
+        {
+          "zh": "带回一缕刺眼的光",
+          "en": "Carry a blinding impression of light"
+        },
+        {
+          "zh": "追随令人不安的微光",
+          "en": "Follow the unsettling glimmer"
+        }
+      ],
+      "unique": {
+        "zh": "译者手稿",
+        "en": "The interpreter's notes"
+      }
+    },
+    {
+      "id": "peacock-1",
+      "gate": 4,
+      "tier": 3,
+      "name": {
+        "en": "the red church",
+        "zh": "赤红教堂"
+      },
+      "rewards": [
+        {
+          "zh": "凝作血肉的朱红",
+          "en": "Vermilion made flesh"
+        },
+        {
+          "zh": "未凋的蜜露",
+          "en": "A drop of undying nectar"
+        },
+        {
+          "zh": "旅人的舆图",
+          "en": "A wanderer's map"
+        },
+        {
+          "zh": "庇护者的印信",
+          "en": "A seal of patronage"
+        },
+        {
+          "zh": "追随令人不安的微光",
+          "en": "Follow the unsettling glimmer"
+        }
+      ],
+      "unique": null
+    },
+    {
+      "id": "peacock-2",
+      "gate": 4,
+      "tier": 3,
+      "name": {
+        "en": "the worm museum",
+        "zh": "蠕虫博物馆"
+      },
+      "rewards": [
+        {
+          "zh": "无痕坚冰",
+          "en": "Ice without a flaw"
+        },
+        {
+          "zh": "旅人的舆图",
+          "en": "A wanderer's map"
+        },
+        {
+          "zh": "面对令人不安的倒影",
+          "en": "Face a disturbing reflection"
+        }
+      ],
+      "unique": null
+    }
+  ],
+  "followers": [
+    {
+      "id": "auclair",
+      "name": {
+        "en": "Auclair, a believer",
+        "zh": "信徒奥克莱尔"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/auclair_b",
+      "disciple": {
+        "zh": "门徒奥克莱尔",
+        "en": "Auclair, a disciple"
+      },
+      "exalted": {
+        "zh": "一个沉默，憔悴的女人",
+        "en": "A gaunt woman, who is silent."
+      },
+      "image": "art/followers/auclair.png"
+    },
+    {
+      "id": "cat",
+      "name": {
+        "en": "Cat Caro, a believer",
+        "zh": "信徒卡特·卡罗"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/cat_b",
+      "disciple": {
+        "zh": "门徒卡特·卡罗",
+        "en": "Cat Caro, a disciple"
+      },
+      "exalted": {
+        "zh": "先见者卡特·卡罗",
+        "en": "Cat Caro, a Seer"
+      },
+      "image": "art/followers/cat.png"
+    },
+    {
+      "id": "clifton",
+      "name": {
+        "en": "'Pope' Clifton, a believer",
+        "zh": "信徒“教皇”克利夫顿"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/clifton_b",
+      "disciple": {
+        "zh": "门徒“教皇”克利夫顿",
+        "en": "'Pope' Clifton, a disciple"
+      },
+      "exalted": {
+        "zh": "先见者克利夫顿",
+        "en": "Clifton, a Seer"
+      },
+      "image": "art/followers/clifton.png"
+    },
+    {
+      "id": "clovette",
+      "name": {
+        "en": "Clovette, a believer",
+        "zh": "信徒克罗薇特"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/clovette_b",
+      "disciple": {
+        "zh": "门徒克罗薇特",
+        "en": "Clovette, a disciple"
+      },
+      "exalted": {
+        "zh": "蛊舞者克罗薇特",
+        "en": "Clovette, a Tarantellist"
+      },
+      "image": "art/followers/clovette.png"
+    },
+    {
+      "id": "connie",
+      "name": {
+        "en": "Connie, a Conqueress",
+        "zh": "女征服者康妮"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/connie_r",
+      "disciple": {
+        "zh": "门徒康妮",
+        "en": "Connie, a disciple"
+      },
+      "exalted": {
+        "zh": "女征服者康妮",
+        "en": "Connie, a Conqueress"
+      },
+      "image": "art/followers/connie.png"
+    },
+    {
+      "id": "dorothy",
+      "name": {
+        "en": "Dorothy, a believer",
+        "zh": "信徒多萝西"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/dorothy_b",
+      "disciple": {
+        "zh": "门徒多萝西",
+        "en": "Dorothy, a disciple"
+      },
+      "exalted": {
+        "zh": "蛊舞者多萝西",
+        "en": "Dorothy, a Tarantellist"
+      },
+      "image": "art/followers/dorothy.png"
+    },
+    {
+      "id": "douglas",
+      "name": {
+        "en": "Douglas, a believer",
+        "zh": "信徒道格拉斯"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/douglas_r",
+      "disciple": {
+        "zh": "门徒道格拉斯",
+        "en": "Douglas, a disciple"
+      },
+      "exalted": {
+        "zh": "重塑者道格拉斯",
+        "en": "Douglas, a Reshaper"
+      },
+      "image": "art/followers/douglas.png"
+    },
+    {
+      "id": "elridge",
+      "name": {
+        "en": "Elridge, a believer",
+        "zh": "信徒埃尔里奇"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/elridge_b",
+      "disciple": {
+        "zh": "门徒埃尔里奇",
+        "en": "Elridge, a disciple"
+      },
+      "exalted": {
+        "zh": "暗杀者埃尔里奇",
+        "en": "Elridge, an Assassin"
+      },
+      "image": "art/followers/elridge.png"
+    },
+    {
+      "id": "laidlaw",
+      "name": {
+        "en": "Laidlaw, a believer",
+        "zh": "信徒莱德劳"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/laidlaw_b",
+      "disciple": {
+        "zh": "门徒莱德劳",
+        "en": "Laidlaw, a disciple"
+      },
+      "exalted": {
+        "zh": "重塑者莱德劳",
+        "en": "Laidlaw, a Reshaper"
+      },
+      "image": "art/followers/laidlaw.png"
+    },
+    {
+      "id": "leo",
+      "name": {
+        "en": "Leo, a believer",
+        "zh": "信徒里奥"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/leo_b",
+      "disciple": {
+        "zh": "门徒里奥",
+        "en": "Leo, a disciple"
+      },
+      "exalted": {
+        "zh": "蛊舞者里奥",
+        "en": "Leo, a Tarantellist"
+      },
+      "image": "art/followers/leo.png"
+    },
+    {
+      "id": "natalia",
+      "name": {
+        "en": "Natalia, a Sage",
+        "zh": "智者纳塔丽娅"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/natalia_r",
+      "disciple": {
+        "zh": "门徒纳塔丽娅",
+        "en": "Natalia, a disciple"
+      },
+      "exalted": {
+        "zh": "智者纳塔丽娅",
+        "en": "Natalia, a Sage"
+      },
+      "image": "art/followers/natalia.png"
+    },
+    {
+      "id": "porter",
+      "name": {
+        "en": "Porter, a believer",
+        "zh": "信徒波特"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/porter_b",
+      "disciple": {
+        "zh": "门徒波特",
+        "en": "Porter, a disciple"
+      },
+      "exalted": {
+        "zh": "易皮者波特",
+        "en": "Porter, a Skintwister"
+      },
+      "image": "art/followers/porter.png"
+    },
+    {
+      "id": "renira",
+      "name": {
+        "en": "Renira, a believer",
+        "zh": "信徒芮妮拉"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/renira_b",
+      "disciple": {
+        "zh": "门徒芮妮拉",
+        "en": "Renira, a disciple"
+      },
+      "exalted": {
+        "zh": "纵情者芮妮拉",
+        "en": "Renira, a Cyprian"
+      },
+      "image": "art/followers/renira.png"
+    },
+    {
+      "id": "rose",
+      "name": {
+        "en": "Rose, a believer",
+        "zh": "信徒萝丝"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/rose_b",
+      "disciple": {
+        "zh": "门徒萝丝",
+        "en": "Rose, a disciple"
+      },
+      "exalted": {
+        "zh": "暗杀者萝丝",
+        "en": "Rose, an Assassin"
+      },
+      "image": "art/followers/rose.png"
+    },
+    {
+      "id": "saliba",
+      "name": {
+        "en": "Saliba, a believer",
+        "zh": "信徒萨利巴"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/saliba_b",
+      "disciple": {
+        "zh": "门徒萨利巴",
+        "en": "Saliba, a disciple"
+      },
+      "exalted": {
+        "zh": "纵情者萨利巴",
+        "en": "Saliba, a Cyprian"
+      },
+      "image": "art/followers/saliba.png"
+    },
+    {
+      "id": "slee",
+      "name": {
+        "en": "Slee, a believer",
+        "zh": "信徒思雷"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/slee_b",
+      "disciple": {
+        "zh": "门徒思雷",
+        "en": "Slee, a disciple"
+      },
+      "exalted": {
+        "zh": "先见者思雷",
+        "en": "Slee, a Seer"
+      },
+      "image": "art/followers/slee.png"
+    },
+    {
+      "id": "sylvia",
+      "name": {
+        "en": "Sylvia, a believer",
+        "zh": "信徒西尔维娅"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/sylvia_b",
+      "disciple": {
+        "zh": "门徒西尔维娅",
+        "en": "Sylvia, a disciple"
+      },
+      "exalted": {
+        "zh": "易皮者西尔维娅",
+        "en": "Sylvia, a Skintwister"
+      },
+      "image": "art/followers/sylvia.png"
+    },
+    {
+      "id": "tristan",
+      "name": {
+        "en": "Tristan, a believer",
+        "zh": "信徒崔斯坦"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/tristan_b",
+      "disciple": {
+        "zh": "门徒崔斯坦",
+        "en": "Tristan, a disciple"
+      },
+      "exalted": {
+        "zh": "重塑者崔斯坦",
+        "en": "Tristan, a Reshaper"
+      },
+      "image": "art/followers/tristan.png"
+    },
+    {
+      "id": "valciane",
+      "name": {
+        "en": "Valciane, a believer",
+        "zh": "信徒万查妮"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/valciane_b",
+      "disciple": {
+        "zh": "门徒万查妮",
+        "en": "Valciane, a disciple"
+      },
+      "exalted": {
+        "zh": "重塑者万查妮",
+        "en": "Valciane, a Reshaper"
+      },
+      "image": "art/followers/valciane.png"
+    },
+    {
+      "id": "victor",
+      "name": {
+        "en": "Victor, a believer",
+        "zh": "信徒维克多"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/victor_b",
+      "disciple": {
+        "zh": "门徒维克多",
+        "en": "Victor, a disciple"
+      },
+      "exalted": {
+        "zh": "暗杀者维克多",
+        "en": "Victor, an Assassin"
+      },
+      "image": "art/followers/victor.png"
+    },
+    {
+      "id": "violet",
+      "name": {
+        "en": "Violet, a believer",
+        "zh": "信徒维奥莱特"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/violet_b",
+      "disciple": {
+        "zh": "门徒维奥莱特",
+        "en": "Violet, a disciple"
+      },
+      "exalted": {
+        "zh": "一名沉默和善的女人",
+        "en": "A kindly-faced woman, who is silent."
+      },
+      "image": "art/followers/violet.png"
+    },
+    {
+      "id": "ysabet",
+      "name": {
+        "en": "Ysabet, a believer",
+        "zh": "信徒伊莎贝特"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "gender": "Female",
+      "portrait": "Cultist/Catalog/Follower/ysabet_b",
+      "disciple": {
+        "zh": "门徒伊莎贝特",
+        "en": "Ysabet, a disciple"
+      },
+      "exalted": {
+        "zh": "易皮者伊莎贝特",
+        "en": "Ysabet, a Skintwister"
+      },
+      "image": "art/followers/ysabet.png"
+    },
+    {
+      "id": "zachary",
+      "name": {
+        "en": "Zachary, a Conclusion",
+        "zh": "终局之人扎迦利"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "gender": "Male",
+      "portrait": "Cultist/Catalog/Follower/zachary_r",
+      "disciple": {
+        "zh": "门徒扎迦利",
+        "en": "Zachary, a disciple"
+      },
+      "exalted": {
+        "zh": "终局之人扎迦利",
+        "en": "Zachary, a Conclusion"
+      },
+      "image": "art/followers/zachary.png"
+    }
+  ],
+  "marks": [
+    {
+      "id": "mark-1",
+      "number": 1,
+      "name": {
+        "en": "Identify the sign",
+        "zh": "第一印：辨认印记"
+      },
+      "description": {
+        "en": "Bring back lore from the Wood or buy a survey transcript from an exotic trader. Have a cult member study lore and place a lore book within 8 tiles of the observatory altar. Select the current cult leader, right-click the observatory altar, and choose “Record the next mark”. “Consecrate permanent scar…” is a separate rite.",
+        "zh": "从漫宿林地带回结社秘传，或向异货商购买勘测抄本。让教徒研读秘传，并在观测祭坛 8 格内放一本实体秘传。选中现任教主，右键观测祭坛，选择「刻录下一道印记」。「祝圣永久伤疤…」是另一项仪式。"
+      }
+    },
+    {
+      "id": "mark-2",
+      "number": 2,
+      "name": {
+        "en": "Measure the light",
+        "zh": "第二印：丈量微光"
+      },
+      "description": {
+        "en": "Complete Studies of Light in the research tab and have the leader record the result at the altar.",
+        "zh": "在研究页完成「光之研习」，再由教主将成果记入祭坛。"
+      }
+    },
+    {
+      "id": "mark-3",
+      "number": 3,
+      "name": {
+        "en": "Bring the sign home",
+        "zh": "第三印：携兆归来"
+      },
+      "description": {
+        "en": "Dream through the Mansus and bring back a matching society influence. Have the leader offer an influence of at least 2 at the altar before it fades.",
+        "zh": "进入漫宿梦境，把一份契合结社相性的影响带回现实，在衰变前由教主向祭坛投入至少 2 点影响。"
+      }
+    },
+    {
+      "id": "mark-4",
+      "number": 4,
+      "name": {
+        "en": "Train a disciple",
+        "zh": "第四印：传授门徒"
+      },
+      "description": {
+        "en": "Convert another colonist to the society using ideology conversion. Send them to the altar with a lore book to advance to disciple. With the disciple on the map, have the leader record the mark.",
+        "zh": "用原版传教让另一名殖民者加入结社。在祭坛旁备好秘传并让其晋升为门徒。门徒留在地图上时，由教主登记第四印。"
+      }
+    },
+    {
+      "id": "mark-5",
+      "number": 5,
+      "name": {
+        "en": "Return the survey plate",
+        "zh": "第五印：带回勘测板"
+      },
+      "description": {
+        "en": "Have the leader trace the abandoned observatory at the altar and send a caravan to retrieve its engraved plate. Bring the plate home and equip the leader with society-aligned occult gear before recording the mark.",
+        "zh": "由教主在祭坛定位废弃勘测站。派商队回收刻纹勘测板并运回据点，再给教主穿戴契合结社相性的秘教装备，登记第五印。"
+      }
+    },
+    {
+      "id": "mark-6",
+      "number": 6,
+      "name": {
+        "en": "Hold the threshold",
+        "zh": "第六印：驻守门限"
+      },
+      "description": {
+        "en": "Set aside two physical lore books. Bring back a society-aligned influence of at least 10 from the deeper Mansus gates. Have the leader combine these inputs at the altar.",
+        "zh": "准备两本实体秘传。从漫宿深处的大门带回至少 10 点契合结社相性的影响，由教主将这些材料投入祭坛。"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "lantern-1",
+      "name": {
+        "en": "noonstone",
+        "zh": "午之石"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Items/Tool_Noonstone",
+      "image": "art/tools/lantern-1.png"
+    },
+    {
+      "id": "lantern-2",
+      "name": {
+        "en": "wayfarer's mirror",
+        "zh": "迷途之镜"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Items/Tool_WayfarerMirror",
+      "image": "art/tools/lantern-2.png"
+    },
+    {
+      "id": "lantern-3",
+      "name": {
+        "en": "watchkeeper's mirror",
+        "zh": "守夜人之镜"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Items/Tool_WatchmanMirror",
+      "image": "art/tools/lantern-3.png"
+    },
+    {
+      "id": "forge-1",
+      "name": {
+        "en": "cinnabar amulet",
+        "zh": "朱砂护身符"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Catalog/Tool/toolforgeb",
+      "image": "art/tools/forge-1.png"
+    },
+    {
+      "id": "forge-2",
+      "name": {
+        "en": "malleus imperative",
+        "zh": "蛮横锤骨"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Catalog/Tool/toolforged",
+      "image": "art/tools/forge-2.png"
+    },
+    {
+      "id": "forge-3",
+      "name": {
+        "en": "carcass spark",
+        "zh": "尸骸火花"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Catalog/Tool/toolforgef",
+      "image": "art/tools/forge-3.png"
+    },
+    {
+      "id": "edge-1",
+      "name": {
+        "en": "meteoric bullet",
+        "zh": "陨铁子弹"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Catalog/Tool/tooledgeb",
+      "image": "art/tools/edge-1.png"
+    },
+    {
+      "id": "edge-2",
+      "name": {
+        "en": "Biedde's blade",
+        "zh": "比德之刃"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Catalog/Tool/tooledged",
+      "image": "art/tools/edge-2.png"
+    },
+    {
+      "id": "edge-3",
+      "name": {
+        "en": "furious sliver",
+        "zh": "狂怒银片"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Catalog/Tool/tooledgef",
+      "image": "art/tools/edge-3.png"
+    },
+    {
+      "id": "grail-1",
+      "name": {
+        "en": "stained gloves",
+        "zh": "污迹手套"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Catalog/Tool/toolgrailb",
+      "image": "art/tools/grail-1.png"
+    },
+    {
+      "id": "grail-2",
+      "name": {
+        "en": "hallowed polos",
+        "zh": "封圣高冠"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Catalog/Tool/toolgraild",
+      "image": "art/tools/grail-2.png"
+    },
+    {
+      "id": "grail-3",
+      "name": {
+        "en": "chalice murmurous",
+        "zh": "低语之觚"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Catalog/Tool/toolgrailf",
+      "image": "art/tools/grail-3.png"
+    },
+    {
+      "id": "heart-1",
+      "name": {
+        "en": "Marruvine idol",
+        "zh": "马尔鲁维姆人偶"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Catalog/Tool/toolheartb",
+      "image": "art/tools/heart-1.png"
+    },
+    {
+      "id": "heart-2",
+      "name": {
+        "en": "wakeful tympanum",
+        "zh": "醒觉鼓膜"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Catalog/Tool/toolheartd",
+      "image": "art/tools/heart-2.png"
+    },
+    {
+      "id": "heart-3",
+      "name": {
+        "en": "kingskin bodhran",
+        "zh": "王皮框鼓"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Catalog/Tool/toolheartf",
+      "image": "art/tools/heart-3.png"
+    },
+    {
+      "id": "winter-1",
+      "name": {
+        "en": "bone flute",
+        "zh": "骨笛"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Catalog/Tool/toolwinterb",
+      "image": "art/tools/winter-1.png"
+    },
+    {
+      "id": "winter-2",
+      "name": {
+        "en": "Elagabaline manacle",
+        "zh": "埃拉伽巴路斯的镣铐"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Catalog/Tool/toolwinterd",
+      "image": "art/tools/winter-2.png"
+    },
+    {
+      "id": "winter-3",
+      "name": {
+        "en": "division bell",
+        "zh": "分裂之铃"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Catalog/Tool/toolwinterf",
+      "image": "art/tools/winter-3.png"
+    },
+    {
+      "id": "moth-1",
+      "name": {
+        "en": "winged doll",
+        "zh": "有翼人偶"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Catalog/Tool/toolmothb",
+      "image": "art/tools/moth-1.png"
+    },
+    {
+      "id": "moth-2",
+      "name": {
+        "en": "dappled mask",
+        "zh": "斑驳面具"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Catalog/Tool/toolmothd",
+      "image": "art/tools/moth-2.png"
+    },
+    {
+      "id": "moth-3",
+      "name": {
+        "en": "Alakapurine shears",
+        "zh": "阿拉卡城的剪刀"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Catalog/Tool/toolmothf",
+      "image": "art/tools/moth-3.png"
+    },
+    {
+      "id": "knock-1",
+      "name": {
+        "en": "icon of St Agnes",
+        "zh": "圣亚割妮徽记"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Catalog/Tool/toolknockb",
+      "image": "art/tools/knock-1.png"
+    },
+    {
+      "id": "knock-2",
+      "name": {
+        "en": "consecrated lintel",
+        "zh": "祝圣门楣"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Catalog/Tool/toolknockd",
+      "image": "art/tools/knock-2.png"
+    },
+    {
+      "id": "knock-3",
+      "name": {
+        "en": "frangiclave",
+        "zh": "碎门之钥"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Catalog/Tool/toolknockf",
+      "image": "art/tools/knock-3.png"
+    },
+    {
+      "id": "secrethistories-1",
+      "name": {
+        "en": "paradoxical curio",
+        "zh": "矛盾的古董"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 1,
+      "points": 4,
+      "marketValue": "110",
+      "texture": "Cultist/Catalog/Tool/toolsecrethistoriesb",
+      "image": "art/tools/secrethistories-1.png"
+    },
+    {
+      "id": "secrethistories-2",
+      "name": {
+        "en": "atlas of dreams",
+        "zh": "梦境地图集"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 2,
+      "points": 8,
+      "marketValue": "220",
+      "texture": "Cultist/Catalog/Tool/toolsecrethistoriesd",
+      "image": "art/tools/secrethistories-2.png"
+    },
+    {
+      "id": "secrethistories-3",
+      "name": {
+        "en": "painting: Teresa and Christopher",
+        "zh": "“特蕾莎与克里斯托弗”"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 3,
+      "points": 12,
+      "marketValue": "330",
+      "texture": "Cultist/Catalog/Tool/paintingmastersecrethistories",
+      "image": "art/tools/secrethistories-3.png"
+    }
+  ],
+  "lore": [
+    {
+      "id": "lantern-1",
+      "name": {
+        "en": "notes on the watch",
+        "zh": "守夜札记"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Items/Lore_Lantern1",
+      "image": "art/lore/lantern-1.png"
+    },
+    {
+      "id": "lantern-2",
+      "name": {
+        "en": "a sketch of the inner sky",
+        "zh": "内庭天图"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Items/Lore_Lantern2",
+      "image": "art/lore/lantern-2.png"
+    },
+    {
+      "id": "lantern-3",
+      "name": {
+        "en": "verses on cold light",
+        "zh": "冷光短章"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Items/Lore_Lantern3",
+      "image": "art/lore/lantern-3.png"
+    },
+    {
+      "id": "lantern-4",
+      "name": {
+        "en": "the lit threshold",
+        "zh": "照门祷文"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Items/Lore_Lantern4",
+      "image": "art/lore/lantern-4.png"
+    },
+    {
+      "id": "lantern-5",
+      "name": {
+        "en": "a treatise on gathered rays",
+        "zh": "聚光论"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Items/Lore_Lantern5",
+      "image": "art/lore/lantern-5.png"
+    },
+    {
+      "id": "lantern-6",
+      "name": {
+        "en": "the ascent ledger",
+        "zh": "登阶笔录"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Items/Lore_Lantern6",
+      "image": "art/lore/lantern-6.png"
+    },
+    {
+      "id": "lantern-7",
+      "name": {
+        "en": "the last key of illumination",
+        "zh": "彻照密钥"
+      },
+      "aspect": {
+        "id": "Lantern",
+        "zh": "灯",
+        "en": "Lantern"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Items/Lore_Lantern7",
+      "image": "art/lore/lantern-7.png"
+    },
+    {
+      "id": "forge-1",
+      "name": {
+        "en": "A Smith's Secret",
+        "zh": "铁匠的秘密"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Catalog/Lore/fragmentforge",
+      "image": "art/lore/forge-1.png"
+    },
+    {
+      "id": "forge-2",
+      "name": {
+        "en": "An Ardent Orison",
+        "zh": "热烈的祷告"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Catalog/Lore/fragmentforgeb",
+      "image": "art/lore/forge-2.png"
+    },
+    {
+      "id": "forge-3",
+      "name": {
+        "en": "A Shaping Chant",
+        "zh": "塑形之咏"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Catalog/Lore/fragmentforgec",
+      "image": "art/lore/forge-3.png"
+    },
+    {
+      "id": "forge-4",
+      "name": {
+        "en": "Callidate Invocation",
+        "zh": "巧匠祷文"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Catalog/Lore/fragmentforged",
+      "image": "art/lore/forge-4.png"
+    },
+    {
+      "id": "forge-5",
+      "name": {
+        "en": "Formula Fissive",
+        "zh": "裂变法术"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Catalog/Lore/fragmentforgee",
+      "image": "art/lore/forge-5.png"
+    },
+    {
+      "id": "forge-6",
+      "name": {
+        "en": "Furnace Paean",
+        "zh": "熔炉颂"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Catalog/Lore/fragmentforgef",
+      "image": "art/lore/forge-6.png"
+    },
+    {
+      "id": "forge-7",
+      "name": {
+        "en": "Mysteries of Making",
+        "zh": "铸造之秘"
+      },
+      "aspect": {
+        "id": "Forge",
+        "zh": "铸",
+        "en": "Forge"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Catalog/Lore/fragmentforgeg",
+      "image": "art/lore/forge-7.png"
+    },
+    {
+      "id": "edge-1",
+      "name": {
+        "en": "A Knife's Secret",
+        "zh": "刀子的秘密"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Catalog/Lore/fragmentedge",
+      "image": "art/lore/edge-1.png"
+    },
+    {
+      "id": "edge-2",
+      "name": {
+        "en": "Chiliarch's Lesson",
+        "zh": "千夫长的教诲"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Catalog/Lore/fragmentedgeb",
+      "image": "art/lore/edge-2.png"
+    },
+    {
+      "id": "edge-3",
+      "name": {
+        "en": "An Operation of the Labhite",
+        "zh": "狻猊行动"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Catalog/Lore/fragmentedgec",
+      "image": "art/lore/edge-3.png"
+    },
+    {
+      "id": "edge-4",
+      "name": {
+        "en": "The Colonel's Names",
+        "zh": "上校的具名者"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Catalog/Lore/fragmentedged",
+      "image": "art/lore/edge-4.png"
+    },
+    {
+      "id": "edge-5",
+      "name": {
+        "en": "The Lionsmith's Names",
+        "zh": "狮子匠的具名者"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Catalog/Lore/fragmentedgee",
+      "image": "art/lore/edge-5.png"
+    },
+    {
+      "id": "edge-6",
+      "name": {
+        "en": "The Alignments of Murder",
+        "zh": "谋杀连珠"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Catalog/Lore/fragmentedgef",
+      "image": "art/lore/edge-6.png"
+    },
+    {
+      "id": "edge-7",
+      "name": {
+        "en": "The Mysteries of Force",
+        "zh": "武力之秘"
+      },
+      "aspect": {
+        "id": "Edge",
+        "zh": "刃",
+        "en": "Edge"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Catalog/Lore/fragmentedgeg",
+      "image": "art/lore/edge-7.png"
+    },
+    {
+      "id": "winter-1",
+      "name": {
+        "en": "A Sexton's Secret",
+        "zh": "守墓人的秘密"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Catalog/Lore/fragmentwinter",
+      "image": "art/lore/winter-1.png"
+    },
+    {
+      "id": "winter-2",
+      "name": {
+        "en": "A White Ceremony",
+        "zh": "纯白之礼"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Catalog/Lore/fragmentwinterb",
+      "image": "art/lore/winter-2.png"
+    },
+    {
+      "id": "winter-3",
+      "name": {
+        "en": "An Operation of the Declining Sun",
+        "zh": "落日行动"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Catalog/Lore/fragmentwinterc",
+      "image": "art/lore/winter-3.png"
+    },
+    {
+      "id": "winter-4",
+      "name": {
+        "en": "Invocation of the Ivory Dove",
+        "zh": "骨白鸽祷文"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Catalog/Lore/fragmentwinterd",
+      "image": "art/lore/winter-4.png"
+    },
+    {
+      "id": "winter-5",
+      "name": {
+        "en": "Recitation of Lost Hours",
+        "zh": "失落司辰的吟诵"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Catalog/Lore/fragmentwintere",
+      "image": "art/lore/winter-5.png"
+    },
+    {
+      "id": "winter-6",
+      "name": {
+        "en": "The Divisions of the Names",
+        "zh": "具名者的分裂"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Catalog/Lore/fragmentwinterf",
+      "image": "art/lore/winter-6.png"
+    },
+    {
+      "id": "winter-7",
+      "name": {
+        "en": "Wolf-Word",
+        "zh": "狼言"
+      },
+      "aspect": {
+        "id": "Winter",
+        "zh": "冬",
+        "en": "Winter"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Catalog/Lore/fragmentwinterg",
+      "image": "art/lore/winter-7.png"
+    },
+    {
+      "id": "heart-1",
+      "name": {
+        "en": "A Thunderous Secret",
+        "zh": "雷鸣的秘密"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Catalog/Lore/fragmentheart",
+      "image": "art/lore/heart-1.png"
+    },
+    {
+      "id": "heart-2",
+      "name": {
+        "en": "Words that Walk",
+        "zh": "行步的言辞"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Catalog/Lore/fragmentheartb",
+      "image": "art/lore/heart-2.png"
+    },
+    {
+      "id": "heart-3",
+      "name": {
+        "en": "A Waking Chant",
+        "zh": "唤醒之咏"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Catalog/Lore/fragmentheartc",
+      "image": "art/lore/heart-3.png"
+    },
+    {
+      "id": "heart-4",
+      "name": {
+        "en": "Geminate Invocation",
+        "zh": "成双祷文"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Catalog/Lore/fragmentheartd",
+      "image": "art/lore/heart-4.png"
+    },
+    {
+      "id": "heart-5",
+      "name": {
+        "en": "Formulae Vigilant",
+        "zh": "警醒法术"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Catalog/Lore/fragmenthearte",
+      "image": "art/lore/heart-5.png"
+    },
+    {
+      "id": "heart-6",
+      "name": {
+        "en": "Velvet Charm",
+        "zh": "丝绒符咒"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Catalog/Lore/fragmentheartf",
+      "image": "art/lore/heart-6.png"
+    },
+    {
+      "id": "heart-7",
+      "name": {
+        "en": "Unceasing Mysteries",
+        "zh": "不休之秘"
+      },
+      "aspect": {
+        "id": "Heart",
+        "zh": "心",
+        "en": "Heart"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Catalog/Lore/fragmentheartg",
+      "image": "art/lore/heart-7.png"
+    },
+    {
+      "id": "grail-1",
+      "name": {
+        "en": "A Red Secret",
+        "zh": "赤红的秘密"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Catalog/Lore/fragmentgrail",
+      "image": "art/lore/grail-1.png"
+    },
+    {
+      "id": "grail-2",
+      "name": {
+        "en": "A Megalesian Incantation",
+        "zh": "伟大的咒语"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Catalog/Lore/fragmentgrailb",
+      "image": "art/lore/grail-2.png"
+    },
+    {
+      "id": "grail-3",
+      "name": {
+        "en": "A Delightful Sacrament",
+        "zh": "悦人的圣礼"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Catalog/Lore/fragmentgrailc",
+      "image": "art/lore/grail-3.png"
+    },
+    {
+      "id": "grail-4",
+      "name": {
+        "en": "Thiatic Invocation",
+        "zh": "酩酊祷文"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Catalog/Lore/fragmentgraild",
+      "image": "art/lore/grail-4.png"
+    },
+    {
+      "id": "grail-5",
+      "name": {
+        "en": "Formulae Voluptuous",
+        "zh": "销魂法术"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Catalog/Lore/fragmentgraile",
+      "image": "art/lore/grail-5.png"
+    },
+    {
+      "id": "grail-6",
+      "name": {
+        "en": "Anthic Elaboration",
+        "zh": "芳卉述论"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Catalog/Lore/fragmentgrailf",
+      "image": "art/lore/grail-6.png"
+    },
+    {
+      "id": "grail-7",
+      "name": {
+        "en": "Devouring Mysteries",
+        "zh": "吞食之秘"
+      },
+      "aspect": {
+        "id": "Grail",
+        "zh": "杯",
+        "en": "Grail"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Catalog/Lore/fragmentgrailg",
+      "image": "art/lore/grail-7.png"
+    },
+    {
+      "id": "moth-1",
+      "name": {
+        "en": "A Barber's Warning",
+        "zh": "理发师的警告"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Catalog/Lore/fragmentmoth",
+      "image": "art/lore/moth-1.png"
+    },
+    {
+      "id": "moth-2",
+      "name": {
+        "en": "A Wood-Whisper",
+        "zh": "林地低语"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Catalog/Lore/fragmentmothb",
+      "image": "art/lore/moth-2.png"
+    },
+    {
+      "id": "moth-3",
+      "name": {
+        "en": "An Ecdysiast's Parable",
+        "zh": "蜕衣舞者的寓言"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Catalog/Lore/fragmentmothc",
+      "image": "art/lore/moth-3.png"
+    },
+    {
+      "id": "moth-4",
+      "name": {
+        "en": "Moldywarp Admonitions",
+        "zh": "鼹鼠的劝诫"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Catalog/Lore/fragmentmothd",
+      "image": "art/lore/moth-4.png"
+    },
+    {
+      "id": "moth-5",
+      "name": {
+        "en": "Centipede Testament",
+        "zh": "蜈蚣的证词"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Catalog/Lore/fragmentmothe",
+      "image": "art/lore/moth-5.png"
+    },
+    {
+      "id": "moth-6",
+      "name": {
+        "en": "Thigh-born Thorax-Sweet",
+        "zh": "诞于股，甜于胸"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Catalog/Lore/fragmentmothf",
+      "image": "art/lore/moth-6.png"
+    },
+    {
+      "id": "moth-7",
+      "name": {
+        "en": "Mare-in-the-Yew",
+        "zh": "杉中牝马"
+      },
+      "aspect": {
+        "id": "Moth",
+        "zh": "蛾",
+        "en": "Moth"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Catalog/Lore/fragmentmothg",
+      "image": "art/lore/moth-7.png"
+    },
+    {
+      "id": "knock-1",
+      "name": {
+        "en": "A Locksmith's Secret",
+        "zh": "锁匠的秘密"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Catalog/Lore/fragmentknock",
+      "image": "art/lore/knock-1.png"
+    },
+    {
+      "id": "knock-2",
+      "name": {
+        "en": "An Iguvine Rite",
+        "zh": "伊库维姆仪式之一"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Catalog/Lore/fragmentknockb",
+      "image": "art/lore/knock-2.png"
+    },
+    {
+      "id": "knock-3",
+      "name": {
+        "en": "A Consent of Wounds",
+        "zh": "伤口通行权"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Catalog/Lore/fragmentknockc",
+      "image": "art/lore/knock-3.png"
+    },
+    {
+      "id": "knock-4",
+      "name": {
+        "en": "Meniscate Invocation",
+        "zh": "弧月祷文"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Catalog/Lore/fragmentknockd",
+      "image": "art/lore/knock-4.png"
+    },
+    {
+      "id": "knock-5",
+      "name": {
+        "en": "Formulae Ophidian",
+        "zh": "蚺虵法术"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Catalog/Lore/fragmentknocke",
+      "image": "art/lore/knock-5.png"
+    },
+    {
+      "id": "knock-6",
+      "name": {
+        "en": "Liminal Evocation",
+        "zh": "门阈唤起"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Catalog/Lore/fragmentknockf",
+      "image": "art/lore/knock-6.png"
+    },
+    {
+      "id": "knock-7",
+      "name": {
+        "en": "Mysteries of Opening",
+        "zh": "开启之秘"
+      },
+      "aspect": {
+        "id": "Knock",
+        "zh": "启",
+        "en": "Knock"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Catalog/Lore/fragmentknockg",
+      "image": "art/lore/knock-7.png"
+    },
+    {
+      "id": "secrethistories-1",
+      "name": {
+        "en": "An Occult Scrap",
+        "zh": "密教残篇"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 1,
+      "points": 2,
+      "marketValue": "120",
+      "texture": "Cultist/Catalog/Lore/fragmentsecrethistories",
+      "image": "art/lore/secrethistories-1.png"
+    },
+    {
+      "id": "secrethistories-2",
+      "name": {
+        "en": "A Furtive Truth",
+        "zh": "鬼祟的真相"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 2,
+      "points": 4,
+      "marketValue": "165",
+      "texture": "Cultist/Catalog/Lore/fragmentsecrethistoriesb",
+      "image": "art/lore/secrethistories-2.png"
+    },
+    {
+      "id": "secrethistories-3",
+      "name": {
+        "en": "A Forgotten Chronicle",
+        "zh": "被遗忘的史籍"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 3,
+      "points": 6,
+      "marketValue": "210",
+      "texture": "Cultist/Catalog/Lore/fragmentsecrethistoriesc",
+      "image": "art/lore/secrethistories-3.png"
+    },
+    {
+      "id": "secrethistories-4",
+      "name": {
+        "en": "Forbidden Epic",
+        "zh": "禁断的史诗"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 4,
+      "points": 8,
+      "marketValue": "255",
+      "texture": "Cultist/Catalog/Lore/fragmentsecrethistoriesd",
+      "image": "art/lore/secrethistories-4.png"
+    },
+    {
+      "id": "secrethistories-5",
+      "name": {
+        "en": "Unresolved Ambiguity",
+        "zh": "悬而未定的模棱两可"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 5,
+      "points": 10,
+      "marketValue": "300",
+      "texture": "Cultist/Catalog/Lore/fragmentsecrethistoriese",
+      "image": "art/lore/secrethistories-5.png"
+    },
+    {
+      "id": "secrethistories-6",
+      "name": {
+        "en": "Vagabond's Map",
+        "zh": "浪游旅人的地图"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 6,
+      "points": 12,
+      "marketValue": "345",
+      "texture": "Cultist/Catalog/Lore/fragmentsecrethistoriesf",
+      "image": "art/lore/secrethistories-6.png"
+    },
+    {
+      "id": "secrethistories-7",
+      "name": {
+        "en": "Port Noon Anecdote",
+        "zh": "午港奇闻"
+      },
+      "aspect": {
+        "id": "SecretHistories",
+        "zh": "秘史",
+        "en": "Secret Histories"
+      },
+      "tier": 7,
+      "points": 14,
+      "marketValue": "390",
+      "texture": "Cultist/Catalog/Lore/fragmentsecrethistoriesg",
+      "image": "art/lore/secrethistories-7.png"
+    }
+  ],
+  "gates": [
+    {
+      "zh": "林地",
+      "en": "The Wood"
+    },
+    {
+      "zh": "纯白之门",
+      "en": "The White Gate"
+    },
+    {
+      "zh": "牡鹿之门",
+      "en": "The Antler Gate"
+    },
+    {
+      "zh": "蜘蛛之门",
+      "en": "The Silk Gate"
+    },
+    {
+      "zh": "孔雀之门",
+      "en": "The Iridescent Gate"
+    }
+  ]
+}

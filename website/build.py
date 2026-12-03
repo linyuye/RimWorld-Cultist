@@ -21,6 +21,7 @@ def page(title, description, canonical, active, body, script=""):
     log = "/" if active == "log" else LOG
     overview_active = ' aria-current="page"' if active == "overview" else ""
     log_active = ' aria-current="page"' if active == "log" else ""
+    wiki_nav = '\n      <a class="nav-link" href="/wiki/">百科</a>' if active == "log" else ""
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -43,7 +44,7 @@ def page(title, description, canonical, active, body, script=""):
     <a class="brand" href="{overview}"><span class="mark" aria-hidden="true">✦</span>cultist</a>
     <nav aria-label="主导航">
       <a class="nav-link" href="{overview}"{overview_active}>Mod 介绍</a>
-      <a class="nav-link" href="{log}"{log_active}>更新日志</a>
+      <a class="nav-link" href="{log}"{log_active}>更新日志</a>{wiki_nav}
     </nav>
   </header>
   <main class="shell" id="main">{body}</main>

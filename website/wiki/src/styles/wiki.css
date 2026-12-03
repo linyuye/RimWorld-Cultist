@@ -1,0 +1,69 @@
+:root {
+  --sl-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --sl-color-accent-low: #3d3020;
+  --sl-color-accent: #f6d08b;
+  --sl-color-accent-high: #ffe6b2;
+  --sl-color-white: #f2f1e9;
+  --sl-color-gray-1: #e0e6de;
+  --sl-color-gray-2: #bac7c4;
+  --sl-color-gray-3: #97aaa6;
+  --sl-color-gray-4: #4d6261;
+  --sl-color-gray-5: #304041;
+  --sl-color-gray-6: #151f20;
+  --sl-color-gray-7: #101819;
+  --sl-color-black: #0c1314;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f6ead3;
+  --sl-color-accent: #805518;
+  --sl-color-accent-high: #543710;
+  --sl-color-white: #1a2929;
+  --sl-color-gray-1: #2c3b39;
+  --sl-color-gray-2: #465c57;
+  --sl-color-gray-3: #586d68;
+  --sl-color-gray-4: #8f9f96;
+  --sl-color-gray-5: #c4cdc1;
+  --sl-color-gray-6: #e4eadf;
+  --sl-color-gray-7: #eef0e8;
+  --sl-color-black: #f8f7ef;
+}
+[data-has-sidebar] .site-title { letter-spacing: -.02em; }
+[data-has-sidebar] .sl-markdown-content table { font-variant-numeric: tabular-nums; }
+[data-has-sidebar] .sl-markdown-content th { color: var(--sl-color-accent-high); background: var(--sl-color-gray-6); }
+[data-has-sidebar] .sl-markdown-content td { vertical-align: top; }
+[data-has-sidebar] .right-sidebar-panel { border-inline-start: 1px solid var(--sl-color-gray-5); }
+[data-has-sidebar] .main-frame h1 { letter-spacing: -.035em; }
+main:has(.atlas-cover) > .content-panel:first-child { display: none; }
+.atlas-cover {
+  display: grid; align-items: end; min-height: clamp(370px, 52vw, 535px); padding: clamp(22px, 6vw, 67px);
+  border: 1px solid #53635a; border-radius: 32px; overflow: hidden; color: #f2f1e9;
+  background: linear-gradient(90deg,#071012fa 0%,#0a1619dc 35%,#111e2265 67%,#10262316),
+    var(--cover) 65% 54% / cover no-repeat, #112525;
+}
+.atlas-copy { max-width: 570px; }
+.atlas-cover .atlas-version { color: #f6d08b; font-size: .83rem; letter-spacing: .08em; font-weight: 700; }
+.atlas-cover h1 { margin: .5rem 0 1rem; color: inherit; line-height: 1.02; font-size: clamp(2.8rem, 7vw, 5.6rem); letter-spacing: -.06em; }
+.atlas-copy > p:last-of-type { max-width: 38ch; color: #e0e6de; font-size: clamp(1rem, 2vw, 1.18rem); }
+.atlas-actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.atlas-actions a { display: inline-flex; align-items: center; gap: .55rem; border-radius: 999px; padding: .7rem 1.1rem; font-weight: 690; text-decoration: none; margin: 0; }
+.atlas-actions .atlas-primary { background: #f6d08b; color: #22180d; }
+.atlas-actions .atlas-secondary { border: 1px solid #b8d5ca65; background: #ecf6e827; color: #f2f1e9; }
+.atlas-section { margin-block-start: 2.6rem; }
+.atlas-section h2 { margin-block-end: 1rem; letter-spacing: -.035em; }
+.atlas-grid, .atlas-aspects { display: grid; gap: .75rem; }
+.atlas-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); }
+.atlas-aspects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); }
+.atlas-grid a, .atlas-aspects a {
+  border: 1px solid var(--sl-color-gray-5); background: var(--sl-color-gray-7); color: var(--sl-color-white);
+  border-radius: 19px; text-decoration: none; margin: 0; padding: 1rem; transition: border-color .16s, background .16s;
+}
+.atlas-grid a:hover, .atlas-aspects a:hover { border-color: var(--sl-color-accent); background-color: var(--sl-color-gray-6); }
+.atlas-grid a { display: grid; grid-template-columns: 23px 1fr 18px; align-items: center; gap: .8rem; }
+.atlas-grid a svg { color: var(--sl-color-accent); }
+.atlas-grid a span span, .atlas-aspects a small { display: block; color: var(--sl-color-gray-2); font-size: .86rem; margin-top: .15rem; }
+.atlas-aspects a { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: .25rem .65rem; min-block-size: 95px; }
+.atlas-aspects img { grid-row: span 2; object-fit: contain; margin: 0; }
+.atlas-aspects span { font-weight: 690; }
+.atlas-aspects small { margin: 0; line-height: 1.3; }
+.atlas-footer { border-block-start: 1px solid var(--sl-color-gray-5); padding-block: 1.2rem; margin-top: 2.5rem; color: var(--sl-color-gray-2); font-size: .85rem; }
+@media (max-width: 520px) { .atlas-cover { border-radius: 23px; background-position: 64% center; } }
