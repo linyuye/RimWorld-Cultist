@@ -4,20 +4,19 @@
   <Cultist.Altar.Promote>请求晋升</Cultist.Altar.Promote>
   <Cultist.Altar.Mark>刻录下一道印记</Cultist.Altar.Mark>
   <Cultist.Altar.Vigil>开启四星守夜人之怆</Cultist.Altar.Vigil>
-  <Cultist.AltarSummary>印记 {0}/6 · 已研读 {1}/7 阶 · 灯影响 {2} · 入迷 {3} · 恐惧 {4} · 追忆 {5} · 安逸 {6}</Cultist.AltarSummary>
-  <Cultist.NeedLantern>只有灯相教徒可以达到三级。</Cultist.NeedLantern>
-  <Cultist.NeedPromotionInputs>需要至少六点灯影响。</Cultist.NeedPromotionInputs>
+  <Cultist.AltarSummary>印记 {0}/6 · 已研读 {1}/7 阶 · {7}影响 {2} · 入迷 {3} · 恐惧 {4} · 追忆 {5} · 安逸 {6}</Cultist.AltarSummary>
+  <Cultist.NeedPromotionInputs>教主需要一份强度至少为 {1} 的{0}影响。</Cultist.NeedPromotionInputs>
   <Cultist.RankMaximum>此教徒已达最高等级。</Cultist.RankMaximum>
   <Cultist.NeedResearch>完成光之研习。</Cultist.NeedResearch>
   <Cultist.NeedDisciple>将另一名教徒晋升至二级，并让其来到本地图。</Cultist.NeedDisciple>
-  <Cultist.NeedGear>穿上观测员外套或装备刻光针。</Cultist.NeedGear>
+  <Cultist.NeedGear>让教主穿戴{0}的密教装备。</Cultist.NeedGear>
   <Cultist.SuccessorMade>{0}已接任教主。</Cultist.SuccessorMade>
   <Cultist.Promoted>{0}已晋升为{1}。</Cultist.Promoted>
   <Cultist.Rank.2>门徒</Cultist.Rank.2>
   <Cultist.Rank.3>先见者</Cultist.Rank.3>
   <Cultist.MarkEarned>教会已刻录第{0}道印记，共六道。</Cultist.MarkEarned>
   <Cultist.VigilUnavailable>这座祭坛现在无法引来挑战，请稍后再试。</Cultist.VigilUnavailable>
-  <Cultist.VigilStarted>守夜已经开始。保护祭坛和教主，击退袭击者，并坚持六小时。</Cultist.VigilStarted>
+  <Cultist.VigilStarted>守夜开始。保护祭坛和教主 {0} 小时，并击退袭击者。</Cultist.VigilStarted>
   <Cultist.VigilFailed>守夜中断。准备好后可在祭坛重新开始。</Cultist.VigilFailed>
   <Cultist.EndingPrompt>门扉已开。教主将归来，还是飞升离去？</Cultist.EndingPrompt>
   <Cultist.ReturnChoice>以长生者身份归来</Cultist.ReturnChoice>
@@ -37,9 +36,9 @@
   <Cultist.Altar.RelieveComfort>以安逸缓解恐惧</Cultist.Altar.RelieveComfort>
   <Cultist.Altar.RelieveComfortCountdown>以安逸缓解恐惧（剩余 {0} 小时）</Cultist.Altar.RelieveComfortCountdown>
   <Cultist.Relieved>{0}的心绪平复了一些。</Cultist.Relieved>
-  <Cultist.FearWarning>恐惧正在逼近{0}。</Cultist.FearWarning>
-  <Cultist.DespairCrisis>{0}陷入了绝望。选中教主，右键观测祭坛，在「以安逸缓解恐惧」查看剩余时间和缓解办法。</Cultist.DespairCrisis>
-  <Cultist.Altar.DespairMissingComfort>剩余 {0} 小时。缺少安逸，可在漫宿林地的古井寻找「回返的生机」。</Cultist.Altar.DespairMissingComfort>
+  <Cultist.FearWarning>{0}已有两份恐惧。再添一份就会陷入绝望。</Cultist.FearWarning>
+  <Cultist.DespairCrisis>{0}的恐惧已累积到三份。六小时后若仍有三份或更多，{0}将会死亡。\n\n选中{0}，右键观测祭坛，以安逸缓解恐惧。有入迷时也可用恐惧平复入迷。缺少安逸时，能作画的教徒可在「研习与作画」中画下自己的恐惧。</Cultist.DespairCrisis>
+  <Cultist.Altar.DespairMissingComfort>还剩 {0} 小时。缺少安逸。可在林地古井寻找「回返的生机」，或在「研习与作画」中画下恐惧。</Cultist.Altar.DespairMissingComfort>
   <Cultist.Reward.Fear>面对令人不安的倒影</Cultist.Reward.Fear>
   <Cultist.Reward.Comfort>带回片刻安逸</Cultist.Reward.Comfort>
   <Cultist.DarkSeason>长影漫延的时节让教主又添一份恐惧。</Cultist.DarkSeason>

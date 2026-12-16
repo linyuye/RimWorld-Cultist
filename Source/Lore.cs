@@ -18,7 +18,7 @@ public sealed class RitualMaterialProperties : CompProperties
 public sealed class RitualMaterial : ThingComp
 {
     private RitualMaterialProperties Material => (RitualMaterialProperties)props;
-    public Aspect Aspect => Material.aspect;
+    public Aspect Aspect => parent.TryGetComp<CultistBookComp>()?.ReadingAspect ?? Material.aspect;
     public int LoreTier => Material.loreTier;
     public int ToolLight => Material.toolLight;
     public int AspectValue => LoreTier > 0 ? LoreTier * 2 : ToolLight;
@@ -176,7 +176,7 @@ public sealed partial class Campaign
         item is { Spawned: true } && item.Map == site.Map && !item.IsForbidden(pawn)
         && item.Position.InHorDistOf(site.Position, RiteRadius);
 
-    internal static IEnumerable<Thing> NearbyMaterials(Pawn pawn, Thing site)
+    internal static IEnumerable<Thing> NearbyMaterials(Pawn pawn, Thing site, DreamworkDef art = null)
     {
         if (site is not { Spawned: true } || pawn.Map != site.Map)
             yield break;
@@ -186,7 +186,8 @@ public sealed partial class Campaign
                 continue;
             foreach (Thing item in cell.GetThingList(site.Map))
             {
-                if (item.TryGetComp<RitualMaterial>() != null && !item.IsForbidden(pawn)
+                if ((item.TryGetComp<RitualMaterial>() != null || item.def == art?.fabric || item.def == art?.canvas)
+                    && !item.IsForbidden(pawn)
                     && pawn.CanReserveAndReach(item, PathEndMode.Touch, Danger.Some))
                     yield return item;
             }

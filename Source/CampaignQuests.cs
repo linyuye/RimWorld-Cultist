@@ -180,7 +180,9 @@ public sealed partial class Campaign
 
     private void TickSideQuests()
     {
-        if (marks >= 4 && seerQuest == null && !ranks.Values.Any(rank => rank >= 3))
+        if (ChurchAspect == Aspect.SecretHistories && seerQuest != null)
+            EndCampaignQuest(ref seerQuest, QuestEndOutcome.Unknown);
+        if (ChurchAspect != Aspect.SecretHistories && marks >= 4 && seerQuest == null && !ranks.Values.Any(rank => rank >= 3))
             seerQuest = CreateCampaignQuest("Cultist.Quest.Seer.Title".Translate(),
                 "Cultist.Quest.Seer.Description".Translate(ActivePath.promotionInfluenceCost), 1);
         if (seerQuest?.State == QuestState.Ongoing && ranks.Values.Any(rank => rank >= 3))

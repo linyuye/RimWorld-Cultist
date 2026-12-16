@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cultist.Dreamwork.Title>研习与作画</Cultist.Dreamwork.Title>
+  <Cultist.Dreamwork.QuestTitle>司辰画集</Cultist.Dreamwork.QuestTitle>
+  <Cultist.Dreamwork.Quest>教徒已经画下 {0}/{1} 幅独作。选中教徒，右键观测祭坛，在「研习与作画」的画集中查看余下的题材。画过的作品即使遗失，仍计入画集。\n\n集齐后，教会会收到{2}。\n\n尚缺的作品\n{3}</Cultist.Dreamwork.Quest>
+  <Cultist.Dreamwork.Gift>最后一幅独作落笔时，画中多出了两个人。教会获得了{0}。</Cultist.Dreamwork.Gift>
+  <Cultist.Dreamwork.Open>研习与作画…</Cultist.Dreamwork.Open>
+  <Cultist.Dreamwork.Description>查看此人的影响、恐惧与入迷。可在观测祭坛研习影响、平复心绪或作画。</Cultist.Dreamwork.Description>
+  <Cultist.Dreamwork.Heading>{0}的梦境</Cultist.Dreamwork.Heading>
+  <Cultist.Dreamwork.Cards>梦境</Cultist.Dreamwork.Cards>
+  <Cultist.Dreamwork.Gallery>画集 {0}/{1}</Cultist.Dreamwork.Gallery>
+  <Cultist.Dreamwork.Empty>还没有可用的梦境。让教主夜间入梦，或让教徒研读藏有影响的书。</Cultist.Dreamwork.Empty>
+  <Cultist.Dreamwork.Stock>祭坛 {0} 格内有布料 ×{1}</Cultist.Dreamwork.Stock>
+  <Cultist.Dreamwork.Tool>{0} {1} · 仪式器</Cultist.Dreamwork.Tool>
+  <Cultist.Dreamwork.MasterRule>艺术达到 {1} 级，且{0}影响与同相秘传合计至少 {2} 点时，可用 {3} 份布料完成此画。每局限作一幅。用于仪式时提供 {4} 点{0}。</Cultist.Dreamwork.MasterRule>
+  <Cultist.Dreamwork.Influence>{0} {1} · {2} 小时后衰变</Cultist.Dreamwork.Influence>
+  <Cultist.Dreamwork.Expires>最早一份还剩 {0} 小时</Cultist.Dreamwork.Expires>
+  <Cultist.Dreamwork.Decay>每 {0} 小时衰变一次　{1}</Cultist.Dreamwork.Decay>
+  <Cultist.Dreamwork.Urgent>距危机结算 {0} 小时</Cultist.Dreamwork.Urgent>
+  <Cultist.Dreamwork.Danger>还剩 {0} 小时。到期仍有三份或更多，{1}会死亡。</Cultist.Dreamwork.Danger>
+  <Cultist.Dreamwork.Countdown>{0}（剩余 {1} 小时）</Cultist.Dreamwork.Countdown>
+  <Cultist.Dreamwork.NoMemory>剩余 {0} 小时。缺少追忆或恐惧。可在「研习与作画」中用画作唤回追忆。</Cultist.Dreamwork.NoMemory>
+  <Cultist.Dreamwork.Canvases>祭坛附近有 {0} 幅</Cultist.Dreamwork.Canvases>
+  <Cultist.Dreamwork.Soothe>消耗一份安逸与一份恐惧，获得一瞬追忆。</Cultist.Dreamwork.Soothe>
+  <Cultist.Dreamwork.Ground>消耗一瞬追忆和一份入迷。</Cultist.Dreamwork.Ground>
+  <Cultist.Dreamwork.Balance>恐惧与入迷各减少一份，获得一瞬追忆。</Cultist.Dreamwork.Balance>
+  <Cultist.Dreamwork.MemoryUse>入梦时可窥看一张暗牌，也可用来研习影响或平复入迷。</Cultist.Dreamwork.MemoryUse>
+  <Cultist.Dreamwork.Distract>用画作引开猎人</Cultist.Dreamwork.Distract>
+  <Cultist.Dreamwork.DistractCost>交出一幅漫宿画，终止本次调查。恶名仍在。</Cultist.Dreamwork.DistractCost>
+  <Cultist.Dreamwork.Recall>唤回一瞬追忆</Cultist.Dreamwork.Recall>
+  <Cultist.Dreamwork.RecallCost>消耗一幅漫宿画，获得一瞬追忆，持续 24 小时。</Cultist.Dreamwork.RecallCost>
+  <Cultist.Dreamwork.Combine>合并为{0}影响 {1}</Cultist.Dreamwork.Combine>
+  <Cultist.Dreamwork.CombineCost>消耗两份同相、同强度的影响。</Cultist.Dreamwork.CombineCost>
+  <Cultist.Dreamwork.Intensify>增强为{0}影响 {1}</Cultist.Dreamwork.Intensify>
+  <Cultist.Dreamwork.IntensifyCost>消耗这份影响和一瞬追忆。</Cultist.Dreamwork.IntensifyCost>
+  <Cultist.Dreamwork.Subvert>拗转为{0}影响 {1}</Cultist.Dreamwork.Subvert>
+  <Cultist.Dreamwork.SubvertCost>消耗一瞬追忆，保留原有衰变时间。</Cultist.Dreamwork.SubvertCost>
+  <Cultist.Dreamwork.Book>借阅 {1} 阶以上{0}秘传。</Cultist.Dreamwork.Book>
+  <Cultist.Dreamwork.Paint>描绘漫宿</Cultist.Dreamwork.Paint>
+  <Cultist.Dreamwork.PaintCost>消耗这份影响和 {0} 份布料。基础恶名 +{1}。</Cultist.Dreamwork.PaintCost>
+  <Cultist.Dreamwork.Create>创作{0}</Cultist.Dreamwork.Create>
+  <Cultist.Dreamwork.CreateCost>消耗{0}影响 {1} 和 {2} 份布料，获得一份安逸。基础恶名 +{3}。</Cultist.Dreamwork.CreateCost>
+  <Cultist.Dreamwork.Painted>已完成</Cultist.Dreamwork.Painted>
+  <Cultist.Dreamwork.CannotPaint>此人无法从事艺术工作。</Cultist.Dreamwork.CannotPaint>
+  <Cultist.Dreamwork.NeedArtist>需要艺术 {0} 级。</Cultist.Dreamwork.NeedArtist>
+  <Cultist.Dreamwork.NeedFabric>祭坛 {1} 格内需要 {0} 份可用布料。</Cultist.Dreamwork.NeedFabric>
+  <Cultist.Dreamwork.NeedLore>祭坛附近缺少至少 {1} 阶的{0}秘传。</Cultist.Dreamwork.NeedLore>
+  <Cultist.Dreamwork.NeedAltar>需要一座可以前往的空闲观测祭坛。</Cultist.Dreamwork.NeedAltar>
+  <Cultist.Dreamwork.NeedTwin>需要另一份同相、同强度的影响。</Cultist.Dreamwork.NeedTwin>
+  <Cultist.Dreamwork.NeedMemory>缺少一瞬追忆。</Cultist.Dreamwork.NeedMemory>
+  <Cultist.Dreamwork.Missing>缺少{0}。</Cultist.Dreamwork.Missing>
+  <Cultist.Dreamwork.NeedCanvas>祭坛 {0} 格内缺少漫宿画。</Cultist.Dreamwork.NeedCanvas>
+  <Cultist.Dreamwork.Max>这份影响已达最高强度。</Cultist.Dreamwork.Max>
+  <Cultist.Dreamwork.Faded>所选的梦境已改变，请重新选择。</Cultist.Dreamwork.Faded>
+  <Cultist.Dreamwork.NoInquiry>这次调查已经结束。</Cultist.Dreamwork.NoInquiry>
+  <Cultist.Dreamwork.InputsChanged>材料已移走或被禁用。备齐后可重新开始。</Cultist.Dreamwork.InputsChanged>
+  <Cultist.Dreamwork.NoRoom>祭坛附近没有放画的地方。腾出一格后再试。</Cultist.Dreamwork.NoRoom>
+  <Cultist.Dreamwork.Remembered>{0}平复了心绪，留下一瞬追忆。</Cultist.Dreamwork.Remembered>
+  <Cultist.Dreamwork.Recalled>{0}从画中唤回了一瞬追忆。</Cultist.Dreamwork.Recalled>
+  <Cultist.Dreamwork.Studied>{0}获得了{1}影响 {2}。</Cultist.Dreamwork.Studied>
+  <Cultist.Dreamwork.PaintedCanvas>{0}完成了{1}。</Cultist.Dreamwork.PaintedCanvas>
+  <Cultist.Dreamwork.Mastered>{0}完成了{1}，获得一份安逸。</Cultist.Dreamwork.Mastered>
+  <Cultist.Dreamwork.CardStatus>一瞬追忆 {0}　恐惧 {1}/3　入迷 {2}/3</Cultist.Dreamwork.CardStatus>
+  <Cultist.Dreamwork.Glimpse>窥看 · 耗一瞬追忆</Cultist.Dreamwork.Glimpse>
+  <Cultist.Dreamwork.GlimpseTip>每场梦可窥看一次，翻开后仍能选择其他牌。</Cultist.Dreamwork.GlimpseTip>
+  <Cultist.Dreamwork.Pool>每张牌的抽取机会</Cultist.Dreamwork.Pool>
+  <Cultist.Dreamwork.Locked>刻录第 {0} 道印记后开启。</Cultist.Dreamwork.Locked>
+  <Cultist.Investigation.Title>防剿局正在调查</Cultist.Investigation.Title>
+  <Cultist.Investigation.Body>离奇之感残留不去。猎人在打听这座定居点。\n\n在 {0} 小时内将恶名降至 40 以下，或让教徒在当地观测祭坛的「研习与作画」中交出{1}，引开猎人。否则防剿局将发起袭击。</Cultist.Investigation.Body>
+  <Cultist.Investigation.Time>防剿局调查还剩 {0} 小时</Cultist.Investigation.Time>
+  <Cultist.Investigation.Diverted>{0}交出了画作。猎人循着画中阶梯去了别处。</Cultist.Investigation.Diverted>
+  <Cultist.Investigation.Quiet>猎人合上了卷宗。这次调查结束了。</Cultist.Investigation.Quiet>
+  <Cultist.Dreamwork.DespairTitle>{0}陷入绝望</Cultist.Dreamwork.DespairTitle>
+  <Cultist.Dreamwork.FascinationTitle>{0}沉溺于辉光</Cultist.Dreamwork.FascinationTitle>
+  <Cultist.AnyAspect>任意性相</Cultist.AnyAspect>
+  <Cultist.NeedMatchingMember>只有{0}相门徒能晋升至三阶。</Cultist.NeedMatchingMember>
+</LanguageData>

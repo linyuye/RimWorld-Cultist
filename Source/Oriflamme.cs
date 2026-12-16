@@ -52,12 +52,14 @@ public sealed partial class Campaign
 {
     private List<OriflammeOffer> oriflammeOffers = new();
     private int oriflammeRefreshTick = -1;
+    internal CultPathDef OriflammeFocus;
     private HashSet<string> recruitedNamedFollowers = new();
 
     private void ExposeOriflamme()
     {
         Scribe_Collections.Look(ref oriflammeOffers, "oriflammeOffers", LookMode.Deep);
         Scribe_Values.Look(ref oriflammeRefreshTick, "oriflammeRefreshTick", -1);
+        Scribe_Defs.Look(ref OriflammeFocus, "oriflammeFocus");
         Scribe_Collections.Look(ref recruitedNamedFollowers, "recruitedNamedFollowers", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -86,12 +88,7 @@ public sealed partial class Campaign
         oriflammeOffers.Clear();
         oriflammeRefreshTick = now + GenDate.TicksPerDay * 10;
 
-        // 3 random Cultist books
-        var books = DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(d => d.tradeTags != null && d.tradeTags.Contains("CultistBook"))
-            .InRandomOrder()
-            .Take(3);
-        foreach (ThingDef book in books)
+        foreach (ThingDef book in SelectAuctionBooks())
         {
             oriflammeOffers.Add(new OriflammeOffer
             {
@@ -143,6 +140,36 @@ public sealed partial class Campaign
         }
     }
 
+    private IEnumerable<ThingDef> SelectAuctionBooks()
+    {
+        // A translated copy and its original tell the same story. Offer at most one of them.
+        var editions = DefDatabase<ThingDef>.AllDefsListForReading
+            .Where(def => def.tradeTags?.Contains("CultistBook") == true)
+            .Select(def => (Book: def, Props: def.GetCompProperties<CultistBookProperties>()))
+            .InRandomOrder().ToList();
+        if (editions.Count == 0)
+            yield break;
+        var known = library.Select(book => book.GetCompProperties<CultistBookProperties>().readingKey).ToHashSet();
+        var matching = editions.Where(e => OriflammeFocus == null ||
+            (e.Props is { grantsLoreTier: > 0 } && e.Props.Readings.Contains(OriflammeFocus.aspect))).ToList();
+        if (matching.Count == 0)
+            matching = editions;
+        var choice = matching.FirstOrDefault(e => !string.IsNullOrEmpty(e.Props?.readingKey)
+            && !known.Contains(e.Props.readingKey));
+        if (choice.Book == null)
+            choice = matching[0];
+        var offered = new HashSet<string> { choice.Props?.readingKey ?? choice.Book.defName };
+        yield return choice.Book;
+        foreach (var edition in editions)
+        {
+            if (!offered.Add(edition.Props?.readingKey ?? edition.Book.defName))
+                continue;
+            yield return edition.Book;
+            if (offered.Count == 3)
+                yield break;
+        }
+    }
+
     private CultistNamedFollowerDef PickUnrecruitedNamedFollower()
     {
         var all = DefDatabase<CultistNamedFollowerDef>.AllDefsListForReading
@@ -187,7 +214,14 @@ public sealed partial class Campaign
 
     internal bool TryBuyOriflammeOffer(OriflammeOffer offer, Pawn buyer)
     {
-        if (offer == null || offer.Sold || buyer?.Map == null)
+        if (offer == null || offer.Sold || buyer is not { Spawned: true, IsColonistPlayerControlled: true }
+            || !GetOriflammeOffers().Contains(offer))
+            return false;
+        ThingDef itemDef = offer.IsNamedFollowerLead ? null : DefDatabase<ThingDef>.GetNamedSilentFail(offer.DefName);
+        if (offer.IsNamedFollowerLead
+            ? recruitedNamedFollowers.Contains(offer.DefName)
+                || DefDatabase<CultistNamedFollowerDef>.GetNamedSilentFail(offer.DefName) == null
+            : itemDef == null)
             return false;
         if (!TryConsumeSpintria(buyer.Map, offer.CostSpintria))
         {
@@ -203,15 +237,11 @@ public sealed partial class Campaign
             return true;
         }
 
-        ThingDef itemDef = DefDatabase<ThingDef>.GetNamedSilentFail(offer.DefName);
-        if (itemDef != null)
-        {
-            Thing item = ThingMaker.MakeThing(itemDef);
-            DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(buyer.Map), buyer.Map, new List<Thing> { item });
-            PlayCultistSound("Cultist_Sfx_RiteComplete");
-            Messages.Message("Cultist.Oriflamme.Bought".Translate(itemDef.LabelCap, offer.CostSpintria),
-                buyer, MessageTypeDefOf.PositiveEvent);
-        }
+        Thing item = ThingMaker.MakeThing(itemDef);
+        DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(buyer.Map), buyer.Map, new List<Thing> { item });
+        PlayCultistSound("Cultist_Sfx_RiteComplete");
+        Messages.Message("Cultist.Oriflamme.Bought".Translate(itemDef.LabelCap, offer.CostSpintria),
+            buyer, MessageTypeDefOf.PositiveEvent);
         return true;
     }
 
@@ -250,67 +280,146 @@ public sealed partial class Campaign
 
 public sealed class OriflammeWindow : Window
 {
+    public override bool CausesMessageBackground() => true;
+
+    private sealed record Lot(OriflammeOffer Offer, Texture2D Icon, string Title, string Summary, string Tooltip);
     private readonly Campaign campaign;
     private readonly Pawn buyer;
+    private readonly List<Lot> lots;
+    private readonly CultistCatalogDef shop = CultistCatalogDef.BySourceId("locationauctionhouse");
     private Vector2 scroll;
+    private float contentHeight;
 
     public OriflammeWindow(Campaign campaign, Pawn buyer)
     {
         this.campaign = campaign;
         this.buyer = buyer;
+        lots = campaign.GetOriflammeOffers().Select(Describe).ToList();
         forcePause = true;
+        doCloseX = true;
         doCloseButton = true;
         absorbInputAroundWindow = true;
     }
 
-    public override Vector2 InitialSize => new(660, 540);
+    public override Vector2 InitialSize => new(Mathf.Min(842f, UI.screenWidth - 24f),
+        Mathf.Min(656f, UI.screenHeight - 24f));
+
+    private Lot Describe(OriflammeOffer offer)
+    {
+        if (offer.IsNamedFollowerLead)
+        {
+            var follower = DefDatabase<CultistNamedFollowerDef>.GetNamedSilentFail(offer.DefName);
+            if (follower != null)
+            {
+                string path = follower.iconPath ?? "Cultist/Icons/Aspect_" + follower.affinity;
+                return new Lot(offer, ContentFinder<Texture2D>.Get(path),
+                    "Cultist.Oriflamme.FollowerLeadTitle".Translate(follower.label),
+                    "Cultist.Oriflamme.FollowerLeadDesc".Translate(("Cultist.Aspect." + follower.affinity).Translate()),
+                    follower.description);
+            }
+        }
+        var def = DefDatabase<ThingDef>.GetNamedSilentFail(offer.DefName);
+        if (def == null)
+            return new Lot(offer, null, offer.DefName, "", "");
+        string text = def.description;
+        if (def.GetCompProperties<CultistBookProperties>() is { } book)
+        {
+            text = book.StudySummary();
+            if (!string.IsNullOrEmpty(book.readingKey))
+            {
+                bool known = campaign.Library.Any(t => t.GetCompProperties<CultistBookProperties>().readingKey == book.readingKey);
+                text = (known ? "Cultist.Auction.Filed" : "Cultist.Auction.New").Translate() + " · " + text;
+            }
+        }
+        else if (def.GetCompProperties<RitualMaterialProperties>() is { toolLight: > 0 } tool)
+            text = "Cultist.Dreamwork.Tool".Translate(("Cultist.Aspect." + tool.aspect).Translate(), tool.toolLight);
+        return new Lot(offer, def.uiIcon, def.LabelCap, text, def.description);
+    }
+
+    private void ChooseFocus()
+    {
+        var options = new List<FloatMenuOption>
+        {
+            new("Cultist.AnyAspect".Translate(), () => campaign.OriflammeFocus = null)
+        };
+        foreach (var path in DefDatabase<CultPathDef>.AllDefsListForReading.Where(p => p.playable))
+            options.Add(new FloatMenuOption(("Cultist.Aspect." + path.aspect).Translate(),
+                () => campaign.OriflammeFocus = path));
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
 
     public override void DoWindowContents(Rect inRect)
     {
-        var offers = campaign.GetOriflammeOffers();
-        int owned = campaign.CountSpintriaOnMap(buyer?.Map);
-        Widgets.Label(inRect.TopPartPixels(32f),
-            "Cultist.Oriflamme.WindowHeader".Translate(owned, campaign.OriflammeRefreshDaysLeft()));
-
-        var listRect = new Rect(inRect.x, inRect.y + 38f, inRect.width, inRect.height - 96f);
-        var viewRect = new Rect(0f, 0f, listRect.width - 18f, offers.Count * 74f + 12f);
-
-        Widgets.BeginScrollView(listRect, ref scroll, viewRect);
-        float y = 0f;
-        foreach (OriflammeOffer offer in offers)
+        if (Campaign.Current != campaign || buyer is not { Spawned: true, IsColonistPlayerControlled: true })
         {
-            var card = new Rect(0f, y, viewRect.width, 66f);
-            Widgets.DrawBoxSolid(card, offer.Sold ? new Color(0.10f, 0.10f, 0.11f, 0.7f) : new Color(0.16f, 0.15f, 0.20f, 0.85f));
-            Rect inner = card.ContractedBy(8f);
-
-            string title;
-            string desc;
-            if (offer.IsNamedFollowerLead)
-            {
-                CultistNamedFollowerDef fDef = DefDatabase<CultistNamedFollowerDef>.GetNamedSilentFail(offer.DefName);
-                title = "Cultist.Oriflamme.FollowerLeadTitle".Translate(fDef?.label ?? offer.DefName);
-                desc = fDef != null
-                    ? "Cultist.Oriflamme.FollowerLeadDesc".Translate(("Cultist.Aspect." + fDef.affinity).Translate())
-                    : "";
-            }
-            else
-            {
-                ThingDef tDef = DefDatabase<ThingDef>.GetNamedSilentFail(offer.DefName);
-                title = tDef?.LabelCap.ToString() ?? offer.DefName;
-                desc = tDef?.description ?? "";
-            }
-
-            Widgets.Label(new Rect(inner.x, inner.y, inner.width * 0.68f, 24f), title);
-            Widgets.Label(new Rect(inner.x, inner.y + 24f, inner.width * 0.68f, 26f), desc.Truncate(inner.width * 0.68f));
-
-            Rect btnRect = new(inner.x + inner.width * 0.70f, inner.y + 8f, inner.width * 0.30f, 34f);
-            if (offer.Sold)
-                Widgets.Label(btnRect, "Cultist.Oriflamme.Sold".Translate());
-            else if (Widgets.ButtonText(btnRect, "Cultist.Oriflamme.BuyBtn".Translate(offer.CostSpintria)))
-                campaign.TryBuyOriflammeOffer(offer, buyer);
-
-            y += 74f;
+            Close();
+            return;
         }
+        int owned = campaign.CountSpintriaOnMap(buyer.Map);
+        GUI.DrawTexture(new Rect(0f, 0f, 60f, 60f), ContentFinder<Texture2D>.Get(shop.iconPath), ScaleMode.ScaleToFit);
+        float left = Mathf.Min(265f, inRect.width * .38f);
+        float headingWidth = inRect.width - left - 110f;
+        Text.Font = GameFont.Medium;
+        Widgets.Label(new Rect(72f, 0f, headingWidth, 32f), shop.LabelCap.ToString().Truncate(headingWidth));
+        Text.Font = GameFont.Small;
+        Widgets.Label(new Rect(72f, 34f, headingWidth, 26f),
+            "Cultist.Auction.Account".Translate(owned, campaign.OriflammeRefreshDaysLeft()).ToString().Truncate(headingWidth));
+        TooltipHandler.TipRegion(new Rect(0f, 0f, headingWidth + 72f, 60f), DreamTable.Flavour(shop));
+
+        string focus = campaign.OriflammeFocus == null ? "Cultist.AnyAspect".Translate()
+            : ("Cultist.Aspect." + campaign.OriflammeFocus.aspect).Translate();
+        var focusButton = new Rect(inRect.width - left - 32f, 10f, left, 38f);
+        TooltipHandler.TipRegion(focusButton, "Cultist.Auction.FocusTip".Translate());
+        if (Widgets.ButtonText(focusButton, "Cultist.Auction.Focus".Translate(focus)))
+            ChooseFocus();
+
+        var list = new Rect(0f, 72f, inRect.width, inRect.height - 123f);
+        var view = new Rect(0f, 0f, list.width - 18f, Mathf.Max(list.height, contentHeight));
+        Widgets.BeginScrollView(list, ref scroll, view);
+        float y = 0f;
+        float width = view.width - 246f;
+        foreach (var lot in lots)
+        {
+            float titleHeight = Text.CalcHeight(lot.Title, width);
+            float height = Mathf.Max(84f, titleHeight + Text.CalcHeight(lot.Summary, width) + 22f);
+            var card = new Rect(0f, y, view.width, height);
+            if (card.yMax >= scroll.y && card.yMin <= scroll.y + list.height)
+            {
+                var offer = lot.Offer;
+                Widgets.DrawBoxSolid(card, offer.Sold ? new Color(.10f, .10f, .11f) : new Color(.16f, .15f, .20f));
+                if (lot.Icon != null)
+                    GUI.DrawTexture(new Rect(9f, y + 9f, 66f, 66f), lot.Icon, ScaleMode.ScaleToFit);
+                GUI.color = offer.Sold ? Color.gray : new Color(.95f, .83f, .56f);
+                Widgets.Label(new Rect(88f, y + 8f, width, titleHeight), lot.Title);
+                GUI.color = offer.Sold ? Color.gray : Color.white;
+                Widgets.Label(new Rect(88f, y + 12f + titleHeight, width, height - titleHeight - 16f), lot.Summary);
+                GUI.color = Color.white;
+                TooltipHandler.TipRegion(new Rect(0f, y, 88f + width, height), lot.Tooltip);
+                Rect button = new(view.width - 144f, y + (height - 36f) / 2f, 134f, 36f);
+                if (offer.Sold)
+                {
+                    Text.Anchor = TextAnchor.MiddleCenter;
+                    Widgets.Label(button, "Cultist.Oriflamme.Sold".Translate());
+                    Text.Anchor = TextAnchor.UpperLeft;
+                }
+                else
+                {
+                    bool ready = lot.Icon != null && owned >= offer.CostSpintria;
+                    if (!ready)
+                    {
+                        GUI.color = Color.gray;
+                        if (owned < offer.CostSpintria)
+                            TooltipHandler.TipRegion(button, "Cultist.Oriflamme.NeedSpintria".Translate(offer.CostSpintria));
+                    }
+                    if (Widgets.ButtonText(button, "Cultist.Oriflamme.BuyBtn".Translate(offer.CostSpintria), active: ready)
+                        && ready && campaign.TryBuyOriflammeOffer(offer, buyer))
+                        owned -= offer.CostSpintria;
+                    GUI.color = Color.white;
+                }
+            }
+            y += height + 7f;
+        }
+        contentHeight = y;
         Widgets.EndScrollView();
     }
 }

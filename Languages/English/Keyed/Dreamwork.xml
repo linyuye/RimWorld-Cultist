@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cultist.Dreamwork.Title>Study and paint</Cultist.Dreamwork.Title>
+  <Cultist.Dreamwork.QuestTitle>A Gallery of Hours</Cultist.Dreamwork.QuestTitle>
+  <Cultist.Dreamwork.Quest>The society has painted {0} of {1} masterworks. Select a member and right-click the observatory altar. Open the gallery under “Study and paint” for the remaining subjects. Lost paintings still count.\n\nComplete the collection to receive {2}.\n\nStill to paint\n{3}</Cultist.Dreamwork.Quest>
+  <Cultist.Dreamwork.Gift>With the last brushstroke, two more figures appear. The society receives {0}.</Cultist.Dreamwork.Gift>
+  <Cultist.Dreamwork.Open>Study and paint…</Cultist.Dreamwork.Open>
+  <Cultist.Dreamwork.Description>View this member’s influences, Dread and Fascination. Use an observatory altar to study, settle their thoughts or paint.</Cultist.Dreamwork.Description>
+  <Cultist.Dreamwork.Heading>{0}’s dreams</Cultist.Dreamwork.Heading>
+  <Cultist.Dreamwork.Cards>Dreams</Cultist.Dreamwork.Cards>
+  <Cultist.Dreamwork.Gallery>Gallery {0}/{1}</Cultist.Dreamwork.Gallery>
+  <Cultist.Dreamwork.Empty>No dreams to work with. Send the leader into the Mansus at night, or have a member read a book that grants influence.</Cultist.Dreamwork.Empty>
+  <Cultist.Dreamwork.Stock>Cloth within {0} cells of the altar ×{1}</Cultist.Dreamwork.Stock>
+  <Cultist.Dreamwork.Tool>{0} {1} · Ritual tool</Cultist.Dreamwork.Tool>
+  <Cultist.Dreamwork.MasterRule>Needs Artistic {1}, {3} cloth and a combined {0} strength of {2} or more from influence and lore. Paint once per game. Contributes {4} {0} in rites.</Cultist.Dreamwork.MasterRule>
+  <Cultist.Dreamwork.Influence>{0} {1} · Fades in {2}h</Cultist.Dreamwork.Influence>
+  <Cultist.Dreamwork.Expires>First expires in {0}h</Cultist.Dreamwork.Expires>
+  <Cultist.Dreamwork.Decay>Decays every {0}h   {1}</Cultist.Dreamwork.Decay>
+  <Cultist.Dreamwork.Urgent>{0}h to avert the crisis</Cultist.Dreamwork.Urgent>
+  <Cultist.Dreamwork.Danger>{0}h left. If three or more remain, {1} will die.</Cultist.Dreamwork.Danger>
+  <Cultist.Dreamwork.Countdown>{0} ({1}h left)</Cultist.Dreamwork.Countdown>
+  <Cultist.Dreamwork.NoMemory>{0}h left. No Reminiscence or Dread. Use a painting in “Study and paint” to recall a memory.</Cultist.Dreamwork.NoMemory>
+  <Cultist.Dreamwork.Canvases>{0} near this altar</Cultist.Dreamwork.Canvases>
+  <Cultist.Dreamwork.Soothe>Spend one Contentment and one Dread to gain a Fleeting Reminiscence.</Cultist.Dreamwork.Soothe>
+  <Cultist.Dreamwork.Ground>Spend one Fleeting Reminiscence and one Fascination.</Cultist.Dreamwork.Ground>
+  <Cultist.Dreamwork.Balance>Spend one Dread and one Fascination to gain a Fleeting Reminiscence.</Cultist.Dreamwork.Balance>
+  <Cultist.Dreamwork.MemoryUse>Peek at a hidden card in the Mansus, study an influence or dispel Fascination.</Cultist.Dreamwork.MemoryUse>
+  <Cultist.Dreamwork.Distract>Mislead the hunters</Cultist.Dreamwork.Distract>
+  <Cultist.Dreamwork.DistractCost>Give up one painting of the Mansus to end this investigation. Notoriety stays with you.</Cultist.Dreamwork.DistractCost>
+  <Cultist.Dreamwork.Recall>Recall a memory</Cultist.Dreamwork.Recall>
+  <Cultist.Dreamwork.RecallCost>Spend one painting of the Mansus to gain a Fleeting Reminiscence for 24h.</Cultist.Dreamwork.RecallCost>
+  <Cultist.Dreamwork.Combine>Combine into {0} {1}</Cultist.Dreamwork.Combine>
+  <Cultist.Dreamwork.CombineCost>Spend two influences of the same Aspect and strength.</Cultist.Dreamwork.CombineCost>
+  <Cultist.Dreamwork.Intensify>Intensify to {0} {1}</Cultist.Dreamwork.Intensify>
+  <Cultist.Dreamwork.IntensifyCost>Spend this influence and one Fleeting Reminiscence.</Cultist.Dreamwork.IntensifyCost>
+  <Cultist.Dreamwork.Subvert>Subvert to {0} {1}</Cultist.Dreamwork.Subvert>
+  <Cultist.Dreamwork.SubvertCost>Spend one Fleeting Reminiscence. The decay timer carries over.</Cultist.Dreamwork.SubvertCost>
+  <Cultist.Dreamwork.Book>Borrow {0} lore of tier {1} or higher.</Cultist.Dreamwork.Book>
+  <Cultist.Dreamwork.Paint>Paint the Mansus</Cultist.Dreamwork.Paint>
+  <Cultist.Dreamwork.PaintCost>Spend this influence and {0} cloth. Base Notoriety +{1}.</Cultist.Dreamwork.PaintCost>
+  <Cultist.Dreamwork.Create>Paint {0}</Cultist.Dreamwork.Create>
+  <Cultist.Dreamwork.CreateCost>Spend {0} {1} and {2} cloth. Gain one Contentment. Base Notoriety +{3}.</Cultist.Dreamwork.CreateCost>
+  <Cultist.Dreamwork.Painted>Painted</Cultist.Dreamwork.Painted>
+  <Cultist.Dreamwork.CannotPaint>This member cannot do artistic work.</Cultist.Dreamwork.CannotPaint>
+  <Cultist.Dreamwork.NeedArtist>Requires Artistic {0}.</Cultist.Dreamwork.NeedArtist>
+  <Cultist.Dreamwork.NeedFabric>Needs {0} accessible cloth within {1} cells of the altar.</Cultist.Dreamwork.NeedFabric>
+  <Cultist.Dreamwork.NeedLore>No available {0} lore of tier {1} or higher near the altar.</Cultist.Dreamwork.NeedLore>
+  <Cultist.Dreamwork.NeedAltar>Needs a free, reachable observatory altar.</Cultist.Dreamwork.NeedAltar>
+  <Cultist.Dreamwork.NeedTwin>Needs a second influence of the same Aspect and strength.</Cultist.Dreamwork.NeedTwin>
+  <Cultist.Dreamwork.NeedMemory>Needs a Fleeting Reminiscence.</Cultist.Dreamwork.NeedMemory>
+  <Cultist.Dreamwork.Missing>Needs {0}.</Cultist.Dreamwork.Missing>
+  <Cultist.Dreamwork.NeedCanvas>Needs a painting of the Mansus within {0} cells of the altar.</Cultist.Dreamwork.NeedCanvas>
+  <Cultist.Dreamwork.Max>This influence is already at full strength.</Cultist.Dreamwork.Max>
+  <Cultist.Dreamwork.Faded>The dream has changed. Choose again.</Cultist.Dreamwork.Faded>
+  <Cultist.Dreamwork.NoInquiry>This investigation has ended.</Cultist.Dreamwork.NoInquiry>
+  <Cultist.Dreamwork.InputsChanged>Materials were moved or forbidden. Return them to the altar and try again.</Cultist.Dreamwork.InputsChanged>
+  <Cultist.Dreamwork.NoRoom>Make room for the painting near the altar and try again.</Cultist.Dreamwork.NoRoom>
+  <Cultist.Dreamwork.Remembered>{0} found peace and gained a Fleeting Reminiscence.</Cultist.Dreamwork.Remembered>
+  <Cultist.Dreamwork.Recalled>The painting brought back a Fleeting Reminiscence for {0}.</Cultist.Dreamwork.Recalled>
+  <Cultist.Dreamwork.Studied>{0} gained {1} influence of strength {2}.</Cultist.Dreamwork.Studied>
+  <Cultist.Dreamwork.PaintedCanvas>{0} finished {1}.</Cultist.Dreamwork.PaintedCanvas>
+  <Cultist.Dreamwork.Mastered>{0} finished {1} and gained Contentment.</Cultist.Dreamwork.Mastered>
+  <Cultist.Dreamwork.CardStatus>Reminiscence {0}     Dread {1}/3     Fascination {2}/3</Cultist.Dreamwork.CardStatus>
+  <Cultist.Dreamwork.Glimpse>Peek · 1 Reminiscence</Cultist.Dreamwork.Glimpse>
+  <Cultist.Dreamwork.GlimpseTip>Peek once per dream. You can still take a different card.</Cultist.Dreamwork.GlimpseTip>
+  <Cultist.Dreamwork.Pool>Chance per draw</Cultist.Dreamwork.Pool>
+  <Cultist.Dreamwork.Locked>Opens after Mark {0}.</Cultist.Dreamwork.Locked>
+  <Cultist.Investigation.Title>A Bureau investigation</Cultist.Investigation.Title>
+  <Cultist.Investigation.Body>Uncanniness lingers. A hunter is asking questions about this settlement.\n\nWithin {0} hours, lower Notoriety below 40 or have a member offer {1} through “Study and paint” at the local observatory altar. Otherwise the Bureau will raid this settlement.</Cultist.Investigation.Body>
+  <Cultist.Investigation.Time>Bureau investigation ends in {0}h</Cultist.Investigation.Time>
+  <Cultist.Investigation.Diverted>{0} gave up the painting. The hunters followed its stairways elsewhere.</Cultist.Investigation.Diverted>
+  <Cultist.Investigation.Quiet>The hunters have closed their case.</Cultist.Investigation.Quiet>
+  <Cultist.Dreamwork.DespairTitle>{0} is in despair</Cultist.Dreamwork.DespairTitle>
+  <Cultist.Dreamwork.FascinationTitle>{0} is lost in the Glory</Cultist.Dreamwork.FascinationTitle>
+  <Cultist.AnyAspect>any Aspect</Cultist.AnyAspect>
+  <Cultist.NeedMatchingMember>Only a {0} Disciple can reach the third rank.</Cultist.NeedMatchingMember>
+</LanguageData>

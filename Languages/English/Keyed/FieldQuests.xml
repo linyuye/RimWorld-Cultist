@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Cultist.InquiryTitle>The inspector’s letter</Cultist.InquiryTitle>
-  <Cultist.InquiryDescription>An inspector asks how the society obtained its books. If you accept, you have three days. Place a book of Lantern lore near the altar and have the leader file it as evidence. A missed deadline adds fear to the leader.</Cultist.InquiryDescription>
+  <Cultist.InquiryDescription>An inspector is asking how the society obtained its books. Within three days of accepting, place any lore book near the observatory altar and have the leader submit it. Missing the deadline gives the leader one Dread.</Cultist.InquiryDescription>
   <Cultist.Altar.AnswerInquiry>File evidence for the inspector</Cultist.Altar.AnswerInquiry>
   <Cultist.StudyScholarDocument>Read the survey record</Cultist.StudyScholarDocument>
   <Cultist.ScholarTitle>The missing scholar</Cultist.ScholarTitle>

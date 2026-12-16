@@ -13,6 +13,9 @@ internal sealed class AltarRiteOrder : IExposable
     internal bool SacrificeSelected;
     internal SummonSpiritDef Spirit;
     internal CultistRiteDef Rite;
+    internal DreamworkOrder Dreamwork;
+    internal ThingDef OrderedBook;
+    internal int StockExpiry;
     private DreamInfluence influence;
 
     public AltarRiteOrder() { }
@@ -30,7 +33,7 @@ internal sealed class AltarRiteOrder : IExposable
 
     internal bool ResolveInfluence(Campaign campaign, out DreamInfluence result)
     {
-        result = influence == null ? null : campaign.ActiveLeaderInfluences.FirstOrDefault(candidate =>
+        result = influence == null ? null : campaign.DreamOf(Dreamwork == null ? campaign.Leader : Actor)?.Influences.FirstOrDefault(candidate =>
             candidate.Affinity == influence.Affinity && candidate.Strength == influence.Strength
             && candidate.Expires == influence.Expires && candidate.Expires > Find.TickManager.TicksGame);
         return influence == null || result != null;
@@ -43,6 +46,9 @@ internal sealed class AltarRiteOrder : IExposable
         Scribe_Values.Look(ref SacrificeSelected, "sacrificeSelected");
         Scribe_Defs.Look(ref Spirit, "spirit");
         Scribe_Defs.Look(ref Rite, "rite");
+        Scribe_Deep.Look(ref Dreamwork, "dreamwork");
+        Scribe_Defs.Look(ref OrderedBook, "orderedBook");
+        Scribe_Values.Look(ref StockExpiry, "stockExpiry");
         Scribe_Deep.Look(ref influence, "selectedInfluence");
     }
 }
@@ -80,10 +86,27 @@ public sealed partial class Campaign
 
     internal void FinishAltarRiteOrder(Job job, Pawn actor, Thing altar, Thing loreBook)
     {
-        if (!altarRiteOrders.Remove(job.loadID, out AltarRiteOrder order)
-            || order.Actor != actor || !order.ResolveInfluence(this, out DreamInfluence influence))
+        if (!altarRiteOrders.Remove(job.loadID, out AltarRiteOrder order) || order.Actor != actor)
         {
             Messages.Message("Cultist.RiteInputsChanged".Translate(), altar, MessageTypeDefOf.RejectInput);
+            return;
+        }
+        if (!order.ResolveInfluence(this, out DreamInfluence influence))
+        {
+            string reason = order.Dreamwork == null ? "Cultist.RiteInputsChanged" : "Cultist.Dreamwork.Faded";
+            Messages.Message(reason.Translate(), altar, MessageTypeDefOf.RejectInput);
+            return;
+        }
+
+        if ((AltarAction)job.count == AltarAction.OrderBook)
+        {
+            FinishMorlandOrder(actor, altar, order.OrderedBook, order.StockExpiry);
+            return;
+        }
+
+        if ((AltarAction)job.count == AltarAction.Dreamwork)
+        {
+            FinishDreamwork(job, actor, altar, order.Dreamwork, influence);
             return;
         }
 

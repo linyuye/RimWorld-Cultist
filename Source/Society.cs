@@ -89,14 +89,18 @@ public sealed partial class Campaign
         return Rank(pawn) switch
         {
             2 when ChurchAspect == Aspect.SecretHistories => "Cultist.StHydraNoExalted".Translate(),
-            2 when GetAspect(pawn) != ChurchAspect => "Cultist.NeedLantern".Translate(),
-            2 when Influence < ActivePath.promotionInfluenceCost => "Cultist.NeedPromotionInputs".Translate(),
+            2 when GetAspect(pawn) != ChurchAspect => "Cultist.NeedMatchingMember".Translate(ChurchAspectLabel),
+            2 when Influence < ActivePath.promotionInfluenceCost => "Cultist.NeedPromotionInputs".Translate(
+                ChurchAspectLabel, ActivePath.promotionInfluenceCost),
             3 => "Cultist.RankMaximum".Translate(),
             _ => TaggedString.Empty
         };
     }
 
-    internal void Promote(Pawn pawn, IReadOnlyList<Thing> books)
+    internal TaggedString ChurchAspectLabel => ChurchAspect == Aspect.SecretHistories
+        ? "Cultist.AnyAspect".Translate() : ("Cultist.Aspect." + ChurchAspect).Translate();
+
+    internal void Promote(Pawn pawn, IReadOnlyList<Thing> books, Thing site)
     {
         int rank = Rank(pawn);
         if (pawn.Dead || pawn.Downed || !pawn.IsColonistPlayerControlled
@@ -112,11 +116,11 @@ public sealed partial class Campaign
         if (rank == 2)
             ConsumeInfluence(ActivePath.promotionInfluenceCost);
         ranks[pawn.GetUniqueLoadID()] = rank + 1;
-        AddNotoriety(rank == 2 ? 12f : 6f, altar, pawn);
-        ApplySanctuaryRiteMood(pawn, altar);
+        AddNotoriety(rank == 2 ? 12f : 6f, site, pawn);
+        ApplySanctuaryRiteMood(pawn, site);
         PlayCultistSound("Cultist_Sfx_RiteComplete");
-        Messages.Message("Cultist.Promoted".Translate(pawn.LabelShortCap,
-            ("Cultist.Rank." + (rank + 1)).Translate()), pawn, MessageTypeDefOf.PositiveEvent);
+        Messages.Message("Cultist.Promoted".Translate(pawn.LabelShortCap, SocietyRankLabel(pawn)),
+            pawn, MessageTypeDefOf.PositiveEvent);
         if (rank + 1 >= 3)
             AwakenExaltedTraits(pawn, announce: true);
     }
@@ -131,17 +135,17 @@ public sealed partial class Campaign
         if (node.research is { IsFinished: false })
             return "Cultist.NeedResearch".Translate();
         if (Influence < node.influence)
-            return "Cultist.MarkNeedsInfluence".Translate(node.influence);
+            return "Cultist.MarkNeedsInfluence".Translate(node.influence, ChurchAspectLabel);
         if (node.needsDisciple && !pawn.Map.mapPawns.FreeColonistsSpawned.Any(other => other != pawn && Rank(other) >= 2))
             return "Cultist.NeedDisciple".Translate();
         if (node.needsPlate && FindReturnedPlate(pawn.Map) == null)
             return "Cultist.NeedPlate".Translate();
         if (node.needsGear && !(ChurchAspect == Aspect.SecretHistories ? HasAnyAffinityGear(pawn) : HasPathGear(pawn, ChurchAspect)))
-            return "Cultist.NeedGear".Translate();
+            return "Cultist.NeedGear".Translate(ChurchAspectLabel);
         return TaggedString.Empty;
     }
 
-    internal void RecordMark(Pawn pawn, IReadOnlyList<Thing> books)
+    internal void RecordMark(Pawn pawn, IReadOnlyList<Thing> books, Thing site)
     {
         if (!CanLeadRite(pawn) || marks >= 6)
             return;
@@ -161,8 +165,8 @@ public sealed partial class Campaign
             EndCampaignQuest(ref expeditionQuest, QuestEndOutcome.Success);
         }
         marks = node.number;
-        AddNotoriety(10f, altar, pawn);
-        ApplySanctuaryRiteMood(pawn, altar);
+        AddNotoriety(10f, site, pawn);
+        ApplySanctuaryRiteMood(pawn, site);
         PlayCultistSound("Cultist_Sfx_RiteComplete");
         SyncChapterQuest();
         Messages.Message("Cultist.MarkEarned".Translate(marks), pawn, MessageTypeDefOf.PositiveEvent);
@@ -226,7 +230,7 @@ public sealed partial class Campaign
         vigilAssistant = helper;
         altar = site;
         vigilUntil = Find.TickManager.TicksGame + VigilDurationTicks;
-        Messages.Message("Cultist.VigilStarted".Translate(), site, MessageTypeDefOf.ThreatBig);
+        Messages.Message("Cultist.VigilStarted".Translate(VigilDurationHours), site, MessageTypeDefOf.ThreatBig);
     }
 
     private void ApplyAspectVigilCrisis(Map map, Pawn pawn)

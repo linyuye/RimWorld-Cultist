@@ -5,8 +5,8 @@
   <Cultist.Accept>Bring down the capsule</Cultist.Accept>
   <Cultist.Later>Decide later</Cultist.Later>
   <Cultist.JournalArrived>The journal is on its way.</Cultist.JournalArrived>
-  <Cultist.ChooseAspect>Choose the reader's personal affinity. The society will follow the Lantern regardless of this choice.</Cultist.ChooseAspect>
-  <Cultist.Founded>{0} has founded the Lantern society.</Cultist.Founded>
+  <Cultist.ChooseAspect>Choose the leader’s personal Aspect. You can choose a different Aspect for the society next.</Cultist.ChooseAspect>
+  <Cultist.Founded>{0} founded {1}.</Cultist.Founded>
   <Cultist.ChurchName>Mirror of Glory</Cultist.ChurchName>
   <Cultist.ChurchDescription>A society that studies the marks left by impossible light.</Cultist.ChurchDescription>
   <Cultist.DreamAction>Enter the dream</Cultist.DreamAction>
@@ -27,6 +27,6 @@
   <Cultist.Aspect.Grail>Grail</Cultist.Aspect.Grail>
   <Cultist.Aspect.Moth>Moth</Cultist.Aspect.Moth>
   <Cultist.Aspect.Knock>Knock</Cultist.Aspect.Knock>
-  <Cultist.FascinationWarning>{0} can scarcely bear the brightness of the waking world.</Cultist.FascinationWarning>
-  <Cultist.FascinationCrisis>{0} is losing touch with the waking world. Use a memory or fear at an altar within six hours.</Cultist.FascinationCrisis>
+  <Cultist.FascinationWarning>{0} has two Fascination. A third will trigger a crisis.</Cultist.FascinationWarning>
+  <Cultist.FascinationCrisis>{0} has accumulated three Fascination. If three or more remain in six hours, {0} will die.\n\nSelect {0} and right-click the observatory altar. Spend a Fleeting Reminiscence or Dread to dispel Fascination. In “Study and paint”, recall a memory from a painting or paint Fascination itself.</Cultist.FascinationCrisis>
 </LanguageData>

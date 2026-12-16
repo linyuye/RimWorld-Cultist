@@ -1,0 +1,13 @@
+---
+import Head from '@astrojs/starlight/components/Head.astro';
+import data from '../data/release.json';
+const route = Astro.locals.starlightRoute;
+const missing = /\/404(?:\.html|\/)?$/.test(Astro.url.pathname) || route.entry.id === '404';
+if (missing) {
+  // Starlight emits a single 404.html, with no translated directory routes.
+  route.head = route.head.filter(item => item.tag !== 'link' ||
+    !['canonical', 'alternate'].includes(String(item.attrs?.rel)));
+}
+---
+<Head />
+{(missing || data.preview) && <meta name="robots" content="noindex,follow" />}

@@ -46,9 +46,9 @@
   <Cultist.Book.AlreadyRead>已研读</Cultist.Book.AlreadyRead>
   <Cultist.Book.TeachesLang>研读后习得古语：{0}</Cultist.Book.TeachesLang>
   <Cultist.Book.RevealsSite>研读可找到 {0} 阶密教遗迹。</Cultist.Book.RevealsSite>
-  <Cultist.Book.ReadOption>研读《{0}》</Cultist.Book.ReadOption>
-  <Cultist.Book.NeedLangOption>研读《{0}》：需掌握{1}</Cultist.Book.NeedLangOption>
-  <Cultist.Book.FinishedReading>{0} 完成了对《{1}》的研读。</Cultist.Book.FinishedReading>
+  <Cultist.Book.ReadOption>研读{0}</Cultist.Book.ReadOption>
+  <Cultist.Book.NeedLangOption>研读{0}（需要{1}）</Cultist.Book.NeedLangOption>
+  <Cultist.Book.FinishedReading>{0}读完了{1}。</Cultist.Book.FinishedReading>
   <Cultist.BookSiteTitle>{0} 级隐秘遗址（出自《{1}》）</Cultist.BookSiteTitle>
   <Cultist.BookSiteDesc>研读《{0}》揭示了一处 {1} 级隐秘藏所的大地图坐标。派遣远征商队前往探索，击败守卫并回收其中的秘传、裂损工具与古币。</Cultist.BookSiteDesc>
 
@@ -108,7 +108,7 @@
   <Cultist.Pacify.CostDisease>染上 {0}</Cultist.Pacify.CostDisease>
   <Cultist.Pacify.CostComfort>意外获得 1 份安逸</Cultist.Pacify.CostComfort>
 
-  <Cultist.ChooseSocietyPath>个人性相已选为：{0}。请选择你要创立的核心社团：</Cultist.ChooseSocietyPath>
+  <Cultist.ChooseSocietyPath>教主的个人性相是{0}。选择教会，创立后教会性相将固定。</Cultist.ChooseSocietyPath>
 
   <Cultist.Evidence.DaysLeft>剩余期限：{0} 天</Cultist.Evidence.DaysLeft>
   <Cultist.Evidence.Progress>正在大地图潜入销毁：{0}（预计成功率 {1}）</Cultist.Evidence.Progress>
@@ -126,9 +126,8 @@
   <Cultist.Evidence.ExpiredTitle>确凿证据已呈交防剿局</Cultist.Evidence.ExpiredTitle>
   <Cultist.Evidence.ExpiredBody>未能及时处理的证据已被送抵防剿局总部，恶名飙升并引来了武装清剿袭击。</Cultist.Evidence.ExpiredBody>
 
-  <Cultist.Oriflamme.NoPower>奥里弗拉姆秘商行：通讯台未通电</Cultist.Oriflamme.NoPower>
-  <Cultist.Oriflamme.CommsOption>联络奥里弗拉姆秘商行（古币直购）</Cultist.Oriflamme.CommsOption>
-  <Cultist.Oriflamme.WindowHeader>奥里弗拉姆秘商行 · 古币 {0} 枚 · {1} 天后到货</Cultist.Oriflamme.WindowHeader>
+  <Cultist.Oriflamme.NoPower>通讯台未通电，无法联络奥里弗拉姆拍卖行。</Cultist.Oriflamme.NoPower>
+  <Cultist.Oriflamme.CommsOption>联络奥里弗拉姆拍卖行（古币直购）</Cultist.Oriflamme.CommsOption>
   <Cultist.Oriflamme.FollowerLeadTitle>招募 {0}</Cultist.Oriflamme.FollowerLeadTitle>
   <Cultist.Oriflamme.FollowerLeadDesc>{0}相门徒，购买后加入殖民地。</Cultist.Oriflamme.FollowerLeadDesc>
   <Cultist.Oriflamme.Sold>已售出</Cultist.Oriflamme.Sold>
@@ -174,8 +173,8 @@
 
   <Cultist.Aspect.SecretHistories>秘史</Cultist.Aspect.SecretHistories>
   <Cultist.ChurchName.SecretHistories>圣许德拉会</Cultist.ChurchName.SecretHistories>
-  <Cultist.ChurchDescription.SecretHistories>追求研究五大历史及其数以千计、亦虚亦实的分支的密教社团。圣许德拉会兼容一切性相，但不存在使徒（3 级）一阶。</Cultist.ChurchDescription.SecretHistories>
-  <Cultist.StHydraNoExalted>圣许德拉会不存在 3 级崇高称谓（止步门徒）。</Cultist.StHydraNoExalted>
+  <Cultist.ChurchDescription.SecretHistories>研究五大历史及其无数虚实交织的分支。圣许德拉会接纳所有性相，教徒最高可晋升至门徒。</Cultist.ChurchDescription.SecretHistories>
+  <Cultist.StHydraNoExalted>圣许德拉会接纳所有性相，最高阶级为门徒。</Cultist.StHydraNoExalted>
 
   <Cultist.Vagabond.LetterTitle>笑鸫的一瞥</Cultist.Vagabond.LetterTitle>
   <Cultist.Vagabond.LetterBody>浪游旅人是一位无法踏足漫宿的司辰，但她能前往其他任意地点……并且，如果你相信她的自夸，她还是唯一知晓每重历史的人。有时候，她会让某人记录下她的行踪。你在召唤异象的时候无意瞥见了她作为笑鸫的一面。</Cultist.Vagabond.LetterBody>

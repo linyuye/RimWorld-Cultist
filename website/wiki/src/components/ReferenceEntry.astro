@@ -1,5 +1,8 @@
 ---
 import data from '../data/release.json';
+import RegionDrops from './RegionDrops.astro';
+import MansusMap from './MansusMap.astro';
+import { atlas } from '../lib/atlas';
 const { kind, id, lang } = Astro.props;
 const l = lang as 'zh' | 'en';
 const zh = l === 'zh';
@@ -76,7 +79,7 @@ const riteValues = entry.requirements?.map((r: typeof data.spirits[number]['requ
       <dt>{tr('秘传奖励阶数','Lore reward tier')}</dt><dd>{entry.tier}</dd>
     </>}
     {kind === 'marks' && <><dt>{tr('主线印记','Campaign mark')}</dt><dd>{entry.number} / {data.marks.length}</dd></>}
-    <dt>{tr('适用版本','Applies to')}</dt><dd>{data.version}</dd>
+    <dt>{tr('适用版本','Applies to')}</dt><dd>{atlas(l).version}</dd>
   </dl>
 </div>
 {kind === 'marks' && <p>{local(entry.description)}</p>}
@@ -86,9 +89,9 @@ const riteValues = entry.requirements?.map((r: typeof data.spirits[number]['requ
 {kind === 'spirits' && <p>{tr('在「观测祭坛」的召唤窗口选择该灵体，再按表中顺序检查各项性相是否已满足。实际反噬以仪式窗口为准。', 'Select this spirit in the observatory altar’s summoning window and check each threshold in the order listed. The window shows the actual backlash chance.')}</p>}
 {kind === 'pools' && <section>
   <h2>{tr('可能抽到的奖励','Possible rewards')}</h2>
-  <ul>{entry.rewards.map((reward: {zh:string;en:string}, i: number) => <li>{local(reward)}</li>)}
-  {entry.unique && <li>{local(entry.unique)} <small>({tr('一次性奖励','one-time reward')})</small></li>}</ul>
-  <p>{tr('每次独立抽取三张候选卡，从中带回一份。候选可以重复。', 'Three candidates are drawn independently. Choose one reward to bring back. Duplicate candidates can appear.')}</p>
+  <RegionDrops lang={l} id={id} />
+  <h2>{tr('地图位置','Location')}</h2>
+  <MansusMap lang={l} active={id} />
 </section>}
 <section class="entry-related">
   <h2>{tr('相关条目','Related entries')}</h2>
@@ -102,9 +105,15 @@ const riteValues = entry.requirements?.map((r: typeof data.spirits[number]['requ
     {previous && <li><a href={link('marks',previous.id)}>{local(previous.name)}</a></li>}
     {next && <li><a href={link('marks',next.id)}>{local(next.name)}</a></li>}
     {kind === 'societies' && <li><a href={url('items') + '#lore-' + entry.id}>{tr('本相秘传','Lore for this Aspect')}</a></li>}
+    {entry.aspect && <li><a href={url('books') + '?aspect=' + entry.aspect.id + '#shelf'}>{tr('可研读的本相藏书','Books for this Aspect')}</a></li>}
+    {entry.aspect && entry.aspect.id !== 'SecretHistories' && <>
+      <li><a href={link('paintings',entry.aspect.id.toLowerCase())}>{tr('本相独作','Masterpiece for this Aspect')}</a></li>
+      <li><a href={url('influences') + '#' + entry.aspect.id.toLowerCase()}>{tr('影响与衰变','Influences & decay')}</a></li>
+    </>}
+    {kind === 'spirits' && entry.language && <li><a href={url('books') + '?language=' + Object.keys(data.languages).find(k => data.languages[k].en === entry.language.en) + '#shelf'}>{tr('授课后可读的书','Books unlocked by this language')}</a></li>}
   </ul>
 </section>
-<p class="entry-source"><a href={data.release}>{tr('版本依据 · Cultist v0.9.7','Source version · Cultist v0.9.7')}</a></p>
+<p class="entry-source"><a href={data.release}>{'Cultist ' + atlas(l).version}</a></p>
 <style>
 .entry-breadcrumb{color:var(--sl-color-gray-2);font-size:.9rem}
 .entry-summary{display:grid;grid-template-columns:minmax(100px,180px) minmax(0,1fr);gap:1.3rem;align-items:center;border:1px solid var(--sl-color-gray-5);border-radius:20px;background:var(--sl-color-gray-7);padding:1rem}

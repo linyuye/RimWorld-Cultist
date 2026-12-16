@@ -12,6 +12,10 @@ public sealed class CultistBookProperties : CompProperties
     public AncientLanguageDef requiredLanguage;
     public AncientLanguageDef teachesLanguage;
     public Aspect grantsAspect = Aspect.Lantern;
+    public List<Aspect> alternateAspects = new();
+    public SkillDef studySkill;
+    public int studyExperience;
+    public string readingKey;
     public int grantsLoreTier;
     public ThingDef grantsLoreDef;
     public int grantsInfluenceStrength;
@@ -20,46 +24,93 @@ public sealed class CultistBookProperties : CompProperties
     public bool consumeOnRead;
 
     public CultistBookProperties() => compClass = typeof(CultistBookComp);
+
+    public int VaultTier => grantsLoreDef?.GetCompProperties<RitualMaterialProperties>()?.loreTier ?? siteTier;
+    public IEnumerable<Aspect> Readings => alternateAspects.Prepend(grantsAspect);
+
+    internal string StudySummary(Aspect? choice = null)
+    {
+        var parts = new List<string>();
+        if (requiredLanguage != null)
+            parts.Add("Cultist.Book.Requires".Translate(requiredLanguage.LabelCap));
+        if (teachesLanguage != null)
+            parts.Add("Cultist.Book.TeachesLang".Translate(teachesLanguage.LabelCap));
+        if (studySkill != null)
+            parts.Add("Cultist.Book.Skill".Translate(studySkill.LabelCap, studyExperience));
+        if (grantsLoreTier > 0)
+        {
+            string names = choice.HasValue ? ("Cultist.Aspect." + choice.Value).Translate().ToString()
+                : string.Join(" / ", Readings.Select(a => ("Cultist.Aspect." + a).Translate().ToString()));
+            parts.Add("Cultist.Book.Lore".Translate(names, grantsLoreTier));
+        }
+        if (VaultTier > 0)
+            parts.Add("Cultist.Book.RevealsSite".Translate(VaultTier));
+        return string.Join(" · ", parts);
+    }
+
+    internal string ReadingTip(Aspect aspect)
+    {
+        string tip = StudySummary(aspect);
+        if (grantsLoreTier <= 0)
+            return tip;
+        if (aspect == Aspect.SecretHistories)
+        {
+            tip += "\n\n" + "Cultist.Book.Memory".Translate();
+        }
+        else if (grantsInfluenceStrength > 0)
+        {
+            var card = DreamTable.InfluenceCard(aspect, grantsInfluenceStrength);
+            if (card != null)
+                tip += "\n\n" + "Cultist.DreamInfluenceReward".Translate(card.LabelCap,
+                    ("Cultist.Aspect." + aspect).Translate(), grantsInfluenceStrength);
+            tip += "\n" + DreamworkWindow.DecaySummary(aspect, grantsInfluenceStrength);
+        }
+        if (alternateAspects.Count > 0)
+            tip += "\n\n" + "Cultist.Book.OneReading".Translate();
+        return tip;
+    }
 }
 
 public sealed class CultistBookComp : ThingComp
 {
     private bool hasBeenRead;
+    private int chosenAspect = -1;
 
     public CultistBookProperties BookProps => (CultistBookProperties)props;
     public bool HasBeenRead => hasBeenRead;
+    internal Aspect ReadingAspect => chosenAspect >= 0 ? (Aspect)chosenAspect : BookProps.grantsAspect;
 
     public override void PostExposeData()
     {
         base.PostExposeData();
         Scribe_Values.Look(ref hasBeenRead, "cultistBookRead");
+        Scribe_Values.Look(ref chosenAspect, "cultistReadingAspect", -1);
     }
 
     public override string CompInspectStringExtra()
     {
-        var lines = new List<string>();
-        if (hasBeenRead)
-            lines.Add("Cultist.Book.AlreadyRead".Translate());
-        if (BookProps.requiredLanguage != null)
-            lines.Add("Cultist.CodexRequiresLang".Translate(BookProps.requiredLanguage.LabelCap));
-        if (BookProps.teachesLanguage != null)
-            lines.Add("Cultist.Book.TeachesLang".Translate(BookProps.teachesLanguage.LabelCap));
-        if ((BookProps.siteTier > 0 || BookProps.grantsLoreDef != null) && !hasBeenRead)
-        {
-            int previewTier = BookProps.siteTier > 0
-                ? BookProps.siteTier
-                : (BookProps.grantsLoreDef?.GetCompProperties<RitualMaterialProperties>()?.loreTier ?? 1);
-            lines.Add("Cultist.Book.RevealsSite".Translate(previewTier));
-        }
-        return lines.Count > 0 ? string.Join("\n", lines) : null;
+        if (hasBeenRead && BookProps.teachesLanguage == null)
+            return "Cultist.Book.AlreadyRead".Translate();
+        return BookProps.StudySummary();
     }
 
     public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn pawn)
     {
         if (Campaign.Current is not { } campaign || !pawn.IsColonistPlayerControlled)
             yield break;
-        if (hasBeenRead)
+        if (hasBeenRead && BookProps.teachesLanguage == null)
             yield break;
+
+        if (BookProps.teachesLanguage is { } taught && campaign.KnowsLanguage(pawn, taught))
+        {
+            yield return new FloatMenuOption("Cultist.AlreadyKnowsLanguage".Translate(pawn.LabelShortCap, taught.LabelCap), null);
+            yield break;
+        }
+        if (BookProps.studySkill is { } skill && pawn.skills?.GetSkill(skill)?.TotallyDisabled != false)
+        {
+            yield return new FloatMenuOption("Cultist.Book.CannotPractise".Translate(skill.LabelCap), null);
+            yield break;
+        }
 
         if (BookProps.requiredLanguage != null && !campaign.KnowsLanguage(pawn, BookProps.requiredLanguage))
         {
@@ -77,50 +128,70 @@ public sealed class CultistBookComp : ThingComp
             yield break;
         }
 
-        yield return new FloatMenuOption(
-            "Cultist.Book.ReadOption".Translate(parent.LabelShortCap),
-            () =>
+        foreach (Aspect aspect in BookProps.Readings)
+        {
+            string label = "Cultist.Book.ReadOption".Translate(parent.LabelShortCap);
+            if (BookProps.alternateAspects.Count > 0)
+                label += " · " + ("Cultist.Aspect." + aspect).Translate();
+            if (BookProps.grantsLoreTier > 0 && !campaign.IsMember(pawn))
+                label += " " + "Cultist.Book.OutsideSociety".Translate();
+            var option = new FloatMenuOption(label, () =>
             {
-                JobDef jobDef = DefDatabase<JobDef>.GetNamed("Cultist_ReadOccultBook");
-                pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(jobDef, parent), JobTag.Misc);
+                Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("Cultist_ReadOccultBook"), parent);
+                // A legacy reading job has no choice and uses the book's default route.
+                job.count = (int)aspect + 1;
+                pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             });
+            option.tooltip = new TipSignal(BookProps.grantsLoreTier > 0 && !campaign.IsMember(pawn)
+                ? "Cultist.Book.OutsideSociety".Translate().ToString() : BookProps.ReadingTip(aspect));
+            yield return option;
+        }
     }
 
-    internal void FinishReading(Pawn pawn)
+    internal void FinishReading(Pawn pawn, int reading)
     {
-        if (hasBeenRead || parent.Destroyed || Campaign.Current is not { } campaign)
+        if ((hasBeenRead && BookProps.teachesLanguage == null) || !parent.Spawned || pawn.Map != parent.Map
+            || !pawn.IsColonistPlayerControlled || pawn.Drafted || pawn.Downed || Campaign.Current is not { } campaign)
             return;
         if (BookProps.requiredLanguage != null && !campaign.KnowsLanguage(pawn, BookProps.requiredLanguage))
             return;
 
-        hasBeenRead = true;
-
-        // 1. Teach ancient language if configured
         if (BookProps.teachesLanguage != null)
-            campaign.GrantLanguage(pawn, BookProps.teachesLanguage);
-
-        // 2. Grant lore tier learning & temporary influence
-        if (BookProps.grantsLoreTier > 0)
-            campaign.LearnLore(pawn, BookProps.grantsLoreTier);
-        if (BookProps.grantsInfluenceStrength > 0)
-            campaign.GrantBookInfluence(pawn, BookProps.grantsAspect, BookProps.grantsInfluenceStrength);
-
-        // 3. Classic occult books & site books unlock a seeded fog-of-war Occult Ruin Complex
-        //    holding the target Aspect Lore inside its Vault Chest (Option B).
-        bool unlocksVault = BookProps.siteTier > 0 || BookProps.grantsLoreDef != null;
-        if (unlocksVault)
         {
-            int rewardTier = BookProps.grantsLoreDef?.GetCompProperties<RitualMaterialProperties>()?.loreTier
-                ?? (BookProps.siteTier > 0 ? BookProps.siteTier : 1);
-            Aspect rewardAspect = BookProps.grantsAspect;
-            if (campaign.SpawnVaultComplexSite(pawn, parent.LabelCap, rewardAspect, rewardTier))
+            if (campaign.KnowsLanguage(pawn, BookProps.teachesLanguage))
+                return;
+            campaign.GrantLanguage(pawn, BookProps.teachesLanguage);
+        }
+        if (BookProps.studySkill is { } skill)
+        {
+            if (pawn.skills?.GetSkill(skill)?.TotallyDisabled != false)
+                return;
+            pawn.skills.Learn(skill, BookProps.studyExperience, direct: true);
+        }
+        Aspect aspect = BookProps.alternateAspects.Contains((Aspect)(reading - 1))
+            ? (Aspect)(reading - 1) : BookProps.grantsAspect;
+        hasBeenRead = true;
+        chosenAspect = (int)aspect;
+        campaign.ArchiveReading(parent.def);
+        if (BookProps.grantsLoreTier > 0 && campaign.IsMember(pawn))
+        {
+            campaign.LearnLore(pawn, BookProps.grantsLoreTier);
+            if (aspect == Aspect.SecretHistories)
+                campaign.RecallHistory(pawn);
+            else if (BookProps.grantsInfluenceStrength > 0)
+                campaign.GrantBookInfluence(pawn, aspect, BookProps.grantsInfluenceStrength);
+        }
+
+        if (BookProps.VaultTier > 0)
+        {
+            int rewardTier = System.Math.Clamp(BookProps.VaultTier, 1, 4);
+            if (campaign.SpawnVaultComplexSite(pawn, parent.LabelCap, aspect, rewardTier))
             {
                 Campaign.PlayCultistSound("Cultist_Sfx_SiteRevealed");
             }
-            else if (BookProps.grantsLoreDef != null)
+            else
             {
-                // Fallback if no world tile was available
-                campaign.GrantLore(pawn, 1, rewardTier, rewardAspect);
+                campaign.GrantLore(pawn, 1, rewardTier, aspect);
                 Campaign.PlayCultistSound("Cultist_Sfx_BookRead");
             }
         }
@@ -146,23 +217,27 @@ public sealed class CultistBookJobDriver : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => job.targetA.Thing.IsForbidden(pawn));
+        this.FailOn(() => pawn.Drafted || pawn.Downed || job.targetA.Thing.IsForbidden(pawn));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
 
         CultistBookComp comp = job.targetA.Thing.TryGetComp<CultistBookComp>();
         int baseTicks = comp?.BookProps.readWorkTicks ?? 600;
         bool isAncient = comp?.BookProps.requiredLanguage != null;
         int ticks = Campaign.CalculateStudyTicks(pawn, job.targetA.Thing, baseTicks, isAncient);
-        yield return Toils_General.Wait(ticks).WithProgressBarToilDelay(TargetIndex.A);
+        yield return Toils_General.Wait(ticks).WithProgressBarToilDelay(TargetIndex.A)
+            .FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch);
         yield return Toils_General.Do(() =>
         {
-            job.targetA.Thing?.TryGetComp<CultistBookComp>()?.FinishReading(pawn);
+            job.targetA.Thing?.TryGetComp<CultistBookComp>()?.FinishReading(pawn, job.count);
         });
     }
 }
 
 public sealed partial class Campaign
 {
+    internal void RecallHistory(Pawn pawn) =>
+        RegisterDreamer(pawn).Memory.Add(Find.TickManager.TicksGame + GenDate.TicksPerDay);
+
     internal void GrantBookInfluence(Pawn pawn, Aspect aspect, int strength)
     {
         PersonalDream dream = DreamOf(pawn) ?? (IsMember(pawn) ? RegisterDreamer(pawn) : null);

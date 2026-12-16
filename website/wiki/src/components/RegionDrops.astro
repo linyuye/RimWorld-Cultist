@@ -1,0 +1,43 @@
+---
+import data from '../data/release.json';
+import { atlas, percent, singleChance, tripleChance } from '../lib/atlas';
+const { lang, id } = Astro.props;
+const { tr, local, entry, url, cardTitle, tier } = atlas(lang);
+const region = data.pools.find(p => p.id === id)!;
+const chance = (n: number, size: number) => percent(singleChance(n,size)) + ' · ' + percent(tripleChance(n,size));
+const lore = region.outcomes.filter(item => item.card === null).reduce((sum,row) => sum + row.weight,0);
+---
+<p>{tr('每张候选独立抽取，三张中只带回一份。表中右侧的概率表示三张里至少出现一次，即使该牌背面朝上也算在内。','Three independent draws, one reward to take home. The second percentage includes face-down cards and measures the chance of at least one copy among the three.')}</p>
+<div class="drop-grid">
+  <table>
+    <thead><tr><th>{tr('候选牌','Candidate')}</th><th>{tr('带回','Result')}</th><th>{tr('单张 · 三张','One · Three')}</th>
+      {region.unique && <th>{tr('取走手稿后','After the Notes')}</th>}</tr></thead>
+    <tbody>{region.outcomes.map(row => <tr>
+      <th scope="row">{local(row.name)}{row.once && <small>{tr('仅一次','Once')}</small>}</th>
+      <td data-label={tr('带回','Result')}>{row.card ? <a href={entry('influences', row.card)}>{cardTitle(row.card)}</a>
+        : <a href={url('items')}>{tier(region.tier)}{tr('教会秘传',' society lore')}{row.once && tr(' + 伐诃语',' + Vak')}</a>}</td>
+      <td data-label={tr('单张 · 三张','One · Three')}>{chance(row.weight, region.size)}</td>
+      {region.unique && <td data-label={tr('取走手稿后','After the Notes')}>{row.once ? '—' : chance(row.weight,region.size-1)}</td>}
+    </tr>)}</tbody>
+  </table>
+</div>
+{lore > 1 && <p>{tr('合计有 ' + lore + ' 个样本会给教会秘传。三张中至少出现一份秘传的概率为 ', 'Across the ' + lore + ' lore outcomes, the chance of at least one society lore card is ')}
+  <strong>{percent(tripleChance(lore,region.size))}</strong>{region.unique && tr('，取走手稿后为 ',' before the Notes and ') }
+  {region.unique && <strong>{percent(tripleChance(lore-1,region.size-1))}</strong>}{region.unique && tr('',' afterwards')}{tr('。','.')}</p>}
+{region.unique && <p>{tr('只有把手稿带回现实，才会将它从此后的卡池移除。没选它，下次仍有机会遇到。','The Notes leave this pool only when you take them home. Passing them up leaves the pool intact.')}</p>}
+<style>
+  .drop-grid{overflow-x:auto}
+  .drop-grid table{display:table;width:100%;margin:0;font-size:.93em}
+  .drop-grid td:nth-child(n+3){font-variant-numeric:tabular-nums;white-space:nowrap}
+  .drop-grid small{display:block;color:var(--sl-color-accent)}
+  .drop-grid th{vertical-align:top}
+  @media(max-width:42rem) {
+    .drop-grid table,.drop-grid tbody,.drop-grid tr,.drop-grid th{display:block}
+    .drop-grid thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .drop-grid tr{background:var(--sl-color-gray-7);border:1px solid var(--sl-color-gray-5);border-radius:14px;padding:.7rem .9rem;margin:0 0 .65rem}
+    .drop-grid th,.drop-grid td{margin:0;padding:.32rem 0;border:0}
+    .drop-grid td{display:grid;grid-template-columns:minmax(6rem,.95fr) minmax(0,1.4fr);gap:.75rem;text-align:right}
+    .drop-grid td::before{content:attr(data-label);color:var(--sl-color-gray-2);text-align:left;white-space:normal}
+    .drop-grid small{display:inline;margin-left:.65rem}
+  }
+</style>

@@ -9,7 +9,8 @@ namespace Cultist;
 public enum AltarAction
 {
     Succeed, Promote, Mark, Vigil, Expedition, RelieveMemory, RelieveFear, RelieveComfort, AnswerInquiry, SignWitness,
-    CalmWeather, GuardianAvatar, GuardianBlessing, ApostleGreatWork, KnockVictory, ConsecrateScar, Summon
+    CalmWeather, GuardianAvatar, GuardianBlessing, ApostleGreatWork, KnockVictory, ConsecrateScar, Summon,
+    Dreamwork = 30, OrderBook
 }
 
 public sealed class AltarProperties : CompProperties
@@ -29,15 +30,23 @@ public sealed class AltarComp : ThingComp
             yield return Option(pawn, AltarAction.Succeed);
         if (campaign.Rank(pawn) < 3)
             yield return Option(pawn, AltarAction.Promote, campaign.PromotionRequirement(pawn));
+        yield return new FloatMenuOption("Cultist.Dreamwork.Open".Translate(),
+            () => Find.WindowStack.Add(new DreamworkWindow(campaign, pawn, parent)));
+        yield return new FloatMenuOption("Cultist.Morland.Open".Translate(),
+            () => Find.WindowStack.Add(new MorlandWindow(campaign, pawn, parent)));
+        string fascinationHours = campaign.CrisisHoursLeft(pawn, fear: false);
         if (campaign.CanRelieve(pawn, AltarAction.RelieveMemory))
-            yield return Option(pawn, AltarAction.RelieveMemory);
+            yield return Option(pawn, AltarAction.RelieveMemory, label: ReliefLabel(AltarAction.RelieveMemory, fascinationHours));
+        else if (fascinationHours != null && !campaign.CanRelieve(pawn, AltarAction.RelieveFear))
+            yield return Option(pawn, AltarAction.RelieveMemory,
+                "Cultist.Dreamwork.NoMemory".Translate(fascinationHours));
         if (campaign.CanRelieve(pawn, AltarAction.RelieveFear))
-            yield return Option(pawn, AltarAction.RelieveFear);
-        string despairHours = campaign.DespairHoursLeft(pawn);
+            yield return Option(pawn, AltarAction.RelieveFear, label: ReliefLabel(AltarAction.RelieveFear, fascinationHours));
+        string despairHours = campaign.CrisisHoursLeft(pawn, fear: true);
         if (campaign.CanRelieve(pawn, AltarAction.RelieveComfort))
             yield return Option(pawn, AltarAction.RelieveComfort, label: despairHours == null
                 ? default : "Cultist.Altar.RelieveComfortCountdown".Translate(despairHours));
-        else if (despairHours != null && campaign.Comfort == 0)
+        else if (despairHours != null && campaign.DreamOf(pawn).Comfort.Count == 0)
             yield return Option(pawn, AltarAction.RelieveComfort,
                 "Cultist.Altar.DespairMissingComfort".Translate(despairHours));
         if (campaign.CanSignWitness(pawn))
@@ -91,6 +100,9 @@ public sealed class AltarComp : ThingComp
             yield return Option(pawn, AltarAction.Vigil, campaign.VigilRequirement(parent));
     }
 
+    private static TaggedString ReliefLabel(AltarAction action, string hours) => hours == null
+        ? default : "Cultist.Dreamwork.Countdown".Translate(("Cultist.Altar." + action).Translate(), hours);
+
     private FloatMenuOption Option(Pawn pawn, AltarAction action, TaggedString why = default, TaggedString label = default)
     {
         Campaign campaign = Campaign.Current;
@@ -102,13 +114,24 @@ public sealed class AltarComp : ThingComp
         int count = campaign.LoreCost(action, pawn);
         Thing[] books = count == 0 ? System.Array.Empty<Thing>() : Campaign.NearbyMaterials(pawn, parent)
             .Where(item => item.TryGetComp<RitualMaterial>().LoreTier > 0)
-            .OrderBy(item => item.TryGetComp<RitualMaterial>().LoreTier)
+            .OrderBy(item => item.TryGetComp<CultistBookComp>() is { HasBeenRead: false })
+            .ThenBy(item => item.TryGetComp<RitualMaterial>().LoreTier)
             .ThenBy(item => item.Position.DistanceToSquared(parent.Position)).ToArray();
         if (books.Length < count)
             return new FloatMenuOption(title + ": " + "Cultist.NeedRiteBooks".Translate(count, Campaign.RiteRadius), null);
         if (action == AltarAction.Vigil)
             return new FloatMenuOption(title, () => ChooseVigilInputs(pawn, books));
-        return new FloatMenuOption(title, () => OrderRite(pawn, parent, action, books.Take(count)));
+        var inputs = books.Take(count).ToList();
+        var unread = inputs.Where(book => book.TryGetComp<CultistBookComp>() is { HasBeenRead: false }).ToList();
+        return new FloatMenuOption(title, () =>
+        {
+            void Submit() => OrderRite(pawn, parent, action, inputs);
+            if (unread.Count == 0)
+                Submit();
+            else
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "Cultist.Book.ConfirmConsume".Translate(string.Join(", ", unread.Select(book => book.LabelCap))), Submit));
+        });
     }
 
     private void ChooseVigilInputs(Pawn pawn, IEnumerable<Thing> books)
@@ -128,7 +151,8 @@ public sealed class AltarComp : ThingComp
                 "Cultist.ChooseRiteTool".Translate(tool.LabelCap, tool.TryGetComp<RitualMaterial>().ToolLight),
                 () => ChooseVigilAssistant(pawn, book, tool))).ToList();
         if (tools.Count == 0)
-            Messages.Message("Cultist.NeedRiteTool".Translate(Campaign.RiteRadius, threshold), parent, MessageTypeDefOf.RejectInput);
+            Messages.Message("Cultist.NeedRiteTool".Translate(Campaign.RiteRadius, threshold, campaign.ChurchAspectLabel),
+                parent, MessageTypeDefOf.RejectInput);
         else
             Find.WindowStack.Add(new FloatMenu(tools));
     }
@@ -179,10 +203,13 @@ public sealed class AltarComp : ThingComp
         if (Campaign.Current is not { } campaign || campaign.Stage < CampaignStage.Dreaming)
             return null;
         var summary = "Cultist.AltarSummary".Translate(campaign.Marks, campaign.LearnedLoreTier,
-            campaign.Influence, campaign.Fascination, campaign.Fear, campaign.Memory, campaign.Comfort);
+            campaign.Influence, campaign.Fascination, campaign.Fear, campaign.Memory, campaign.Comfort, campaign.ChurchAspectLabel);
         string hq = Campaign.HqSummary(parent);
         string timing = campaign.DreamTiming();
+        string investigation = campaign.InvestigationStatus(parent.Map);
         string combined = summary + "\n" + hq;
+        if (!string.IsNullOrEmpty(investigation))
+            combined += "\n" + investigation;
         return string.IsNullOrEmpty(timing) ? combined : combined + "\n" + timing;
     }
 }
@@ -211,6 +238,8 @@ public sealed class AltarRiteJob : JobDriver
             || Campaign.Current?.IsMember(pawn) != true);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         int riteTicks = Campaign.EvaluateHqTraits(job.targetA.Thing).HasFlag(HqTrait.Sanctuary) ? 210 : 300;
+        if ((AltarAction)job.count == AltarAction.Dreamwork)
+            riteTicks = Campaign.Current.DreamworkTicks(job.loadID, pawn, job.targetA.Thing);
         yield return Toils_General.Wait(riteTicks).WithProgressBarToilDelay(TargetIndex.A)
             .FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch);
         yield return Toils_General.Do(() =>
@@ -229,8 +258,8 @@ public sealed class AltarRiteJob : JobDriver
             switch (action)
             {
                 case AltarAction.Succeed: campaign.Succeed(pawn); break;
-                case AltarAction.Promote: campaign.Promote(pawn, books); break;
-                case AltarAction.Mark: campaign.RecordMark(pawn, books); break;
+                case AltarAction.Promote: campaign.Promote(pawn, books, site); break;
+                case AltarAction.Mark: campaign.RecordMark(pawn, books, site); break;
                 case AltarAction.Expedition: campaign.OpenExpedition(pawn); break;
                 case AltarAction.AnswerInquiry: campaign.AnswerInquiry(pawn, site, books); break;
                 case AltarAction.SignWitness: campaign.SignWitness(pawn); break;
@@ -248,6 +277,8 @@ public sealed class AltarRiteJob : JobDriver
                     break;
                 case AltarAction.ConsecrateScar:
                 case AltarAction.Summon:
+                case AltarAction.Dreamwork:
+                case AltarAction.OrderBook:
                     campaign.FinishAltarRiteOrder(job, pawn, site, books.FirstOrDefault());
                     break;
             }

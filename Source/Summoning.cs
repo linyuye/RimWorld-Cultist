@@ -515,6 +515,8 @@ public sealed partial class Campaign
 
 public sealed class SummonWindow : Window
 {
+    public override bool CausesMessageBackground() => true;
+
     private readonly Campaign campaign;
     private readonly Pawn summoner;
     private readonly Thing altar;

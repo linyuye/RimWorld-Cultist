@@ -6,7 +6,7 @@
   <Cultist.LoreLearned>{0}为结社记录了第 {1} 阶秘传。</Cultist.LoreLearned>
   <Cultist.NeedLearnedLore>先让信徒研读一本秘传典籍。</Cultist.NeedLearnedLore>
   <Cultist.NeedRiteBooks>在祭坛 {1} 格内放置 {0} 本秘传。</Cultist.NeedRiteBooks>
-  <Cultist.NeedRiteTool>在祭坛 {0} 格内放置一件已修复的工具。工具和秘传提供的法力合计至少为 {1}。</Cultist.NeedRiteTool>
+  <Cultist.NeedRiteTool>在祭坛 {0} 格内放置{2}仪式器。它与秘传合计需要至少 {1} 点。</Cultist.NeedRiteTool>
   <Cultist.NeedRiteAssistant>让另一名教徒来到祭坛 {0} 格内。</Cultist.NeedRiteAssistant>
   <Cultist.ChooseRiteBook>秘传：{0} · 法力 {1}</Cultist.ChooseRiteBook>
   <Cultist.ChooseRiteTool>工具：{0} · 法力 {1}</Cultist.ChooseRiteTool>

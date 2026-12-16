@@ -39,6 +39,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
     private List<DreamReward> offers;
     private int dreamGate = -1;
     private int dreamRegion = -1;
+    private int glimpsedCard = -1;
     private bool recoveredInterpreterNotes;
     internal const int DreamPreparationTicks = 60;
 
@@ -48,6 +49,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
     {
         base.LoadedGame();
         RefreshFirstMarkQuestDescription();
+        RecoverReadingNotes();
         EnsureChurchFactions();
         EnsureWorldFactionsWithSettlements(notifyIfAdded: true);
     }
@@ -107,6 +109,9 @@ public sealed partial class Campaign : GameComponent, IThingHolder
         Scribe_Collections.Look(ref offers, "dreamOffers", LookMode.Value);
         Scribe_Values.Look(ref dreamGate, "dreamGate", -1);
         Scribe_Values.Look(ref dreamRegion, "dreamRegion", -1);
+        Scribe_Values.Look(ref glimpsedCard, "glimpsedCard", -1);
+        ExposeDreamArt();
+        ExposeMorland();
         Scribe_Values.Look(ref recoveredInterpreterNotes, "recoveredInterpreterNotes");
         ExposeLore();
         Scribe_Values.Look(ref nextDoctrineTalk, "nextDoctrineTalk", -1);
@@ -285,9 +290,14 @@ public sealed partial class Campaign : GameComponent, IThingHolder
         if (path.memeDef != null)
             memes.Add(path.memeDef);
         church = IdeoGenerator.GenerateIdeo(new IdeoGenerationParms(
-            null, false, null, null, memes, false, false, false, false,
-            path.churchNameKey.Translate().ToString(), null, null, false,
-            path.churchDescriptionKey.Translate().ToString(), true));
+            forFaction: null, forcedMemes: memes, requiredPreceptsOnly: true));
+        // Editable ideoligions receive random prose during generation. Seed it only on founding.
+        church.name = path.churchNameKey.Translate();
+        church.description = church.descriptionTemplate = path.FoundingDescription();
+        church.adjective = ("Cultist.Aspect." + societyAspect).Translate();
+        church.memberName = "Cultist.Founding.Member".Translate();
+        church.MakeMemeberNamePluralDirty();
+        church.leaderTitleMale = church.leaderTitleFemale = "Cultist.Founding.Leader".Translate();
         Find.IdeoManager.Add(church);
         BindChurchToFaction(path);
         EnsurePathDoctrine();
@@ -298,7 +308,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
         stage = CampaignStage.Dreaming;
         EndCampaignQuest(ref openingQuest, QuestEndOutcome.Success);
         SyncChapterQuest();
-        Messages.Message("Cultist.Founded".Translate(leader.LabelShortCap),
+        Messages.Message("Cultist.Founded".Translate(leader.LabelShortCap, church.name),
             leader, MessageTypeDefOf.PositiveEvent);
         Find.WindowStack.Add(new ChurchRulesWindow(church));
     }
@@ -348,6 +358,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
         state.LastTick = Find.TickManager.TicksGame;
         state.Night = Night(pawn, GenLocalDate.HourOfDay(pawn));
         offers = new List<DreamReward>();
+        glimpsedCard = -1;
         dreamGate = -1;
         dreamRegion = -1;
         CultistDefs.Cultist_DreamSting.PlayOneShotOnCamera(pawn.Map);
@@ -361,6 +372,25 @@ public sealed partial class Campaign : GameComponent, IThingHolder
             dreamGate = gate;
     }
 
+    internal bool CardIsVisible(int index) =>
+        index >= 0 && offers != null && index < offers.Count
+        && (index <= BonusFaceUpCards || index == glimpsedCard);
+
+    internal bool CanGlimpse => offers is { Count: 3 } && glimpsedCard < 0 && Memory > 0;
+
+    internal bool GlimpseCard(int index)
+    {
+        if (!CanGlimpse || index < 0 || index >= offers.Count || CardIsVisible(index))
+            return false;
+        PersonalDream.SpendOldest(LeaderDream.Memory);
+        glimpsedCard = index;
+        PlayCultistSound("Cultist_Sfx_CardTurn");
+        return true;
+    }
+
+    internal List<DreamReward> DreamPool(int gate, int region) =>
+        DreamTable.Candidates(gate, region, includeUnique: !recoveredInterpreterNotes);
+
     public void GenerateOffers(int gate, int region)
     {
         if (offers == null || offers.Count != 0 || gate < 0 || gate > System.Math.Min(Marks, 4)
@@ -368,7 +398,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
             return;
         dreamGate = gate;
         dreamRegion = region;
-        List<DreamReward> pool = DreamTable.Candidates(gate, region, includeUnique: !recoveredInterpreterNotes);
+        List<DreamReward> pool = DreamPool(gate, region);
         for (int i = 0; i < 3; i++)
             offers.Add(pool[Rand.Range(0, pool.Count)]);
     }
@@ -376,6 +406,7 @@ public sealed partial class Campaign : GameComponent, IThingHolder
     private void CancelDream()
     {
         offers = null;
+        glimpsedCard = -1;
         dreamGate = -1;
         dreamRegion = -1;
         Find.WindowStack.TryRemove(typeof(DreamWindow), doCloseSound: false);
@@ -390,19 +421,14 @@ public sealed partial class Campaign : GameComponent, IThingHolder
         int selectedRegion = dreamRegion;
         int now = Find.TickManager.TicksGame;
         offers = null;
+        glimpsedCard = -1;
         dreamGate = -1;
         dreamRegion = -1;
         bonusFaceUpCards = 0;
         PlayCultistSound("Cultist_Sfx_MansusExit");
         if (DreamTable.Influence(reward) is { } influence)
         {
-            InfluenceDecayDef decay = InfluenceDecayDef.ForAspect(influence.Affinity);
-            int duration = decay?.DurationTicks ?? PersonalDream.InfluenceDuration;
-            state.Influences.Add(new DreamInfluence
-            {
-                Affinity = influence.Affinity, Strength = influence.Strength,
-                Expires = now + duration
-            });
+            GrantInfluence(influence.Affinity, influence.Strength);
             return;
         }
         int loreTier = DreamTable.LoreTierFor(selectedGate, selectedRegion);

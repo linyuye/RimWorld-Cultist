@@ -71,18 +71,22 @@ def hero(kicker, title, note, primary_href, primary_text, secondary_href, second
     </section>"""
 
 
-def render_overview():
+def render_overview(preview=False):
+    preview_link = '<a class="pill" href="/wiki/next/">新版百科预览</a>' if preview else ""
     body = hero(
-        "RimWorld 1.7 · 密教模拟器扩展",
+        "RimWorld 1.7 · Cultist v0.10.0",
         "边缘世界的<br>密教结社",
-        "从《夜游漫记》开始，在殖民地创立教团，入梦探索漫宿，招募追随者并举行飞升仪式。",
-        WORKSHOP, "Steam 创意工坊", LOG, "查看更新日志",
+        "从《无光之天手记》开始，在殖民地创立教团。向莫兰小姐订书，入梦探索漫宿，或让教徒把恐惧画下来。",
+        WORKSHOP, "Steam 创意工坊", "/updates/", "查看更新日志",
     ) + f"""
     <section class="overview" aria-labelledby="play">
       <h2 id="play">进游戏可以做什么</h2>
       <div class="feature-grid">
-        <article class="feature"><h3>创立教团</h3><p>选择教会性相，招募具名追随者，以秘传和仪式晋升门徒。</p></article>
-        <article class="feature"><h3>入梦探索</h3><p>从林地进入漫宿，逐步解锁诸门，选择带回殖民地的影响与秘传。</p></article>
+        <article class="feature"><h3>创立教团</h3><p>分别选择教主的个人性相与教会性相，在创教前比较信条、成员加成和晋升上限。</p></article>
+        <article class="feature"><h3>入梦探索</h3><p>从林地启程，解锁漫宿诸门。花一瞬追忆看清暗牌，再决定把哪一张带回殖民地。</p></article>
+        <article class="feature"><h3>研习与作画</h3><p>研习或拗转影响，完成八幅司辰独作。防剿局上门前，交出一幅普通画引开猎人。</p></article>
+        <article class="feature"><h3>寻找藏书</h3><p>传阅古语教材，在拍卖行指定选书性相。从同一本《双生姝丽》读出蛾、杯或心的遗迹线索。</p></article>
+        <article class="feature"><h3>晋升门徒</h3><p>招募具名追随者，选择契合个人性相的装备，再让教徒晋升，施展不同的能力。</p></article>
         <article class="feature"><h3>完成飞升</h3><p>推进长生者与使徒路线，决定教主飞升离开还是以长生者身份留在殖民地。</p></article>
       </div>
     </section>
@@ -93,7 +97,13 @@ def render_overview():
         <li>订阅 Steam 创意工坊，或从 GitHub Releases 下载 Mod。</li>
         <li>启用 cultist，并将它排在文化 DLC 之后。</li>
       </ol>
-      <a class="pill" href="{GITHUB}/releases">GitHub Releases</a>
+      <div class="actions">
+        <a class="pill" href="{GITHUB}/releases/tag/v0.10.0">下载 v0.10.0</a>
+        <a class="pill" href="/wiki/start/">新手指南</a>
+        <a class="pill" href="/wiki/books/#shelf">藏书图鉴</a>
+        <a class="pill" href="/wiki/en/">English Wiki</a>
+      </div>
+      {preview_link}
     </section>"""
     return page("cultist · 环世界密教模拟器 Mod", "Cultist 为 RimWorld 加入密教结社、漫宿、秘传与飞升路线。", CULTIST, "overview", body)
 
@@ -109,6 +119,10 @@ def render_entry(entry):
     tag = f'v{entry["version"]}' if "version" in entry else TYPES[kind]
     items = "".join(f"<li>{escape(value)}</li>" for value in entry.get("items", []))
     details = f"<ul>{items}</ul>" if items else ""
+    if entry.get("kind") == "release" and entry.get("version") == "0.10.0":
+        details += f'<div class="actions"><a class="pill" href="/wiki/paintings/">司辰画集</a><a class="pill" href="/wiki/books/#shelf">查一本书</a><a class="pill" href="/wiki/en/">English Wiki</a><a class="pill" href="{GITHUB}/releases/tag/v0.10.0">GitHub Releases</a></div>'
+    if entry.get("previewWiki"):
+        details += '<div class="actions"><a class="pill" href="/wiki/next/">百科预览</a><a class="pill" href="/wiki/next/en/">English preview</a></div>'
     return f"""
         <article class="entry" data-kind="{kind}">
           <div class="entry-meta"><time datetime="{stamp.isoformat()}">{stamp:%H:%M}</time><span class="tag">{escape(tag)}</span></div>
@@ -134,7 +148,7 @@ def render_log(entries):
         "cultist · RimWorld Mod",
         "更新日志",
         "按日期查看每次版本更新、玩法改动、修复与实机测试。",
-        "#updates", "浏览更新", CULTIST, "Mod 介绍",
+        "#updates", "浏览更新", "/", "Mod 介绍",
     ) + f"""
     <div class="timeline" id="updates">
       <aside class="index"><h2>按日期</h2>{date_links}</aside>
@@ -158,7 +172,8 @@ def main():
     if output == SOURCE or SOURCE in output.parents and output.name == "assets":
         parser.error("choose a separate output directory")
     entries = json.loads((SOURCE / "updates.json").read_text(encoding="utf-8"))
-    for subdir, html in (("log", render_log(entries)), ("overview", render_overview())):
+    preview = any(entry.get("previewWiki") for entry in entries)
+    for subdir, html in (("log", render_log(entries)), ("overview", render_overview(preview))):
         target = output / subdir
         target.mkdir(parents=True, exist_ok=True)
         copytree(SOURCE / "assets", target / "assets", dirs_exist_ok=True)

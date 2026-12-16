@@ -11,7 +11,7 @@ public sealed partial class Campaign
     private PersonalDream legacyDream;
     private int legacyFascination;
 
-    private PersonalDream DreamOf(Pawn pawn) =>
+    internal PersonalDream DreamOf(Pawn pawn) =>
         pawn == null ? null : dreamers.Find(state => state.Owner == pawn);
 
     private PersonalDream LeaderDream => DreamOf(leader);
@@ -119,8 +119,8 @@ public sealed partial class Campaign
 
     public bool CanRelieve(Pawn pawn, AltarAction action)
     {
-        if (pawn != leader || pawn.Dead || pawn.Downed || !pawn.IsColonistPlayerControlled
-            || !IsMember(pawn) || LeaderDream is not { } state)
+        if (pawn is not { Dead: false, Downed: false, IsColonistPlayerControlled: true }
+            || !IsMember(pawn) || DreamOf(pawn) is not { } state)
             return false;
         return action switch
         {
@@ -131,20 +131,21 @@ public sealed partial class Campaign
         };
     }
 
-    internal string DespairHoursLeft(Pawn pawn)
+    internal string CrisisHoursLeft(Pawn pawn, bool fear)
     {
+        if (DreamOf(pawn) is not { } state)
+            return null;
         int now = Find.TickManager.TicksGame;
-        if (pawn == leader && LeaderDream is { DespairCrisis: >= 0 } state
-            && state.DespairCrisis >= now && state.Fear.Count >= 3)
-            return HoursLeft(state.DespairCrisis, now);
-        return null;
+        int deadline = fear ? state.DespairCrisis : state.FascinationCrisis;
+        int count = fear ? state.Fear.Count : state.Fascination.Count;
+        return deadline >= now && count >= 3 ? HoursLeft(deadline, now) : null;
     }
 
     public void Relieve(Pawn pawn, AltarAction action)
     {
         if (!CanRelieve(pawn, action))
             return;
-        PersonalDream state = LeaderDream;
+        PersonalDream state = DreamOf(pawn);
         switch (action)
         {
             case AltarAction.RelieveMemory:
@@ -154,13 +155,17 @@ public sealed partial class Campaign
             case AltarAction.RelieveFear:
                 PersonalDream.SpendOldest(state.Fear);
                 PersonalDream.SpendOldest(state.Fascination);
+                state.Memory.Add(Find.TickManager.TicksGame + GenDate.TicksPerDay);
                 break;
             case AltarAction.RelieveComfort:
                 PersonalDream.SpendOldest(state.Comfort);
                 PersonalDream.SpendOldest(state.Fear);
+                state.Memory.Add(Find.TickManager.TicksGame + GenDate.TicksPerDay);
                 break;
         }
-        Messages.Message("Cultist.Relieved".Translate(pawn.LabelShortCap),
+        state.ClearResolvedCrises();
+        string key = action == AltarAction.RelieveMemory ? "Cultist.Relieved" : "Cultist.Dreamwork.Remembered";
+        Messages.Message(key.Translate(pawn.LabelShortCap),
             pawn, MessageTypeDefOf.PositiveEvent);
     }
 
@@ -193,6 +198,7 @@ public sealed class PersonalDream : IExposable
     public List<int> Comfort = new();
     internal int FascinationCrisis = -1;
     internal int DespairCrisis = -1;
+    internal bool HasDreamCards => Influences.Count + Fear.Count + Fascination.Count + Memory.Count + Comfort.Count > 0;
 
     public void ExposeData()
     {
@@ -274,14 +280,24 @@ public sealed class PersonalDream : IExposable
         if (deadline < 0)
         {
             deadline = now + RescueDuration;
-            Messages.Message((fear ? "Cultist.DespairCrisis" : "Cultist.FascinationCrisis").Translate(Owner.LabelShortCap),
-                Owner, MessageTypeDefOf.ThreatBig);
+            Find.LetterStack.ReceiveLetter(
+                (fear ? "Cultist.Dreamwork.DespairTitle" : "Cultist.Dreamwork.FascinationTitle").Translate(Owner.LabelShortCap),
+                (fear ? "Cultist.DespairCrisis" : "Cultist.FascinationCrisis").Translate(Owner.LabelShortCap),
+                LetterDefOf.ThreatBig, Owner);
         }
         else if (now >= deadline)
         {
             deadline = -1;
             Owner.Kill(null);
         }
+    }
+
+    internal void ClearResolvedCrises()
+    {
+        if (Fear.Count < 3)
+            DespairCrisis = -1;
+        if (Fascination.Count < 3)
+            FascinationCrisis = -1;
     }
 
     public static void SpendOldest(List<int> expiry) => expiry.Remove(expiry.Min());

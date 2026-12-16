@@ -59,6 +59,17 @@ public sealed class DreamControl : ThingComp
             };
         }
 
+        if (campaign.Leader == pawn || campaign.DreamOf(pawn) is { HasDreamCards: true })
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "Cultist.Dreamwork.Title".Translate(),
+                defaultDesc = "Cultist.Dreamwork.Description".Translate(),
+                icon = ContentFinder<UnityEngine.Texture2D>.Get("Cultist/Dreamwork/dream"),
+                action = () => Find.WindowStack.Add(new DreamworkWindow(campaign, pawn, campaign.ClosestDreamAltar(pawn)))
+            };
+        }
+
         foreach (Gizmo gizmo in campaign.GetExaltedGizmos(pawn))
             yield return gizmo;
     }

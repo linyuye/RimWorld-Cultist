@@ -5,8 +5,8 @@
   <Cultist.Accept>呼叫货舱降落</Cultist.Accept>
   <Cultist.Later>稍后决定</Cultist.Later>
   <Cultist.JournalArrived>手记正在运往殖民地。</Cultist.JournalArrived>
-  <Cultist.ChooseAspect>选择阅读者的个人性相。教会将遵循灯相。</Cultist.ChooseAspect>
-  <Cultist.Founded>{0}创立了灯相教会。</Cultist.Founded>
+  <Cultist.ChooseAspect>先选择教主的个人性相。下一步可为教会另选性相。</Cultist.ChooseAspect>
+  <Cultist.Founded>{0}创立了{1}。</Cultist.Founded>
   <Cultist.ChurchName>辉光之镜</Cultist.ChurchName>
   <Cultist.ChurchDescription>一个研究异常光芒所留痕迹的社团。</Cultist.ChurchDescription>
   <Cultist.DreamAction>进入梦境</Cultist.DreamAction>
@@ -27,6 +27,6 @@
   <Cultist.Aspect.Grail>杯</Cultist.Aspect.Grail>
   <Cultist.Aspect.Moth>蛾</Cultist.Aspect.Moth>
   <Cultist.Aspect.Knock>启</Cultist.Aspect.Knock>
-  <Cultist.FascinationWarning>{0}已经难以忍受醒时世界的光亮。</Cultist.FascinationWarning>
-  <Cultist.FascinationCrisis>{0}即将失去与醒时世界的联系。请在六小时内到祭坛使用一瞬追忆或恐惧。</Cultist.FascinationCrisis>
+  <Cultist.FascinationWarning>{0}已有两份入迷。再添一份就会陷入危机。</Cultist.FascinationWarning>
+  <Cultist.FascinationCrisis>{0}的入迷已累积到三份。六小时后若仍有三份或更多，{0}将会死亡。\n\n选中{0}，右键观测祭坛，用一瞬追忆或恐惧平复入迷。也可在「研习与作画」中消耗一幅漫宿画唤回追忆，或直接画下自己的入迷。</Cultist.FascinationCrisis>
 </LanguageData>

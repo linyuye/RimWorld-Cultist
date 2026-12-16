@@ -5,11 +5,21 @@
   <Cultist.SocietyRank>Society rank: {0}</Cultist.SocietyRank>
   <Cultist.OutsideChurch>Not a member</Cultist.OutsideChurch>
   <Cultist.LeaderTitle>Current society leader</Cultist.LeaderTitle>
+  <Cultist.Founding.Member>cultist</Cultist.Founding.Member>
+  <Cultist.Founding.Leader>Cult Leader</Cultist.Founding.Leader>
   <Cultist.EditChurchRules>Edit church customs</Cultist.EditChurchRules>
-  <Cultist.FixedChurchRules>The Lantern doctrine and normal research are fixed. Other customs can be edited below.</Cultist.FixedChurchRules>
+  <Cultist.FixedChurchRules>Fixed precepts · {0}</Cultist.FixedChurchRules>
+  <Cultist.Founding.Next>Choose {0} as personal Aspect</Cultist.Founding.Next>
+  <Cultist.Founding.Back>Change personal Aspect</Cultist.Founding.Back>
+  <Cultist.Founding.Found>Found {0}</Cultist.Founding.Found>
+  <Cultist.Founding.Rank>{0} Disciples can become a {1}. Other members can reach Disciple.</Cultist.Founding.Rank>
+  <Cultist.Founding.Bonus>Member bonus · {0} {1}</Cultist.Founding.Bonus>
+  <Cultist.Founding.Locked>Fixed after founding · {0}</Cultist.Founding.Locked>
+  <Cultist.Founding.Gear>Matching equipment · {0}</Cultist.Founding.Gear>
+  <Cultist.Founding.Growth>Equipment growth bonuses require a matching personal Aspect. Choose a society of that same Aspect if you want this leader to reach the third rank.</Cultist.Founding.Growth>
   <Cultist.AppointSuccessor>Appoint as successor</Cultist.AppointSuccessor>
   <Cultist.ConfirmSuccessor>Appoint {0} as the society leader? The current leader will relinquish the office.</Cultist.ConfirmSuccessor>
-  <Cultist.DiscussDoctrine>Discuss the Lantern with {0}</Cultist.DiscussDoctrine>
+  <Cultist.DiscussDoctrine>Discuss doctrine with {0}</Cultist.DiscussDoctrine>
   <Cultist.DoctrineTalkLater>{0} (wait for the next discussion)</Cultist.DoctrineTalkLater>
   <Cultist.DoctrineTalkInterrupted>{0} cannot talk right now.</Cultist.DoctrineTalkInterrupted>
 </LanguageData>

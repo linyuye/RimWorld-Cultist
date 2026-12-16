@@ -102,13 +102,13 @@
   <Cultist.Spirit.AttackDesc>Order this spirit to attack a target in melee.</Cultist.Spirit.AttackDesc>
   <Cultist.Spirit.PacifyOption>Pacify berserk {0}</Cultist.Spirit.PacifyOption>
   <Cultist.Spirit.Pacified>{0} pacified {1} back under control (cost: {2}).</Cultist.Spirit.Pacified>
-  <Cultist.Pacify.CostFear>1 Fear</Cultist.Pacify.CostFear>
+  <Cultist.Pacify.CostFear>1 Dread</Cultist.Pacify.CostFear>
   <Cultist.Pacify.CostFascination>1 Fascination</Cultist.Pacify.CostFascination>
   <Cultist.Pacify.CostNotoriety>+10 Notoriety</Cultist.Pacify.CostNotoriety>
   <Cultist.Pacify.CostDisease>contracted {0}</Cultist.Pacify.CostDisease>
-  <Cultist.Pacify.CostComfort>1 Comfort (rare calm)</Cultist.Pacify.CostComfort>
+  <Cultist.Pacify.CostComfort>1 Contentment</Cultist.Pacify.CostComfort>
 
-  <Cultist.ChooseSocietyPath>Personal aspect: {0}. Now choose the core society you will found:</Cultist.ChooseSocietyPath>
+  <Cultist.ChooseSocietyPath>The leader follows {0}. Choose a society. Its Aspect becomes permanent on founding.</Cultist.ChooseSocietyPath>
 
   <Cultist.Evidence.DaysLeft>Expires in {0} days</Cultist.Evidence.DaysLeft>
   <Cultist.Evidence.Progress>Infiltrating: {0} (est. success {1})</Cultist.Evidence.Progress>
@@ -127,12 +127,11 @@
   <Cultist.Evidence.ExpiredBody>Unchecked Bureau evidence was delivered to headquarters. Notoriety surged and a Suppression Bureau raid is inbound.</Cultist.Evidence.ExpiredBody>
 
   <Cultist.Oriflamme.NoPower>Oriflamme's: comms console unpowered</Cultist.Oriflamme.NoPower>
-  <Cultist.Oriflamme.CommsOption>Contact Oriflamme's (Spintria direct shop)</Cultist.Oriflamme.CommsOption>
-  <Cultist.Oriflamme.WindowHeader>Oriflamme's Occult Exchange · {0} spintriae · New stock in {1} days</Cultist.Oriflamme.WindowHeader>
+  <Cultist.Oriflamme.CommsOption>Contact Oriflamme’s Auction House (pay in spintriae)</Cultist.Oriflamme.CommsOption>
   <Cultist.Oriflamme.FollowerLeadTitle>Recruit {0}</Cultist.Oriflamme.FollowerLeadTitle>
   <Cultist.Oriflamme.FollowerLeadDesc>{0} disciple. Joins the colony on purchase.</Cultist.Oriflamme.FollowerLeadDesc>
   <Cultist.Oriflamme.Sold>Sold</Cultist.Oriflamme.Sold>
-  <Cultist.Oriflamme.BuyBtn>Buy ({0} spintria)</Cultist.Oriflamme.BuyBtn>
+  <Cultist.Oriflamme.BuyBtn>Buy · {0} spintriae</Cultist.Oriflamme.BuyBtn>
   <Cultist.Oriflamme.NeedSpintria>Requires {0} unforbidden spintriae on the map.</Cultist.Oriflamme.NeedSpintria>
   <Cultist.Oriflamme.Bought>Purchased {0} for {1} spintriae. Delivered via drop pod.</Cultist.Oriflamme.Bought>
   <Cultist.NamedFollower.JoinedTitle>Named follower arrived: {0}</Cultist.NamedFollower.JoinedTitle>
@@ -148,7 +147,7 @@
   <Cultist.Poppy.DueBody>Ten days have passed. Poppy Lascelles demands settlement of her bargain: surrender one follower (not the leader), buy out the debt with 10 spintriae, or refuse and face her wrath.</Cultist.Poppy.DueBody>
   <Cultist.Poppy.ChoiceSpintria>Settle with 10 spintriae (receive Tier 4 lore)</Cultist.Poppy.ChoiceSpintria>
   <Cultist.Poppy.ChoiceFollower>Surrender a follower (receive Tier 4 lore)</Cultist.Poppy.ChoiceFollower>
-  <Cultist.Poppy.ChoiceRefuse>Refuse Poppy (Rival Long raid + Fear + Notoriety)</Cultist.Poppy.ChoiceRefuse>
+  <Cultist.Poppy.ChoiceRefuse>Refuse Poppy (Rival Long raid, Dread and Notoriety)</Cultist.Poppy.ChoiceRefuse>
   <Cultist.Poppy.PaidSpintria>Poppy accepted 10 spintriae and delivered a Tier 4 lore volume.</Cultist.Poppy.PaidSpintria>
   <Cultist.Poppy.PaidFollower>{0} departed into Poppy's service. A Tier 4 lore volume was delivered in return.</Cultist.Poppy.PaidFollower>
   <Cultist.Poppy.NoFollower>No eligible non-leader colonist is available to surrender.</Cultist.Poppy.NoFollower>

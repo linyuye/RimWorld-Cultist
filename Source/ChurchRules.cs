@@ -179,12 +179,15 @@ public sealed class ChurchRulesWindow : Window
         absorbInputAroundWindow = true;
     }
 
-    public override Vector2 InitialSize => new(760, 700);
+    public override Vector2 InitialSize => new(Mathf.Min(760f, UI.screenWidth - 24f), Mathf.Min(700f, UI.screenHeight - 24f));
 
     public override void DoWindowContents(Rect inRect)
     {
-        Widgets.Label(inRect.TopPartPixels(30f), "Cultist.FixedChurchRules".Translate());
-        var area = new Rect(inRect.x, inRect.y + 34f, inRect.width, inRect.height - 92f);
+        string precepts = string.Join(" · ", Campaign.Current.ActivePath.lockedPrecepts.Select(p => p.LabelCap));
+        string text = "Cultist.FixedChurchRules".Translate(precepts);
+        float top = Mathf.Max(34f, Text.CalcHeight(text, inRect.width) + 8f);
+        Widgets.Label(inRect.TopPartPixels(top), text);
+        var area = new Rect(inRect.x, inRect.y + top, inRect.width, inRect.height - top - 58f);
         float width = area.width - 18f;
         Widgets.BeginScrollView(area, ref scroll, new Rect(0, 0, width, contentHeight));
         float y = 0f;

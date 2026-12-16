@@ -1,5 +1,6 @@
 ---
 import data from '../data/release.json';
+import { atlas } from '../lib/atlas';
 import { Icon } from '@astrojs/starlight/components';
 
 const { lang } = Astro.props;
@@ -12,11 +13,12 @@ const pages = zh
 ---
 <section class="atlas-cover" aria-labelledby="atlas-title" style={`--cover:url(${base}/art/hero.webp)`}>
   <div class="atlas-copy">
-    <p class="atlas-version">RimWorld 1.7 · Cultist {data.version}</p>
+    <p class="atlas-version">RimWorld 1.7 · Cultist {atlas(lang).version}</p>
     <h1 id="atlas-title">{zh ? 'Cultist 百科' : 'Cultist Wiki'}</h1>
-    <p>{zh ? '从《无光之天手记》开始，在殖民地创立教会。查阅漫宿诸门、九相教义与召唤仪式。' : 'Found a cult on the Rim. Find your way through the Mansus and look up societies, rites, and summons.'}</p>
+    <p>{zh ? '从《无光之天手记》开始，创立教会。查找一本能读的书，选一条漫宿路径，或把将要消散的影响留在画布上。' : 'Found a society on the Rim. Find a book you can read, choose a path through the Mansus or paint a fading influence.'}</p>
     <div class="atlas-actions">
       <a class="atlas-primary" href={section + '/start/'}>{zh ? '开始阅读' : 'Start here'} <Icon name="right-arrow" /></a>
+      <a class="atlas-secondary" href={section + '/books/#shelf'}>{zh ? '查一本书' : 'Find a book'}</a>
       <a class="atlas-secondary" href="/updates/">{zh ? '更新日志' : 'Changelog'}</a>
       <a class="atlas-secondary" href={section + '/index-of-entries/'}>{zh ? '百科索引' : 'Encyclopedia'}</a>
     </div>
@@ -25,7 +27,11 @@ const pages = zh
 <section class="atlas-section" aria-labelledby="atlas-guides">
   <h2 id="atlas-guides">{zh ? '指南与资料' : 'Guides & reference'}</h2>
   <div class="atlas-grid">
-    {pages.map(([path, title, text, icon]) => <a class="atlas-card" href={section + '/' + path + '/'}>
+    {[...pages,
+      ['dreamwork', zh ? '研习与作画' : 'Study and paint', zh ? '合并影响、拗转和作画。' : 'Combine, subvert or paint an influence.', 'star'] as const,
+      ['exploration', zh ? '遗迹、拍卖与访客' : 'Ruins, auctions & visitors', zh ? '从书中线索找到秘藏铁匣。' : 'Follow a book’s clues to a vault.', 'open-book'] as const,
+      ['bureau', zh ? '防剿局与恶名' : 'The Bureau & notoriety', zh ? '在调查期限内化解袭击。' : 'End an investigation before a raid.', 'information'] as const,
+    ].map(([path, title, text, icon]) => <a class="atlas-card" href={section + '/' + path + '/'}>
       <Icon name={icon} />
       <span><strong>{title}</strong><span>{text}</span></span>
       <Icon name="right-arrow" />
@@ -36,6 +42,9 @@ const pages = zh
   <h2 id="atlas-reference">{zh ? '百科图鉴' : 'Encyclopedia'}</h2>
   <div class="atlas-grid">
     {[
+      ['books', zh ? '莫兰书店与藏书' : 'Morland’s Shop & Library', zh ? '207 本书 · 116 篇札记' : '207 books and 116 notes'],
+      ['influences', zh ? '影响与心绪' : 'Influences & moods', zh ? '32 张影响 · 4 种心绪' : '32 influences and 4 states'],
+      ['paintings', zh ? '司辰画集' : 'A Gallery of Hours', zh ? '8 幅独作与漫宿外围画' : '8 masterworks and the Outer Mansus'],
       ['items', zh ? '物品图鉴' : 'Item catalogue', zh ? '90 件秘传与仪式器' : '90 lore books and ritual tools'],
       ['followers', zh ? '具名追随者' : 'Named followers', zh ? '23 位追随者与晋升称呼' : '23 followers and rank titles'],
       ['marks', zh ? '主线任务' : 'Campaign quests', zh ? '六道印记的条件与顺序' : 'Requirements for the six marks'],
@@ -56,4 +65,4 @@ const pages = zh
     </a>)}
   </div>
 </section>
-<footer class="atlas-footer"><a href={data.release}>{zh ? 'v0.9.7 发布记录' : 'v0.9.7 release'}</a></footer>
+<footer class="atlas-footer"><a href={data.release}>{zh ? '查看版本记录' : 'Version history'}</a></footer>

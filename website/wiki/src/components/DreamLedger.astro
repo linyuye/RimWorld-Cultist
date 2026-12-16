@@ -1,0 +1,67 @@
+---
+import data from '../data/release.json';
+import { atlas } from '../lib/atlas';
+const {lang, kind} = Astro.props;
+const {local, tr, aspect, image, entry, url, language} = atlas(lang);
+const schools = data.societies.filter(s=>s.aspect.id!=='SecretHistories');
+const risks = {'Fear':'dread','Fascination':'fascination'} as Record<string,string>;
+---
+{kind === 'paintings' && <div class="art-grid">
+  {data.paintings.map(p=><a href={entry('paintings',p.id)} class:list={['tile',{ordinary:!p.aspect}]}>
+    <img src={image(p)} width="84" height="84" alt="" loading="lazy" />
+    <span><strong>{local(p.name)}</strong>
+      <small>{p.aspect ? aspect(p.aspect) + ' ' + p.points + ' · ' + tr('独作','Masterwork') : tr('可反复绘制 · 回忆或误导防剿局','Repeatable · Recall a memory or mislead the Bureau')}</small></span>
+  </a>)}
+</div>}
+{kind === 'languages' && <div class="dialects"><table>
+  <thead><tr><th>{tr('读者已掌握','Reader knows')}</th><th>{tr('研读','Read')}</th><th>{tr('学会','Learn')}</th></tr></thead>
+  <tbody>{data.books.filter(b=>b.teaches && b.requires).map(b=><tr>
+    <td>{language(b.requires)}</td><td><a href={entry('books',b.id)}>{local(b.name)}</a></td>
+    <td><a href={url('books') + '?language=' + b.teaches + '#shelf'}>{language(b.teaches)}</a></td></tr>)}</tbody></table></div>}
+{kind === 'states' && <div class="art-grid">
+  {data.influences.filter(c=>!c.aspect).map(c=><a href={entry('influences',c.id)} class="tile">
+    <img src={image(c)} width="58" height="58" alt="" loading="lazy" />
+    <span><strong>{local(c.name)}</strong><small>{c.hours} {tr('小时','hours')}</small></span>
+  </a>)}
+</div>}
+{kind === 'influences' && <>
+  <nav class="chips" aria-label={tr('按性相查阅','Browse by Aspect')}>{schools.map(s=><a href={'#'+s.id}>{local(s.aspect)}</a>)}</nav>
+  {schools.map(s=>{
+    const cards=data.influences.filter(c=>c.aspect===s.aspect.id).sort((a,b)=>b.strength-a.strength);
+    const risk=risks[cards[0].terminal!];
+    return <section class="flow" id={s.id}>
+      <h3><a href={entry('societies',s.id)}>{local(s.aspect)}</a>
+        <small>{cards[0].hours}{tr(' 小时降一级',' hours per step')} · {tr('最终','ends in ')}
+          {risk ? <a href={entry('influences',risk)}>{risk==='dread'?tr('恐惧','Dread'):tr('入迷','Fascination')}</a> : tr('消散','expiry')}</small></h3>
+      <div class="chain">{cards.map(c=><a href={entry('influences',c.id)}>
+        <img src={image(c)} width="62" height="62" alt="" loading="lazy" />
+        <strong>{c.strength}</strong><small>{local(c.name)}</small>
+      </a>)}</div>
+      <p>{cards[0].subvert?.length ? tr('能拗转为','Subvert to ') + cards[0].subvert.map(aspect).join(' / '):tr('启是拗转的终点。','Knock cannot be subverted.')}
+        {' · '}<a href={url('books')+'?aspect='+s.aspect.id+'#shelf'}>{tr('寻找藏书','Books')}</a>
+        {' · '}<a href={entry('paintings',s.id)}>{tr('查看画作','Painting')}</a></p>
+    </section>
+  })}
+</>}
+<style>
+.art-grid,.chain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.tile,.chain a{background:var(--sl-color-gray-7);border:1px solid var(--sl-color-gray-5);border-radius:15px;
+  padding:.8rem;text-decoration:none;display:flex;align-items:center;gap:.9rem;min-width:0;overflow-wrap:anywhere}
+.tile,.tile img,.tile span,.tile small,.chain a,.chain strong,.chain img,.chain small,.chips a{margin:0}
+.tile:hover,.chain a:hover,.chips a:hover{background:var(--sl-color-gray-6);border-color:var(--sl-color-accent)}
+.tile.ordinary{grid-column:1/-1}
+.tile img,.chain img{object-fit:contain;border-radius:5px;max-width:34%}
+.tile small,.chain small,.flow h3 small{display:block;font-size:.88rem;color:var(--sl-color-gray-2);font-weight:400}
+.flow{scroll-margin-top:calc(var(--sl-nav-height) + 1.1rem);border-top:1px solid var(--sl-color-gray-5);padding-top:1.2rem}
+.flow h3{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.flow h3 small{margin:0}
+.flow p{font-size:.9rem}
+.chain{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chain a{flex-direction:column;gap:.25rem;text-align:center}
+.chain img{max-width:100%}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chips a{border:1px solid var(--sl-color-gray-5);border-radius:2rem;text-decoration:none;padding:.25rem .75rem}
+.dialects{overflow-x:auto}
+.dialects table{display:table;width:100%}
+@media(max-width:40rem){.art-grid{grid-template-columns:1fr}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

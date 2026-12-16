@@ -10,6 +10,8 @@ public sealed partial class Campaign
 {
     private float notoriety;
     private int nextBureauRaidTick = -1;
+    private int investigationUntil = -1;
+    private int investigationMap = -1;
     private int nextRivalLongRaidTick = -1;
     private HashSet<int> countedMurderIds = new();
 
@@ -19,6 +21,8 @@ public sealed partial class Campaign
     {
         Scribe_Values.Look(ref notoriety, "notoriety");
         Scribe_Values.Look(ref nextBureauRaidTick, "nextBureauRaidTick", -1);
+        Scribe_Values.Look(ref investigationUntil, "bureauInvestigationUntil", -1);
+        Scribe_Values.Look(ref investigationMap, "bureauInvestigationMap", -1);
         Scribe_Values.Look(ref nextRivalLongRaidTick, "nextRivalLongRaidTick", -1);
         Scribe_Collections.Look(ref countedMurderIds, "countedMurderIds", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -107,22 +111,20 @@ public sealed partial class Campaign
             notoriety = System.Math.Max(0f, notoriety - (2f / 240f) * decayMult);
         }
 
+        TickInvestigation(now);
         Map map = leader?.Map ?? Find.Maps.FirstOrDefault(candidate => candidate.IsPlayerHome);
         if (map is not { IsPlayerHome: true })
             return;
 
         CheckNonRaidKillings(map);
 
-        // 1. Suppression Bureau armed raid driven by high notoriety
-        if (notoriety >= 40f && (nextBureauRaidTick < 0 || now >= nextBureauRaidTick))
+        // Only the periodic notoriety raid has a warning. Evidence and story encounters
+        // have their own deadlines and consequences.
+        if (investigationUntil < 0 && notoriety >= 40f && (nextBureauRaidTick < 0 || now >= nextBureauRaidTick))
         {
             nextBureauRaidTick = now + GenDate.TicksPerDay * 4;
-            if (Rand.Chance(notoriety >= 70f ? 0.5f : 0.25f) && TryFireFactionRaid(map, "Cultist_SuppressionBureau",
-                    "Cultist.BureauRaidTitle".Translate(), "Cultist.BureauRaidBody".Translate(),
-                    0.85f + notoriety / 200f))
-            {
-                ReduceNotoriety(30f);
-            }
+            if (Rand.Chance(notoriety >= 70f ? 0.5f : 0.25f))
+                BeginInvestigation(map, now);
         }
 
         // 2. Rival Long periodic competition raids during normal progression (stops once Rival Long is defeated)
@@ -141,6 +143,63 @@ public sealed partial class Campaign
                 }
             }
         }
+    }
+
+    private void BeginInvestigation(Map map, int now)
+    {
+        int hours = DreamworkDef.Rules.bureauWarningHours;
+        investigationMap = map.uniqueID;
+        investigationUntil = now + hours * GenDate.TicksPerHour;
+        Find.LetterStack.ReceiveLetter("Cultist.Investigation.Title".Translate(),
+            "Cultist.Investigation.Body".Translate(hours, DreamworkDef.Rules.canvas.LabelCap),
+            LetterDefOf.ThreatSmall, new LookTargets(map.Center, map));
+    }
+
+    internal int InvestigationDeadline(Map map) =>
+        map != null && map.uniqueID == investigationMap && notoriety >= 40f ? investigationUntil : -1;
+
+    internal string InvestigationStatus(Map map)
+    {
+        int deadline = InvestigationDeadline(map);
+        return deadline < 0 ? "" : "Cultist.Investigation.Time".Translate(
+            HoursLeft(deadline, Find.TickManager.TicksGame)).ToString();
+    }
+
+    private void ClearInvestigation()
+    {
+        investigationUntil = -1;
+        investigationMap = -1;
+    }
+
+    private void DivertInvestigation(Pawn actor)
+    {
+        ClearInvestigation();
+        Messages.Message("Cultist.Investigation.Diverted".Translate(actor.LabelShortCap),
+            actor, MessageTypeDefOf.PositiveEvent);
+    }
+
+    private void TickInvestigation(int now)
+    {
+        if (investigationUntil < 0)
+            return;
+        if (notoriety < 40f)
+        {
+            ClearInvestigation();
+            Messages.Message("Cultist.Investigation.Quiet".Translate(), MessageTypeDefOf.PositiveEvent);
+            return;
+        }
+        if (now < investigationUntil)
+            return;
+        Map target = Find.Maps.FirstOrDefault(m => m.uniqueID == investigationMap && m.IsPlayerHome);
+        ClearInvestigation();
+        if (target == null)
+            return;
+        if (TryFireFactionRaid(target, "Cultist_SuppressionBureau",
+            "Cultist.BureauRaidTitle".Translate(), "Cultist.BureauRaidBody".Translate(),
+            0.85f + notoriety / 200f))
+            ReduceNotoriety(30f);
+        else
+            Messages.Message("Cultist.Investigation.Quiet".Translate(), MessageTypeDefOf.NeutralEvent);
     }
 
     private bool TryFireFactionRaid(Map map, string factionDefName, TaggedString title, TaggedString body, float pointScale)

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -7,61 +8,154 @@ namespace Cultist;
 
 public sealed class FoundingWindow : Window
 {
+    public override bool CausesMessageBackground() => true;
+
     private readonly Campaign campaign;
+    private readonly CultPathDef[] paths;
+    private readonly Dictionary<Aspect, string> gearByAspect;
     private Aspect? chosenPersonal;
+    private CultPathDef selected;
+    private Vector2 scroll;
+    private Vector2 detailScroll;
 
     public FoundingWindow(Campaign campaign)
     {
         this.campaign = campaign;
+        paths = DefDatabase<CultPathDef>.AllDefsListForReading.Where(p => p.playable).ToArray();
+        gearByAspect = DefDatabase<ThingDef>.AllDefsListForReading
+            .Select(def => (def, gear: def.GetModExtension<AffinityGear>()))
+            .Where(pair => pair.gear != null)
+            .GroupBy(pair => pair.gear.affinity)
+            .ToDictionary(group => group.Key, group => string.Join(" · ", group.Select(pair => pair.def.LabelCap)));
+        selected = paths.FirstOrDefault(p => p.aspect == campaign.GetAspect(campaign.Leader)
+            && p.aspect != Aspect.SecretHistories) ?? paths.First(p => p.aspect != Aspect.SecretHistories);
         forcePause = true;
         absorbInputAroundWindow = true;
         closeOnCancel = false;
         closeOnAccept = false;
     }
 
-    public override Vector2 InitialSize => new(540, 520);
+    public override Vector2 InitialSize => new(Mathf.Min(820f, UI.screenWidth - 24f), Mathf.Min(610f, UI.screenHeight - 24f));
 
     public override void DoWindowContents(Rect inRect)
     {
-        var listing = new Listing_Standard();
-        listing.Begin(inRect);
-        if (chosenPersonal == null)
+        if (campaign.Stage != CampaignStage.Founding || campaign.Leader is not { Dead: false })
         {
-            listing.Label("Cultist.ChooseAspect".Translate());
-            listing.Gap(8);
-            foreach (Aspect aspect in System.Enum.GetValues<Aspect>())
+            Close();
+            return;
+        }
+        bool society = chosenPersonal != null;
+        string header = society
+            ? "Cultist.ChooseSocietyPath".Translate(("Cultist.Aspect." + chosenPersonal.Value).Translate())
+            : "Cultist.ChooseAspect".Translate();
+        float top = Mathf.Max(40f, Text.CalcHeight(header, inRect.width) + 12f);
+        Widgets.Label(new Rect(0f, 0f, inRect.width, top), header);
+
+        float left = Mathf.Min(305f, inRect.width * 0.42f);
+        var list = new Rect(0f, top, left, inRect.height - top - 54f);
+        var view = new Rect(0f, 0f, list.width - 17f, paths.Count(p => society || p.aspect != Aspect.SecretHistories) * 51f);
+        Widgets.BeginScrollView(list, ref scroll, view);
+        float y = 0f;
+        foreach (CultPathDef path in paths)
+        {
+            if (!society && path.aspect == Aspect.SecretHistories)
+                continue;
+            string name = society ? path.churchNameKey.Translate() : ("Cultist.Aspect." + path.aspect).Translate();
+            var row = new Rect(0f, y, view.width, 47f);
+            Widgets.DrawBoxSolid(row, path == selected ? new Color(0.18f, 0.26f, 0.29f) : new Color(0.12f, 0.14f, 0.16f));
+            if (path == selected)
+                Widgets.DrawBoxSolid(new Rect(0f, y, 3f, row.height), AspectBadgeUI.ColorFor(path.aspect));
+            Widgets.DrawHighlightIfMouseover(row);
+            var icon = ContentFinder<Texture2D>.Get("Cultist/Icons/Aspect_" + path.aspect);
+            GUI.DrawTexture(new Rect(10f, y + 6f, 35f, 35f), icon, ScaleMode.ScaleToFit);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(54f, y, row.width - 60f, row.height), name.Truncate(row.width - 60f));
+            Text.Anchor = TextAnchor.UpperLeft;
+            if (Widgets.ButtonInvisible(row))
             {
-                if (aspect == Aspect.SecretHistories)
-                    continue;
-                if (!listing.ButtonText(("Cultist.Aspect." + aspect).Translate()))
-                    continue;
-                chosenPersonal = aspect;
-                break;
+                selected = path;
+                detailScroll = Vector2.zero;
             }
+            y += 51f;
+        }
+        Widgets.EndScrollView();
+
+        float x = left + 14f;
+        var area = new Rect(x, top, inRect.width - x, list.height);
+        DrawPreview(area);
+        if (society && Widgets.ButtonText(new Rect(0f, inRect.yMax - 38f, left - 16f, 36f),
+            "Cultist.Founding.Back".Translate()))
+        {
+            selected = CultPathDef.ForAspect(chosenPersonal.Value);
+            chosenPersonal = null;
+            scroll = detailScroll = Vector2.zero;
+            return;
+        }
+        string label = society ? "Cultist.Founding.Found".Translate(selected.churchNameKey.Translate())
+            : "Cultist.Founding.Next".Translate(("Cultist.Aspect." + selected.aspect).Translate());
+        if (!Widgets.ButtonText(new Rect(x, inRect.yMax - 38f, area.width, 36f), label))
+            return;
+        if (!society)
+        {
+            chosenPersonal = selected.aspect;
+            scroll = detailScroll = Vector2.zero;
+            return;
+        }
+        campaign.Found(chosenPersonal.Value, selected.aspect);
+        Close();
+    }
+
+    private void DrawPreview(Rect area)
+    {
+        Aspect aspect = selected.aspect;
+        string name = ("Cultist.Aspect." + aspect).Translate();
+        bool society = chosenPersonal.HasValue;
+        string art = society ? selected.SocietyCard?.iconPath : DreamTable.InfluenceCard(aspect, 10)?.iconPath;
+        Texture2D image = ContentFinder<Texture2D>.Get(art ?? "Cultist/Icons/Aspect_" + aspect);
+        string title = society ? selected.churchNameKey.Translate() + " · " + name : name;
+        string body;
+        if (society)
+        {
+            string description = selected.FoundingDescription();
+            string bonus = selected.societyBonusStat == StatDefOf.ComfyTemperatureMin
+                ? GenText.ToStringTemperatureOffset(-selected.baseSocietyBonus * 100f)
+                : "+" + selected.baseSocietyBonus.ToStringPercent();
+            string precepts = string.Join(" · ", selected.lockedPrecepts.Select(p => p.LabelCap));
+            string rank = aspect == Aspect.SecretHistories ? "Cultist.StHydraNoExalted".Translate()
+                : "Cultist.Founding.Rank".Translate(name, ("Cultist.Rank." + aspect + ".3").Translate());
+            body = description + "\n\n" + "Cultist.Founding.Bonus".Translate(selected.societyBonusStat.LabelCap, bonus)
+                + "\n\n" + rank + "\n\n" + "Cultist.Founding.Locked".Translate(precepts);
         }
         else
         {
-            listing.Label("Cultist.ChooseSocietyPath".Translate(("Cultist.Aspect." + chosenPersonal.Value).Translate()));
-            listing.Gap(8);
-            foreach (CultPathDef path in DefDatabase<CultPathDef>.AllDefsListForReading.Where(p => p.playable))
-            {
-                string btn = $"{path.churchNameKey.Translate()} ({("Cultist.Aspect." + path.aspect).Translate()})";
-                if (!listing.ButtonText(btn))
-                    continue;
-                campaign.Found(chosenPersonal.Value, path.aspect);
-                Close();
-                break;
-            }
-            listing.Gap(10);
-            if (listing.ButtonText("Cultist.DreamBack".Translate()))
-                chosenPersonal = null;
+            string gear = gearByAspect.GetValueOrDefault(aspect, string.Empty);
+            body = ("Cultist.AspectDesc." + aspect).Translate() + "\n\n" + "Cultist.Founding.Gear".Translate(gear)
+                + "\n\n" + "Cultist.Founding.Growth".Translate();
         }
-        listing.End();
+
+        float width = area.width - 18f;
+        float artSize = Mathf.Min(158f, area.height * 0.36f);
+        Text.Font = GameFont.Medium;
+        float titleHeight = Text.CalcHeight(title, width);
+        Text.Font = GameFont.Small;
+        float bodyTop = artSize + titleHeight + 24f;
+        float bodyHeight = Text.CalcHeight(body, width);
+        Widgets.BeginScrollView(area, ref detailScroll, new Rect(0f, 0f, width, bodyTop + bodyHeight + 5f));
+        GUI.DrawTexture(new Rect(0f, 0f, artSize, artSize), image, ScaleMode.ScaleToFit);
+        Text.Font = GameFont.Medium;
+        GUI.color = new Color(0.95f, 0.83f, 0.56f);
+        Widgets.Label(new Rect(0f, artSize + 9f, width, titleHeight), title);
+        GUI.color = Color.white;
+        Text.Font = GameFont.Small;
+        Widgets.Label(new Rect(0f, bodyTop, width, bodyHeight), body);
+        Widgets.EndScrollView();
     }
 }
 
 public sealed class DreamWindow : Window
 {
+    public override bool CausesMessageBackground() => true;
+
     private const float MapWidth = 2048f;
     private const float MapHeight = 1152f;
     private static readonly Vector2[] RingPoints = Enumerable.Range(0, 32).Select(i =>
@@ -116,6 +210,10 @@ public sealed class DreamWindow : Window
         if (campaign.Offers is { Count: > 0 })
         {
             DrawCardFlipOverlay(mapRect, campaign.GetLoreDef(DreamTable.LoreTierFor(gate, region)));
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(new Rect(inRect.x, inRect.yMax - 35f, inRect.width, 35f),
+                "Cultist.Dreamwork.CardStatus".Translate(campaign.Memory, campaign.Fear, campaign.Fascination));
+            Text.Anchor = TextAnchor.UpperLeft;
             return;
         }
 
@@ -166,7 +264,7 @@ public sealed class DreamWindow : Window
         return new Rect(x - size / 2f, y - size / 2f, size, size);
     }
 
-    private static bool DrawMapNode(Rect mapRect, MansusPoolDef pool, float mapScale, string label,
+    private bool DrawMapNode(Rect mapRect, MansusPoolDef pool, float mapScale, string label,
         bool unlocked, bool active)
     {
         Rect nodeRect = MapNodeRect(mapRect, pool, mapScale);
@@ -198,25 +296,45 @@ public sealed class DreamWindow : Window
         GUI.color = prev;
         Text.Anchor = oldAnchor;
 
-        return hovered && Widgets.ButtonInvisible(nodeRect);
+        bool overLabel = Mouse.IsOver(pillRect);
+        if (Mouse.IsOver(nodeRect) || overLabel)
+        {
+            string tip;
+            if (!unlocked)
+                tip = "Cultist.Dreamwork.Locked".Translate(pool.gate);
+            else if (campaign.SelectedDreamGate < 0)
+                tip = string.Join("\n", Enumerable.Range(0, DreamTable.RegionCount)
+                    .Select(index => DreamTable.PoolDef(pool.gate, index)?.LabelCap.ToString()));
+            else
+            {
+                var cards = campaign.DreamPool(pool.gate, pool.region);
+                ThingDef lore = campaign.GetLoreDef(pool.loreTier);
+                tip = "Cultist.Dreamwork.Pool".Translate() + "\n" + string.Join("\n",
+                    cards.GroupBy(card => card).Select(group =>
+                        $"{group.Count()}/{cards.Count}   {DreamTable.RewardLabel(group.Key, lore)}"));
+            }
+            TooltipHandler.TipRegion(overLabel ? pillRect : nodeRect, tip);
+        }
+        return unlocked && ((hovered && Widgets.ButtonInvisible(nodeRect))
+            || (overLabel && Widgets.ButtonInvisible(pillRect)));
     }
 
     private void DrawCardFlipOverlay(Rect mapRect, ThingDef lore)
     {
         Widgets.DrawBoxSolid(mapRect, new Color(0.04f, 0.06f, 0.09f, 0.68f));
-        float scale = System.MathF.Min(1f, System.MathF.Min(mapRect.width / 796f, mapRect.height / 334f));
-        float cardW = 240f * scale;
-        float cardH = 310f * scale;
-        float gap = 26f * scale;
+        float scale = Mathf.Min(1f, mapRect.width / 798f);
+        float cardW = 246f * scale;
+        float cardH = Mathf.Min(mapRect.height - 16f, 326f);
+        float gap = 20f * scale;
         float totalW = cardW * 3f + gap * 2f;
         float startX = mapRect.x + (mapRect.width - totalW) / 2f;
         float startY = mapRect.y + (mapRect.height - cardH) / 2f;
 
         TextAnchor oldAnchor = Text.Anchor;
-        int faceUpCount = 1 + campaign.BonusFaceUpCards;
+        Color oldColor = GUI.color;
         for (int i = 0; i < campaign.Offers.Count && i < 3; i++)
         {
-            bool faceUp = i < faceUpCount;
+            bool faceUp = campaign.CardIsVisible(i);
             var cardRect = new Rect(startX + i * (cardW + gap), startY, cardW, cardH);
             bool hovered = Mouse.IsOver(cardRect);
 
@@ -228,16 +346,53 @@ public sealed class DreamWindow : Window
             Widgets.DrawBox(cardRect, 2);
             GUI.color = Color.white;
 
-            Rect inner = cardRect.ContractedBy(14f * scale);
-            Text.Anchor = TextAnchor.UpperCenter;
+            Rect inner = cardRect.ContractedBy(12f * scale);
+            float artSize = Mathf.Min(130f, Mathf.Min(inner.width * 0.75f, inner.height * 0.41f));
+            Rect art = new(inner.center.x - artSize / 2f, inner.y + 6f, artSize, artSize);
+            Text.Anchor = TextAnchor.MiddleCenter;
             if (!faceUp)
-                Widgets.Label(new Rect(inner.x, inner.y, inner.width, 28f),
+            {
+                GUI.DrawTexture(art, ContentFinder<Texture2D>.Get("Cultist/Dreamwork/mystique"), ScaleMode.ScaleToFit);
+                Widgets.Label(new Rect(inner.x, art.yMax, inner.width, inner.yMax - art.yMax - 84f),
                     "Cultist.Mansus.CardFaceDown".Translate());
+                if (campaign.CanGlimpse)
+                {
+                    var peek = new Rect(inner.x, inner.yMax - 74f, inner.width, 32f);
+                    TooltipHandler.TipRegion(peek, "Cultist.Dreamwork.GlimpseTip".Translate());
+                    if (Widgets.ButtonText(peek, "Cultist.Dreamwork.Glimpse".Translate()))
+                        campaign.GlimpseCard(i);
+                }
+            }
             else
             {
-                Text.Anchor = TextAnchor.MiddleCenter;
-                Widgets.Label(new Rect(inner.x, inner.y + 40f, inner.width, inner.height - 96f),
-                    DreamTable.RewardLabel(campaign.Offers[i], lore));
+                DreamReward reward = campaign.Offers[i];
+                var card = DreamTable.RewardCard(reward);
+                Texture2D icon = card == null ? lore.uiIcon : ContentFinder<Texture2D>.Get(card.iconPath);
+                GUI.DrawTexture(art, icon, ScaleMode.ScaleToFit);
+                string caption = DreamTable.RewardLabel(reward, lore);
+                var label = new Rect(inner.x, art.yMax + 3f, inner.width, inner.yMax - art.yMax - 45f);
+                if (card != null)
+                {
+                    float titleHeight = Text.CalcHeight(card.LabelCap, label.width);
+                    if (titleHeight + Text.CalcHeight(caption, label.width) + 8f <= label.height)
+                    {
+                        GUI.color = new Color(1f, 0.85f, 0.52f);
+                        Widgets.Label(new Rect(label.x, label.y + 5f, label.width, titleHeight), card.LabelCap);
+                        GUI.color = Color.white;
+                        label.yMin += titleHeight + 8f;
+                    }
+                }
+                if (Text.CalcHeight(caption, label.width) > label.height)
+                    Text.Font = GameFont.Tiny;
+                Widgets.Label(label, caption);
+                Text.Font = GameFont.Small;
+                if (card != null)
+                {
+                    string tip = card.LabelCap + "\n" + DreamTable.Flavour(card);
+                    if (DreamTable.Influence(reward) is { } inf)
+                        tip += "\n\n" + DreamworkWindow.DecaySummary(inf.Affinity, inf.Strength);
+                    TooltipHandler.TipRegion(new Rect(inner.x, inner.y, inner.width, inner.height - 40f), tip);
+                }
             }
 
             if (Widgets.ButtonText(new Rect(inner.x, inner.yMax - 36f, inner.width, 34f),
@@ -247,13 +402,15 @@ public sealed class DreamWindow : Window
                 campaign.TakeReward(i);
                 if (!faceUp)
                 {
+                    bool risky = DreamTable.Effect(picked) is DreamReward.Fear or DreamReward.Fascination;
                     Messages.Message("Cultist.Mansus.FlippedResult".Translate(DreamTable.RewardLabel(picked, lore)),
-                        MessageTypeDefOf.PositiveEvent);
+                        risky ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.PositiveEvent);
                 }
                 Close();
                 break;
             }
         }
         Text.Anchor = oldAnchor;
+        GUI.color = oldColor;
     }
 }

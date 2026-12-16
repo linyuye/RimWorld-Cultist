@@ -1,0 +1,137 @@
+---
+import data from '../data/release.json';
+import { atlas, byId, cardId, percent, tripleChance } from '../lib/atlas';
+const {lang, id, kind} = Astro.props;
+const {zh, tr, local, language, aspect, url, entry, image, tier, bookTitle, reading, cardTitle, regionName, version} = atlas(lang);
+const book = kind === 'books' ? byId.books.get(id) : undefined;
+const art = kind === 'paintings' ? byId.paintings.get(id) : undefined;
+const card = kind === 'influences' ? byId.influences.get(id) : undefined;
+const item = book ?? art ?? card;
+if (!item) throw new Error('Missing entry ' + kind + '/' + id);
+const section = book ? tr('藏书图鉴','Library') : art ? tr('司辰画集','Gallery') : tr('影响与心绪', 'Influences & moods');
+const note = book?.note && data.notes[book.note as keyof typeof data.notes];
+const editions = book?.note ? data.books.filter(b => b.id !== id && b.note === book.note) : [];
+const teachers = book?.requires ? data.books.filter(b => b.teaches === book.requires) : [];
+const tutors = book?.requires ? data.spirits.filter(s => s.language?.en === data.languages[book.requires as keyof typeof data.languages].en) : [];
+const sources = card ? data.pools.map(p => ({
+  p, hits: p.outcomes.filter(row => row.card === id).reduce((n,row)=>n+row.weight,0)
+})).filter(row => row.hits > 0) : [];
+const readingSources = card ? data.books.filter(b => b.aspects.some(a => cardId(a, b.strength) === id)) : [];
+const rules = data.dreamwork;
+const artCards = art?.aspect ? data.influences.filter(c => c.aspect === art.aspect) : [];
+const risk: Record<string, string> = {Fear:'dread', Fascination:'fascination'};
+const tip: Record<string, string> = {
+  dread: tr('恐惧达到三份会触发绝望。让本人消耗安逸或入迷抵掉一份，或用 8 份布料把一份恐惧画下来。','Three Dread start Despair. The affected member can spend Contentment or Fascination to remove one Dread, or paint it away with 8 cloth.'),
+  fascination: tr('三份入迷会触发危机。让本人用一瞬追忆或恐惧平复一份，也可以消耗 8 份布料作画。','Three Fascination start a crisis. Use a Fleeting Reminiscence or Dread to remove one, or have that member paint with 8 cloth.'),
+  fleeting: tr('用来平复一份入迷、研习或拗转影响。教主还可以在一次入梦中用一份追忆看清一张暗牌。恐惧与安逸或入迷相抵、研读秘史经典、交出一幅漫宿外围画都能获得追忆。','Spend this to calm Fascination, intensify or subvert an influence, or let the leader reveal one hidden dream card. Pair Dread with Contentment or Fascination, study Secret Histories as a member, or give up a painting of the Outer Mansus to make a new memory.'),
+  contentment: tr('让有恐惧的教徒在祭坛消耗一份安逸，抵掉一份恐惧并获得一瞬追忆。完成一幅独作也会给画家一份安逸。','Spend one Contentment at the altar to remove one Dread and receive a Fleeting Reminiscence. Completing a masterpiece also gives the artist one Contentment.'),
+};
+---
+<nav class="entry-path" aria-label={tr('条目路径','Entry path')}>
+  <a href={url('index-of-entries')}>{tr('百科索引','Encyclopedia')}</a> / <a href={url(kind)}>{section}</a>
+</nav>
+<div class="card-sheet">
+  <img src={image(item)} alt={local(item.name)} width="132" height="132" />
+  <dl>
+    {book && <>
+      <dt>{tr('古语要求','Language')}</dt><dd>{language(book.requires)}</dd>
+      <dt>{tr('研读所得','Study')}</dt><dd>{reading(book)}</dd>
+      <dt>{tr('遗迹','Ruin')}</dt><dd>{book.vault ? <a href={url('exploration')}>{tier(book.vault)}</a> : tr('无','None')}</dd>
+      <dt data-pagefind-ignore={book.stock ? undefined : 'all'}>{tr('莫兰书店','Morland’s')}</dt><dd data-pagefind-ignore={book.stock ? undefined : 'all'}>{book.stock ? <a href={url('books') + '?kind=shop#shelf'}>{tr('初始 ' + book.stock + ' 册，每册 ' + data.shop.price + ' 白银',book.stock + ' in stock at first · ' + data.shop.price + ' silver each')}</a> : tr('不在书单中','Not stocked')}</dd>
+      <dt>{tr('基础市值','Market value')}</dt><dd>{book.value}</dd>
+    </>}
+    {art && <>
+      <dt>{tr('用途','Use')}</dt><dd>{art.aspect ? <a href={url('rites')}>{aspect(art.aspect)} {art.points} · {tr('仪式器','Ritual tool')}</a> : tr('回忆或误导调查','Recall or distract')}</dd>
+      <dt>{tr('布料','Cloth')}</dt><dd>{art.aspect ? rules.masterpieceCost : rules.canvasCost}</dd>
+      <dt>{tr('艺术技能','Artistic')}</dt><dd>{art.aspect ? rules.artisticSkill + '+' : tr('能够从事艺术','Capable of art')}</dd>
+      <dt>{tr('基础恶名','Base notoriety')}</dt><dd>+{art.aspect ? rules.masterpieceNotoriety : rules.canvasNotoriety}</dd>
+      <dt>{tr('美观度 / 市值','Beauty / value')}</dt><dd>{art.beauty} / {art.value}</dd>
+    </>}
+    {card && <>
+      <dt>{tr('类型','Type')}</dt><dd>{card.aspect ? <a href={entry('societies',card.aspect.toLowerCase())}>{aspect(card.aspect)} {card.strength}</a> : tr('个人心绪','Personal state')}</dd>
+      <dt>{card.aspect ? tr('每级持续','Per step') : tr('持续时间','Duration')}</dt><dd>{card.hours} {tr('小时','hours')}</dd>
+      {card.aspect && <>
+        <dt>{tr('下一步','Decays to')}</dt><dd>{card.lower ? <a href={entry('influences',cardId(card.aspect,card.lower))}>{cardTitle(cardId(card.aspect,card.lower))}</a> :
+          card.terminal && risk[card.terminal] ? <a href={entry('influences',risk[card.terminal])}>{cardTitle(risk[card.terminal])}</a> : tr('消散','Nothing')}</dd>
+        <dt>{tr('从新获得算起','From fresh')}</dt><dd>{Number(card.tier) * card.hours} {tr('小时后','hours to ')}{card.terminal && risk[card.terminal] ? cardTitle(risk[card.terminal]) : tr('消散','expiry')}</dd>
+      </>}
+      {(id === 'dread' || id === 'fascination') && <><dt>{tr('危机','Crisis')}</dt><dd>{tr('累积 3 份后，在 6 小时内降到 2 份或更少','At 3 or more, reduce to 2 or fewer within 6 hours')}</dd></>}
+    </>}
+    <dt>{tr('版本','Version')}</dt><dd>{version}</dd>
+  </dl>
+</div>
+{local(item.description) && <blockquote>{local(item.description)}</blockquote>}
+{book && <>
+  <h2>{tr('如何研读','Reading this book')}</h2>
+  {book.requires && <p>{tr('让掌握','Choose a reader who knows ')}<strong>{language(book.requires)}</strong>{tr('的殖民者右键这本书。',' and right-click the book.')}</p>}
+  {teachers.length > 0 && <ul>{teachers.map(b => <li><a href={entry('books',b.id)}>{bookTitle(b)}</a></li>)}
+    {tutors.map(s => <li><a href={entry('spirits',s.id)}>{local(s.name)}</a> · {tr('召唤后授课','Spirit tutor')}</li>)}</ul>}
+  {book.teaches ? <p>{tr('学会语言后书会留下，其他还不会这门古语的殖民者可以接着读。','After the lesson the book remains available to other colonists who have yet to learn the language.')}{' '}
+    <a href={url('books') + '?language=' + book.teaches + '#shelf'}>{tr('查找用这门古语写的书','Find books written in this language')}</a></p>
+  : book.skill ? <p>{tr('研读一次后保留书本，技能经验只发给完成研读的小人。','The book remains. Only the reader who finishes it earns the one-time skill experience.')}</p>
+  : <>
+    <p>{book.aspects.length > 1 ? tr('右键时只选一种解读。读完后，这一册的性相随选择固定，不能再读出另一份奖励。','Choose one reading from the context menu. This copy keeps that Aspect when study finishes and grants no second reward.') :
+      tr('让教徒走到书旁完成研读，即可获得下列收获。只有教徒能领悟秘传和获得梦境卡。','Send a member to study the book. Only members learn its lore and receive the dream card.')}</p>
+    <ul>{book.aspects.map(a => <li><a href={entry('lore',a.toLowerCase()+'-'+book.tier)}>{aspect(a)} · {tier(book.tier)}{tr('秘传',' lore')}</a>
+      {' · '}<a href={entry('influences',cardId(a,book.strength))}>{cardTitle(cardId(a,book.strength))}</a>
+      {book.vault > 0 && ' · ' + tier(book.vault) + ' ' + aspect(a) + tr('遗迹',' ruin')}</li>)}</ul>
+    <p>{tr('书会留下，可当作实体秘传用于仪式。教会记录已领悟的最高阶数，梦境卡归研读者本人。','The book remains as physical lore for rites. The society remembers the highest tier learned. The dream card belongs to the reader.')}</p>
+  </>}
+  {note && <details class="notes"><summary>{tr('展开研读札记','Show the reading note')}</summary>
+    <p>{local(note)}</p></details>}
+  {editions.length > 0 && <><h2>{tr('共用札记的版本','Editions sharing the note')}</h2>
+    <ul>{editions.map(b => <li><a href={entry('books',b.id)}>{bookTitle(b)}</a> · {language(b.requires)}</li>)}</ul></>}
+</>}
+{art && <>
+  <h2>{tr('作画','Painting')}</h2>
+  <p>{tr('选中教徒，右键观测祭坛，打开「研习与作画」。把布料和需要的秘传放在祭坛 8 格内。','Select a member, right-click the observatory altar and choose Study and paint. Place cloth and any required lore within 8 tiles.')}</p>
+  {art.aspect ? <>
+    <p>{tr('消耗一份同相影响，保留秘传。完成后画家获得安逸，画集登记此画。每局只能创作一次，失去画作也不会清空进度。','Spend one matching influence and keep the lore. The artist gains Contentment. The gallery records this painting once per save, even if it is lost later.')}</p>
+    <table><thead><tr><th>{tr('画家身上的影响','Artist’s influence')}</th><th>{tr('最低秘传','Minimum lore')}</th></tr></thead>
+      <tbody>{artCards.map(c => <tr><td><a href={entry('influences',c.id)}>{cardTitle(c.id)}</a></td>
+        <td><a href={entry('lore',id + '-' + c.paintingTier)}>{aspect(c.aspect!)} · {tier(c.paintingTier!)}</a></td></tr>)}</tbody></table>
+    <p><a href={url('paintings')}>{tr('查看另外七幅画和集齐奖励','See all eight paintings and the collection reward')}</a></p>
+  </> : <>
+    <p>{tr('画家用一份恐惧、入迷或任一影响作画。画作可以送给其他教徒使用。','Paint away one Dread, Fascination or influence. Another member can use the painting.')}</p>
+    <ul><li><a href={entry('influences','fleeting')}>{tr('交出画作，得到一瞬追忆','Give up the painting for a Fleeting Reminiscence')}</a></li>
+      <li><a href={url('bureau')}>{tr('在调查倒计时内交出画作，误导防剿局','Surrender it during a Bureau investigation to mislead the investigators')}</a></li></ul>
+  </>}
+</>}
+{card && <>
+  <h2>{tr('如何使用','Uses')}</h2>
+  {card.aspect ? <ul>
+    {card.upgrade ? <li>{tr('与另一份相同影响或一瞬追忆一起研习，参照','Study with another copy or a Fleeting Reminiscence. Consult ')}
+      <a href={entry('lore',card.aspect.toLowerCase()+'-'+card.tier)}>{aspect(card.aspect)} {tier(card.tier!)}</a>
+      {tr('或更高阶秘传，得到',' lore or higher to obtain ')}<a href={entry('influences',cardId(card.aspect,card.upgrade))}>{cardTitle(cardId(card.aspect,card.upgrade))}</a></li> :
+      <li>{tr('已达最高强度。','Already at maximum strength.')}</li>}
+    {card.subvert?.map(target => <li>{tr('用一瞬追忆和','Use a Fleeting Reminiscence and ')}
+      <a href={entry('lore',target.toLowerCase()+'-'+card.tier)}>{aspect(target)} {tier(card.tier!)}</a>
+      {tr('或更高阶秘传拗转为',' lore or higher to subvert it to ')}<a href={entry('influences',cardId(target,card.strength))}>{cardTitle(cardId(target,card.strength))}</a>{tr('，剩余时间不变。',' without resetting its timer.')}</li>)}
+    <li><a href={entry('paintings',card.aspect.toLowerCase())}>{tr('创作','Paint ')}{local(byId.paintings.get(card.aspect.toLowerCase())!.name)}</a>
+      {tr('，或消耗它画一幅漫宿外围画。',' or make a painting of the Outer Mansus.')}</li>
+  </ul> : <p>{tip[id]}</p>}
+  <p><a href={url('dreamwork')}>{tr('祭坛操作与材料','Altar actions and materials')}</a> · <a href={url('mansus')}>{tr('入梦与危机','Dreams and crises')}</a></p>
+  <h2>{tr('从哪里来','Sources')}</h2>
+  {sources.length > 0 && <><p>{tr('下列概率表示三张候选里至少有一张提供这份收获。','Chances below count at least one source of this reward among three candidates.')}</p>
+    <ul>{sources.map(({p,hits})=><li><a href={entry('pools',p.id)}>{regionName(p)}</a>{' · ' + percent(tripleChance(hits,p.size))}
+      {p.unique && tr('，取走笔记后 ',' after which taking the Notes changes it to ') + percent(tripleChance(hits,p.size-1))}</li>)}</ul></>}
+  {card.upgrade && <p>{tr('上一级衰变','Decays from')} · <a href={entry('influences',cardId(card.aspect!,card.upgrade))}>{cardTitle(cardId(card.aspect!,card.upgrade))}</a></p>}
+  {data.influences.filter(c => c.terminal && risk[c.terminal] === id && !c.lower).map(c =>
+    <p>{tr('耗尽后转为此心绪','Decays from')} · <a href={entry('influences',c.id)}>{cardTitle(c.id)}</a></p>)}
+  {card.aspect && !sources.length && <p>{tr('漫宿没有直接给出这一强度的区域。可在祭坛研习或拗转得到。','No region offers this strength directly. Use study or subversion at the altar.')}</p>}
+  {readingSources.length > 0 && <details class="notes"><summary>{tr('可读出这份收获的书','Books with this reward')} · {readingSources.length}</summary>
+    <ul>{readingSources.map(b=><li><a href={entry('books',b.id)}>{bookTitle(b)}</a></li>)}</ul></details>}
+</>}
+<p class="return"><a href={url(kind)}>{tr('返回','Back to ')}{section}</a> · <a href={data.release}>{version}</a></p>
+<style>
+.entry-path,.return{color:var(--sl-color-gray-2);font-size:.9em}
+.card-sheet{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);align-items:center;gap:1.2rem;
+  padding:1.2rem;border:1px solid var(--sl-color-gray-5);background:var(--sl-color-gray-7);border-radius:18px}
+.card-sheet img{object-fit:contain;width:100%;height:auto;max-height:148px;margin:0}
+.card-sheet dl{display:grid;grid-template-columns:minmax(5rem,.82fr) minmax(6rem,1.8fr);gap:.35rem .9rem;margin:0;font-size:.95em}
+.card-sheet dt,.card-sheet dd{margin:0;overflow-wrap:anywhere}
+.card-sheet dt{color:var(--sl-color-gray-2)}
+.notes p,blockquote{white-space:pre-line}
+.return{padding-top:1rem;border-top:1px solid var(--sl-color-gray-5)}
+@media(max-width:36rem){.card-sheet{grid-template-columns:1fr;padding:.9rem}.card-sheet img{max-height:106px}}
+</style>

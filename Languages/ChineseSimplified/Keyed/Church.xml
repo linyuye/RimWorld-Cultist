@@ -5,11 +5,21 @@
   <Cultist.SocietyRank>教会阶级：{0}</Cultist.SocietyRank>
   <Cultist.OutsideChurch>尚未入教</Cultist.OutsideChurch>
   <Cultist.LeaderTitle>现任教主</Cultist.LeaderTitle>
+  <Cultist.Founding.Member>教徒</Cultist.Founding.Member>
+  <Cultist.Founding.Leader>教主</Cultist.Founding.Leader>
   <Cultist.EditChurchRules>编辑教会习俗</Cultist.EditChurchRules>
-  <Cultist.FixedChurchRules>灯相教义和正常研究为固定信条。其他习俗可在下方调整。</Cultist.FixedChurchRules>
+  <Cultist.FixedChurchRules>固定信条　{0}</Cultist.FixedChurchRules>
+  <Cultist.Founding.Next>选择{0}作为个人性相</Cultist.Founding.Next>
+  <Cultist.Founding.Back>重选个人性相</Cultist.Founding.Back>
+  <Cultist.Founding.Found>创立{0}</Cultist.Founding.Found>
+  <Cultist.Founding.Rank>{0}相门徒可晋升为{1}。其余教徒最高为门徒。</Cultist.Founding.Rank>
+  <Cultist.Founding.Bonus>教徒加成　{0} {1}</Cultist.Founding.Bonus>
+  <Cultist.Founding.Locked>创教后固定的信条　{0}</Cultist.Founding.Locked>
+  <Cultist.Founding.Gear>同相装备　{0}</Cultist.Founding.Gear>
+  <Cultist.Founding.Growth>个人性相决定装备能否发挥成长加成。想让这名教主晋升至三阶，下一步选择同相教会。</Cultist.Founding.Growth>
   <Cultist.AppointSuccessor>任命为继任教主</Cultist.AppointSuccessor>
   <Cultist.ConfirmSuccessor>任命{0}为教主？原教主将交出职务。</Cultist.ConfirmSuccessor>
-  <Cultist.DiscussDoctrine>与{0}讨论灯相教义</Cultist.DiscussDoctrine>
+  <Cultist.DiscussDoctrine>与{0}讨论教义</Cultist.DiscussDoctrine>
   <Cultist.DoctrineTalkLater>{0}（请等待下一次谈话）</Cultist.DoctrineTalkLater>
   <Cultist.DoctrineTalkInterrupted>{0}暂时无法交谈。</Cultist.DoctrineTalkInterrupted>
 </LanguageData>

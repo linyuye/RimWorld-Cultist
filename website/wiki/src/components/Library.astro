@@ -1,0 +1,136 @@
+---
+import data from '../data/release.json';
+import { atlas } from '../lib/atlas';
+const { lang } = Astro.props;
+const { tr, local, language, entry, image, reading, tier } = atlas(lang);
+const types = [
+  ['shop','莫兰书店','Morland’s stock'],['several','多种解读','Multiple readings'],
+  ['vault','有遗迹线索','Leads to a ruin'],['primer','教授古语','Teaches a language'],
+  ['skill','练习技能','Skill training'],['cipher','进阶古语教材','Ciphered texts']
+];
+const tags = (b: typeof data.books[number]) => [
+  b.stock && 'shop', b.aspects.length>1 && 'several', b.vault && 'vault',
+  b.teaches && 'primer', b.skill && 'skill', b.teaches && b.requires && 'cipher'
+].filter(Boolean).join(' ');
+const books = [...data.books].sort((a,b) => Number(!!b.stock) - Number(!!a.stock) ||
+  a.tier - b.tier || local(a.name).localeCompare(local(b.name),lang));
+---
+<div id="shelf" class="shelf" data-pagefind-ignore>
+  <form class="filters" autocomplete="off">
+    <label>{tr('查书','Find a book')}
+      <input name="q" type="search" maxlength="80" placeholder={tr('输入中文或英文书名','English or Chinese title')} />
+    </label>
+    <label>{tr('书单','Collection')}
+      <select name="kind">
+        <option value="">{tr('所有书籍','All books')}</option>
+        {types.map(([key,cn,en]) => <option value={key}>{tr(cn,en)}</option>)}
+      </select>
+    </label>
+    <label>{tr('研读性相','Aspect')}
+      <select name="aspect">
+        <option value="">{tr('全部性相','All Aspects')}</option>
+        {data.societies.map(s => <option value={s.aspect.id}>{local(s.aspect)}</option>)}
+      </select>
+    </label>
+    <label>{tr('古语要求','Required language')}
+      <select name="language">
+        <option value="">{tr('所有版本','All editions')}</option>
+        <option value="none">{language(null)}</option>
+        {Object.keys(data.languages).map(id => <option value={id}>{language(id)}</option>)}
+      </select>
+    </label>
+    <label>{tr('遗迹阶数','Ruin tier')}
+      <select name="vault">
+        <option value="">{tr('不限','Any')}</option>
+        <option value="0">{tr('无遗迹','None')}</option>
+        {[1,2,3,4].map(n => <option value={String(n)}>{tier(n)}</option>)}
+      </select>
+    </label>
+    <div class="count">
+      <output aria-live="polite">{books.length} / {books.length}</output>
+      <button type="reset">{tr('清空筛选','Reset filters')}</button>
+    </div>
+  </form>
+  <p class="none" hidden>{tr('没有符合条件的书，试试去掉一项筛选。','No books match. Try removing a filter.')}</p>
+  <ul class="booklist">
+    {books.map(b => <li data-title={b.name.zh+' '+b.name.en} data-aspect={b.aspects.join(' ')}
+        data-kind={tags(b)} data-language={b.requires || 'none'} data-vault={b.vault}>
+      <a href={entry('books',b.id)}>
+        <img src={image(b)} alt="" width="44" height="44" loading="lazy" decoding="async"/>
+        <span><strong>{local(b.name)}</strong><small>{reading(b)}{b.requires && ' · ' + language(b.requires)}</small></span>
+        <span class="origin">{b.stock > 0 && <small>{tr('莫兰 ×','Shop ×')}{b.stock}</small>}
+          {b.vault > 0 && <small>{tr('遗迹 ','Ruin ')}{tier(b.vault)}</small>}</span>
+      </a>
+    </li>)}
+  </ul>
+</div>
+<script>
+  function bindShelf(root: HTMLElement) {
+    if(root.dataset.bound) return;
+    root.dataset.bound = '1';
+    const form = root.querySelector('form')!;
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-title]'));
+    const result = form.querySelector('output')!;
+    const none = root.querySelector<HTMLElement>('.none')!;
+    const controls = Array.from(form.querySelectorAll('input,select'));
+    const normal = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu, '');
+    const titles = rows.map(row => normal(row.dataset.title!));
+    function filter(updateUrl = true) {
+      const query = new URLSearchParams();
+      for(const field of controls) if(field.value) query.set(field.name,field.value);
+      const q = normal(query.get('q') || '');
+      let shown = 0;
+      rows.forEach((row,index) => {
+        const visible = titles[index].includes(q) && controls.every(field => field.name==='q' || !field.value ||
+          (row.dataset[field.name] || '').split(' ').includes(field.value));
+        row.hidden = !visible;
+        if(visible) shown++;
+      });
+      result.value = shown + ' / ' + rows.length;
+      none.hidden = shown !== 0;
+      if(updateUrl) {
+        const url = new URL(location.href);
+        for(const control of controls) {
+          if(control.value) url.searchParams.set(control.name,control.value);
+          else url.searchParams.delete(control.name);
+        }
+        history.replaceState(history.state,'',url);
+      }
+    }
+    const params = new URLSearchParams(location.search);
+    for (const control of controls) {
+      control.value=(params.get(control.name) || '').slice(0,80);
+      if(!control.value) control.value='';
+    }
+    form.addEventListener('submit', event => {event.preventDefault(); filter();});
+    form.addEventListener('input', () => filter());
+    form.addEventListener('reset', () => requestAnimationFrame(() => filter()));
+    filter(false);
+  }
+  document.querySelectorAll<HTMLElement>('.shelf').forEach(bindShelf);
+</script>
+<style>
+.shelf{scroll-margin-top:calc(var(--sl-nav-height) + 1rem)}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:1rem;
+  border:1px solid var(--sl-color-gray-5);border-radius:16px;background:var(--sl-color-gray-7)}
+.filters label,.count,.count output,.count button{margin:0}
+.filters label{font-size:.82rem;color:var(--sl-color-gray-2);font-weight:550}
+.filters select,.filters input,.filters button{display:block;color:var(--sl-color-white);border:1px solid var(--sl-color-gray-4);
+  background:var(--sl-color-gray-6);border-radius:8px;min-height:2.45rem;width:100%;font:inherit;font-size:.94rem;font-weight:400;
+  margin-top:.3rem;padding:.25rem .45rem}
+.count{text-align:center;font-size:.82rem;font-variant-numeric:tabular-nums}
+.filters button{cursor:pointer;color:var(--sl-color-accent);background:var(--sl-color-accent-low);border-color:transparent}
+.booklist{list-style:none;margin:1rem 0;padding:0}
+.booklist li,.booklist a,.booklist img,.booklist span,.booklist small,.booklist strong{margin:0}
+.booklist a{display:grid;grid-template-columns:2.75rem minmax(0,1fr) auto;gap:.75rem;align-items:center;
+  padding:.72rem .5rem;text-decoration:none;border-bottom:1px solid var(--sl-color-gray-5);overflow-wrap:anywhere}
+.booklist img{object-fit:contain;border-radius:5px}
+.booklist a:hover,.booklist a:focus-visible{background:var(--sl-color-gray-6);border-radius:10px}
+.booklist small{display:block;font-size:.83em;color:var(--sl-color-gray-2)}
+.booklist .origin{text-align:right;font-variant-numeric:tabular-nums}
+.booklist [hidden],.none[hidden]{display:none}
+@media(max-width:42rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:.75rem}
+  .booklist a{grid-template-columns:2.25rem minmax(0,1fr);gap:.1rem .65rem}
+  .booklist .origin{display:flex;gap:1rem;grid-column:2;text-align:left}
+  .filters select,.filters input{font-size:1rem}}
+</style>

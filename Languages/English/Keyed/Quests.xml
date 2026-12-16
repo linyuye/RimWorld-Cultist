@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Cultist.MarkNeedsInfluence>Requires a society-aligned influence of at least {0}.</Cultist.MarkNeedsInfluence>
+  <Cultist.MarkNeedsInfluence>The leader needs an influence of {1} with strength {0} or higher.</Cultist.MarkNeedsInfluence>
   <Cultist.Quest.Expedition>Travel to the abandoned observatory, take the engraved survey plate and deliver it to a home settlement. If the site is lost, the leader can trace another one at the altar.</Cultist.Quest.Expedition>
   <Cultist.Quest.Vigil.Title>The rite of the watchkeeper</Cultist.Quest.Vigil.Title>
   <Cultist.Quest.Vigil.Description>Use the altar to choose a lore book, a repaired tool and a society member as an assistant. The book and tool must together provide at least {0} power. Protect the altar and the leader for {1} hours and drive off the attackers. The rite ends when you choose what becomes of the leader.</Cultist.Quest.Vigil.Description>

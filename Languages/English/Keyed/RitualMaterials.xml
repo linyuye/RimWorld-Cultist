@@ -6,7 +6,7 @@
   <Cultist.LoreLearned>{0} recorded tier {1} occult lore for the society.</Cultist.LoreLearned>
   <Cultist.NeedLearnedLore>A member must study a lore book first.</Cultist.NeedLearnedLore>
   <Cultist.NeedRiteBooks>Place {0} lore books within {1} cells of the altar.</Cultist.NeedRiteBooks>
-  <Cultist.NeedRiteTool>Place a repaired tool within {0} cells of the altar. The tool and book must total at least {1} power.</Cultist.NeedRiteTool>
+  <Cultist.NeedRiteTool>Place a ritual tool of {2} within {0} cells of the altar. The tool and book must total at least {1} points.</Cultist.NeedRiteTool>
   <Cultist.NeedRiteAssistant>Bring another society member within {0} cells of the altar.</Cultist.NeedRiteAssistant>
   <Cultist.ChooseRiteBook>Lore: {0} · Power {1}</Cultist.ChooseRiteBook>
   <Cultist.ChooseRiteTool>Tool: {0} · Power {1}</Cultist.ChooseRiteTool>

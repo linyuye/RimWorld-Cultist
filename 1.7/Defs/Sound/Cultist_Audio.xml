@@ -12,6 +12,14 @@
 
   <!-- Cultist Simulator BGM Tracks -->
   <SongDef>
+    <defName>Cultist_BGM_DrawingRoom</defName>
+    <clipPath>Cultist/BGM_DrawingRoom</clipPath>
+    <allowedTimeOfDay>Day</allowedTimeOfDay>
+    <playOnMap>true</playOnMap>
+    <commonality>0.55</commonality>
+    <volume>0.5</volume>
+  </SongDef>
+  <SongDef>
     <defName>Cultist_BGM_DoorInEye</defName>
     <clipPath>Cultist/BGM_DoorInEye</clipPath>
     <allowedTimeOfDay>Night</allowedTimeOfDay>
@@ -66,6 +74,28 @@
   </SoundDef>
 
   <!-- Cultist Simulator SFX -->
+  <SoundDef>
+    <defName>Cultist_Sfx_CardTurn</defName>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>Cultist/SFX_CardTurn</clipPath></li></grains>
+        <volumeRange>30~30</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>Cultist_Sfx_CardTransform</defName>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>Cultist/SFX_CardTransform</clipPath></li></grains>
+        <volumeRange>30~30</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
   <SoundDef>
     <defName>Cultist_Sfx_MansusEnter</defName>
     <maxSimultaneous>1</maxSimultaneous>

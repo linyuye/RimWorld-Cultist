@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Cultist.InquiryTitle>调查者的来函</Cultist.InquiryTitle>
-  <Cultist.InquiryDescription>调查者要求教会交代秘传的来源。接受后有三天时间。在祭坛附近放一本灯相秘传，由教主将其提交为证据。逾期会让教主获得一份恐惧。</Cultist.InquiryDescription>
+  <Cultist.InquiryDescription>调查者问起了教会藏书的来历。接受后有三天时间。将任意一本秘传放在观测祭坛附近，由教主提交书证。逾期时，教主将获得一份恐惧。</Cultist.InquiryDescription>
   <Cultist.Altar.AnswerInquiry>向调查者提交书证</Cultist.Altar.AnswerInquiry>
   <Cultist.StudyScholarDocument>研读勘测记录</Cultist.StudyScholarDocument>
   <Cultist.ScholarTitle>迷失的学者</Cultist.ScholarTitle>

@@ -1,0 +1,19 @@
+---
+import Banner from '@astrojs/starlight/components/Banner.astro';
+import data from '../data/release.json';
+const en = Astro.locals.starlightRoute.entryMeta.lang.startsWith('en');
+const separate = import.meta.env.BASE_URL.replace(/\/$/, '') !== '/wiki';
+---
+<Banner />
+{data.preview && <aside class="edition" data-pagefind-ignore>
+  <strong>{data.version} {en ? 'preview' : '开发预览'}</strong>
+  <span>{en ? 'Development features may differ from the Workshop build.' : '开发内容可能与创意工坊版本不同。'}</span>
+  <a href={separate ? (en ? '/wiki/en/' : '/wiki/') : 'https://cultist.yycoding.cc/wiki/' + (en ? 'en/' : '')}>
+    {en ? 'Read the stable guide' : '查看正式版攻略'} ↗
+  </a>
+</aside>}
+<style>
+.edition{display:flex;align-items:center;justify-content:center;gap:.25rem .8rem;flex-wrap:wrap;padding:.55rem 1rem;
+  font-size:.86rem;line-height:1.45;color:var(--sl-color-gray-1);background-color:var(--sl-color-gray-6);border-bottom:1px solid var(--sl-color-gray-5)}
+.edition strong,.edition a{color:var(--sl-color-accent)}
+</style>

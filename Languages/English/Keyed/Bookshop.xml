@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cultist.Book.Skill>Gain {1} {0} XP</Cultist.Book.Skill>
+  <Cultist.Book.Memory>Gain one Fleeting Reminiscence for 24 hours.</Cultist.Book.Memory>
+  <Cultist.Book.OneReading>Choose once per copy. This Aspect also applies to rites and any ruin you reveal.</Cultist.Book.OneReading>
+  <Cultist.Book.Lore>{0} lore · Tier {1}</Cultist.Book.Lore>
+  <Cultist.Book.Requires>Requires {0}</Cultist.Book.Requires>
+  <Cultist.Auction.Focus>Next list · {0}</Cultist.Auction.Focus>
+  <Cultist.Auction.FocusTip>One of the three books on each new list will match this Aspect, favouring missing reading notes. The preference stays in effect. Current lots are unchanged.</Cultist.Auction.FocusTip>
+  <Cultist.Auction.Account>{0} spintriae · New stock in {1} days</Cultist.Auction.Account>
+  <Cultist.Auction.Filed>Note collected</Cultist.Auction.Filed>
+  <Cultist.Auction.New>New note</Cultist.Auction.New>
+  <Cultist.Book.CannotPractise>This reader cannot practise {0}.</Cultist.Book.CannotPractise>
+  <Cultist.Book.OutsideSociety>(Non-members gain no lore progress or dream cards)</Cultist.Book.OutsideSociety>
+  <Cultist.Book.ConfirmConsume>The rite will consume these unread books, including their clues.\n\n{0}\n\nUse them anyway?</Cultist.Book.ConfirmConsume>
+  <Cultist.Morland.Open>Morland’s shop and reading notes…</Cultist.Morland.Open>
+  <Cultist.Morland.LeaderOnly>Only the leader can order books at a home settlement’s observatory altar.</Cultist.Morland.LeaderOnly>
+  <Cultist.Morland.Cooldown>Orders reopen in {0}h.</Cultist.Morland.Cooldown>
+  <Cultist.Morland.Stock>Stock · {0} left</Cultist.Morland.Stock>
+  <Cultist.Morland.Notes>Reading notes · {0}</Cultist.Morland.Notes>
+  <Cultist.Morland.Search>Search book titles and reading notes.</Cultist.Morland.Search>
+  <Cultist.Morland.NoMatches>No matching notes. Try a title or a few words from a passage.</Cultist.Morland.NoMatches>
+  <Cultist.Morland.Refresh>New selections in {0}h</Cultist.Morland.Refresh>
+  <Cultist.Morland.Terms>Order one book every {0}h. Silver is spent when the leader finishes at the altar. The book arrives beside it.</Cultist.Morland.Terms>
+  <Cultist.Morland.Buy>Order · {0} silver</Cultist.Morland.Buy>
+  <Cultist.Morland.NoNotes>Study a classic to add its reading notes to the collection.</Cultist.Morland.NoNotes>
+  <Cultist.Morland.SoldOut>Miss Morland has left. Try Oriflamme’s Auction House for more books.</Cultist.Morland.SoldOut>
+  <Cultist.Morland.NoRoom>Clear a space near the altar and order again.</Cultist.Morland.NoRoom>
+  <Cultist.Morland.Arrived>{0} arrived at the altar for {1} silver.</Cultist.Morland.Arrived>
+  <Cultist.Morland.ListChanged>The selection has changed. Choose another book.</Cultist.Morland.ListChanged>
+  <Cultist.Morland.Gift>Inside the back cover you find {0}.</Cultist.Morland.Gift>
+  <Cultist.Dreamwork.PaintRisk>Remove one {0} and spend {1} cloth. Base Notoriety +{2}.</Cultist.Dreamwork.PaintRisk>
+  <Cultist.Dreamwork.FindInfluence>Where to find {0} influence</Cultist.Dreamwork.FindInfluence>
+  <Cultist.Dreamwork.ArtSource>{0} · {1}   Strength {2}</Cultist.Dreamwork.ArtSource>
+  <Cultist.Dreamwork.GalleryTip>Each tier of lore contributes two Aspect points when painting.</Cultist.Dreamwork.GalleryTip>
+  <Cultist.Morland.Intro>An ill-lit street at an ill-favoured bend in a lesser river. A soft yellow light through a grimy window. Miss Morland nods as I enter, but doesn't rise. 'I never ask the names of my clients,' she informs me, before I have time to introduce myself.</Cultist.Morland.Intro>
+  <Cultist.Morland.Closed>Morland's is Closing!</Cultist.Morland.Closed>
+  <Cultist.Morland.Farewell>'I'm moving on,' Miss Morland informs you. 'My stock is largely exhausted, and the Suppression Bureau are taking an interest. So it's goodbye. This last book is nonsense, but I've tucked some interesting papers into the back, as a thanks for your custom.'</Cultist.Morland.Farewell>
+</LanguageData>

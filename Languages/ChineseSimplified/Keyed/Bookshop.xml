@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cultist.Book.Skill>研读后获得 {1} 点{0}经验</Cultist.Book.Skill>
+  <Cultist.Book.Memory>获得一瞬追忆，持续 24 小时。</Cultist.Book.Memory>
+  <Cultist.Book.OneReading>每册只能解读一次。选定的性相也会用于仪式和遗迹。</Cultist.Book.OneReading>
+  <Cultist.Book.Lore>{0}秘传 · 第 {1} 阶</Cultist.Book.Lore>
+  <Cultist.Book.Requires>需要{0}</Cultist.Book.Requires>
+  <Cultist.Auction.Focus>下期选书 · {0}</Cultist.Auction.Focus>
+  <Cultist.Auction.FocusTip>每期三本书，其中一本按指定性相挑选，优先补齐未收录的札记。偏好一直保留，当前拍品不变。</Cultist.Auction.FocusTip>
+  <Cultist.Auction.Account>古币 {0} 枚 · {1} 天后到货</Cultist.Auction.Account>
+  <Cultist.Auction.Filed>已有札记</Cultist.Auction.Filed>
+  <Cultist.Auction.New>未收录</Cultist.Auction.New>
+  <Cultist.Book.CannotPractise>此人无法练习{0}。</Cultist.Book.CannotPractise>
+  <Cultist.Book.OutsideSociety>（教外读者无法获得秘传进度和梦境）</Cultist.Book.OutsideSociety>
+  <Cultist.Book.ConfirmConsume>仪式会消耗还没读过的典籍，书中的线索也会随之消失。\n\n{0}\n\n仍要使用吗？</Cultist.Book.ConfirmConsume>
+  <Cultist.Morland.Open>莫兰书店与研读札记…</Cultist.Morland.Open>
+  <Cultist.Morland.LeaderOnly>只有教主能从定居点的观测祭坛寄出订单。</Cultist.Morland.LeaderOnly>
+  <Cultist.Morland.Cooldown>下一封订单还要等 {0} 小时。</Cultist.Morland.Cooldown>
+  <Cultist.Morland.Stock>书单 · 余 {0} 册</Cultist.Morland.Stock>
+  <Cultist.Morland.Notes>研读札记 · {0} 篇</Cultist.Morland.Notes>
+  <Cultist.Morland.Search>搜索书名和札记正文。</Cultist.Morland.Search>
+  <Cultist.Morland.NoMatches>没有匹配的札记。试试书名或正文中的几个字。</Cultist.Morland.NoMatches>
+  <Cultist.Morland.Refresh>{0} 小时后更换书单</Cultist.Morland.Refresh>
+  <Cultist.Morland.Terms>每 {0} 小时可订一本。教主在祭坛寄出订单后扣款，书会送到祭坛旁。</Cultist.Morland.Terms>
+  <Cultist.Morland.Buy>订购 · {0} 白银</Cultist.Morland.Buy>
+  <Cultist.Morland.NoNotes>研读密教典籍后，可在这里重温书中记载。</Cultist.Morland.NoNotes>
+  <Cultist.Morland.SoldOut>莫兰小姐已离开。新的典籍还可在奥里弗拉姆拍卖行寻找。</Cultist.Morland.SoldOut>
+  <Cultist.Morland.NoRoom>祭坛旁放不下书。腾出一格，再寄出订单。</Cultist.Morland.NoRoom>
+  <Cultist.Morland.Arrived>{0}已送达祭坛。花费 {1} 白银。</Cultist.Morland.Arrived>
+  <Cultist.Morland.ListChanged>书单已换。重新挑选一本吧。</Cultist.Morland.ListChanged>
+  <Cultist.Morland.Gift>夹在封底的残篇是{0}。</Cultist.Morland.Gift>
+  <Cultist.Dreamwork.PaintRisk>移除一份{0}，消耗 {1} 份布料。基础恶名 +{2}。</Cultist.Dreamwork.PaintRisk>
+  <Cultist.Dreamwork.FindInfluence>可在漫宿寻找{0}影响</Cultist.Dreamwork.FindInfluence>
+  <Cultist.Dreamwork.ArtSource>{0} · {1}　强度 {2}</Cultist.Dreamwork.ArtSource>
+  <Cultist.Dreamwork.GalleryTip>作画时，每阶秘传提供 2 点性相。</Cultist.Dreamwork.GalleryTip>
+  <Cultist.Morland.Intro>那是一条照明不佳的街巷，位于一个景貌不佳的小河弯处。积灰的窗户透出柔和的黄光。莫兰小姐向进门的我点头致意，却没起身。“我从不过问客户的名字。”她不等我自报家门便如此告知道。</Cultist.Morland.Intro>
+  <Cultist.Morland.Closed>莫兰书店要关张了！</Cultist.Morland.Closed>
+  <Cultist.Morland.Farewell>“我打算改行了，”莫兰小姐告诉你，“我的存货售出了大半，也引起了防剿局的注目。所以就此道别吧。最后这本书内容不知所云，不过我在封底塞了几页有趣的文章，作为对你常来光顾的谢礼。”</Cultist.Morland.Farewell>
+</LanguageData>

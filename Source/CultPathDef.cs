@@ -25,6 +25,15 @@ public sealed class CultPathDef : Def
     public int vigilAspectThreshold = 8;
     public int vigilDurationHours = 6;
 
+    internal CultistCatalogDef SocietyCard =>
+        CultistCatalogDef.BySourceId("cult" + aspect.ToString().ToLowerInvariant() + "_1");
+
+    internal string FoundingDescription()
+    {
+        string flavour = DreamTable.Flavour(SocietyCard);
+        return string.IsNullOrWhiteSpace(flavour) ? churchDescriptionKey.Translate().ToString() : flavour;
+    }
+
     public ThingDef GetLoreDef(int tier)
     {
         int clamped = System.Math.Clamp(tier, 1, 7);

@@ -57,9 +57,9 @@
   <Cultist.DreamMappedReward>{0} · {1}</Cultist.DreamMappedReward>
   <Cultist.DreamFade>dissipates</Cultist.DreamFade>
   <Cultist.DreamEffect.Lore>Lore: {0}</Cultist.DreamEffect.Lore>
-  <Cultist.DreamEffect.Fascination>+1 fascination</Cultist.DreamEffect.Fascination>
-  <Cultist.DreamEffect.Fear>+1 fear</Cultist.DreamEffect.Fear>
-  <Cultist.DreamEffect.Memory>+1 memory</Cultist.DreamEffect.Memory>
-  <Cultist.DreamEffect.Comfort>+1 comfort</Cultist.DreamEffect.Comfort>
+  <Cultist.DreamEffect.Fascination>+1 Fascination</Cultist.DreamEffect.Fascination>
+  <Cultist.DreamEffect.Fear>+1 Dread</Cultist.DreamEffect.Fear>
+  <Cultist.DreamEffect.Memory>+1 Fleeting Reminiscence</Cultist.DreamEffect.Memory>
+  <Cultist.DreamEffect.Comfort>+1 Contentment</Cultist.DreamEffect.Comfort>
   <Cultist.DreamEffect.InterpreterNotes>{0} and Vak. Once per society</Cultist.DreamEffect.InterpreterNotes>
 </LanguageData>

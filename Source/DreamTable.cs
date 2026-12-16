@@ -27,6 +27,14 @@ public sealed class MansusPoolDef : Def
     public DreamReward? uniqueOnceReward;
 }
 
+public sealed class DreamCardMapping
+{
+    public DreamReward reward;
+    public DreamReward effect;
+    public Aspect aspect;
+    public int strength;
+}
+
 internal static class DreamTable
 {
     internal const int GateCount = 5;
@@ -55,41 +63,45 @@ internal static class DreamTable
     internal static int LoreTierFor(int gate, int region) =>
         PoolDef(gate, region)?.loreTier ?? (gate >= 4 ? 3 : gate >= 2 ? 2 : 1);
 
-    internal static (Aspect Affinity, int Strength)? Influence(DreamReward reward) => reward switch
-    {
-        DreamReward.Light => (Aspect.Lantern, 6),
-        DreamReward.IntenseLight => (Aspect.Lantern, 10),
-        DreamReward.BrilliantLight => (Aspect.Lantern, 15),
-        DreamReward.Whisper => (Aspect.Moth, 2),
-        DreamReward.Ambiguity => (Aspect.Moth, 10),
-        DreamReward.Appetite => (Aspect.Grail, 2),
-        DreamReward.Hunger => (Aspect.Grail, 6),
-        DreamReward.Famine => (Aspect.Grail, 10),
-        DreamReward.Pulse => (Aspect.Heart, 6),
-        DreamReward.Drumming => (Aspect.Heart, 6),
-        DreamReward.HeartRoar => (Aspect.Heart, 10),
-        DreamReward.FineCrack or DreamReward.DoorSliver or DreamReward.BrokenThreshold => (Aspect.Knock, 2),
-        DreamReward.WrongDoor => (Aspect.Knock, 10),
-        DreamReward.Shiver => (Aspect.Edge, 2),
-        DreamReward.Anger => (Aspect.Edge, 6),
-        DreamReward.FierceEdge => (Aspect.Edge, 10),
-        DreamReward.FrozenAir or DreamReward.BitterCold => (Aspect.Winter, 6),
-        DreamReward.FlawlessIce => (Aspect.Winter, 15),
-        DreamReward.ShakingHeat => (Aspect.Forge, 6),
-        DreamReward.Furnace => (Aspect.Forge, 10),
-        _ => null
-    };
+    private static DreamCardMapping Result(DreamReward reward) =>
+        DreamworkDef.Rules.rewards.Find(entry => entry.reward == reward);
 
-    internal static DreamReward Effect(DreamReward reward) => reward switch
+    internal static (Aspect Affinity, int Strength)? Influence(DreamReward reward) =>
+        Result(reward) is { strength: > 0 } result ? (result.aspect, result.strength) : null;
+
+    internal static DreamReward Effect(DreamReward reward) =>
+        Result(reward) is { strength: 0 } result ? result.effect : reward;
+
+    internal static CultistCatalogDef InfluenceCard(Aspect aspect, int strength)
     {
-        DreamReward.TornPage or DreamReward.Rumor or DreamReward.HiddenAccount or DreamReward.LostHistory
-            or DreamReward.MarginalNotes or DreamReward.ForbiddenEpic or DreamReward.ScholarsNotes
-            or DreamReward.WanderingMap or DreamReward.SealOfFavor => DreamReward.Lore,
-        DreamReward.Vitality or DreamReward.Nectar or DreamReward.RedBody => DreamReward.Comfort,
-        DreamReward.Insight or DreamReward.RedResidue => DreamReward.Memory,
-        DreamReward.Restless => DreamReward.Fear,
-        _ => reward
-    };
+        string suffix = strength switch { 2 => "", 6 => "c", 10 => "e", 15 => "g", _ => null };
+        if (suffix == null)
+            return null;
+        return CultistCatalogDef.BySourceId("influence" + aspect.ToString().ToLowerInvariant() + suffix);
+    }
+
+    internal static CultistCatalogDef RewardCard(DreamReward reward)
+    {
+        if (Influence(reward) is { } influence)
+            return InfluenceCard(influence.Affinity, influence.Strength);
+        return CultistCatalogDef.BySourceId(Effect(reward) switch
+        {
+            DreamReward.Memory => "fleeting",
+            DreamReward.Comfort => "contentment",
+            DreamReward.Fear => "dread",
+            DreamReward.Fascination => "fascination",
+            _ => null
+        });
+    }
+
+    internal static string Flavour(CultistCatalogDef card)
+    {
+        string text = card?.description;
+        if (string.IsNullOrEmpty(text))
+            return "";
+        int rules = text.IndexOfAny(new[] { '[', '【' });
+        return (rules < 0 ? text : text[..rules]).Trim();
+    }
 
     internal static TaggedString RewardLabel(DreamReward reward, ThingDef lore)
     {

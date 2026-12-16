@@ -6,6 +6,18 @@ A RimWorld 1.7 (**Ideology** required) expansion bringing *Cultist Simulator*'s 
 - **Steam 创意工坊 / Steam Workshop**: https://steamcommunity.com/sharedfiles/filedetails/?id=3845153052
 - **GitHub Releases**: https://github.com/linyuye/RimWorld-Cultist/releases
 
+[中文百科](https://cultist.yycoding.cc/wiki/) · [English Wiki](https://cultist.yycoding.cc/wiki/en/) · [更新日志](https://cultist.yycoding.cc/updates/)
+
+## v0.10.0 司辰画集 / A Gallery of Hours
+
+创教后，选中教主右键观测祭坛，打开「莫兰书店与研读札记」。选一本经典，让教徒研读。再打开「研习与作画」，把影响升到下一档，或把它画下来。普通画可以交给另一名教徒换取追忆，也能引开正在调查定居点的防剿局猎人。
+
+After founding a society, select the leader and right-click the observatory altar to order a book from Morland’s. Have a member read it, then open **Study and paint** to intensify the influence or turn it into a painting. Another member can trade an ordinary painting for a memory or use it to divert a Bureau investigation.
+
+旧档建议先另存一份。新版会保留已存在的教会名称，并从地图、殖民者与玩家商队中现存的已读书补录札记。
+
+Keep a separate save before updating. This update preserves existing society names and recovers notes from studied books still on maps or carried by colonists and player caravans.
+
 ## 核心内容 / Key Features
 - **九大相性教团与秘传体系 / Nine Aspects & Tier 1–7 Lore**：灯、铸、杯、刃、冬、心、蛾、启、秘史完整 1–7 阶秘传书籍、古语研读与赞助人委托。
 - **漫宿入梦与交互地图 / Interactive Mansus Map**：从林地、白门、牡鹿门、蜘蛛门直至孔雀门，支持原版风格漫宿地图选门与三选一翻牌。

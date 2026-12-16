@@ -13,18 +13,9 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
         <teachesLanguage>Cultist_Lang_Latin</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.textbooklatin</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -41,18 +32,9 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
         <teachesLanguage>Cultist_Lang_Fucine</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.textbookfucine</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -69,18 +51,9 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
         <teachesLanguage>Cultist_Lang_Greek</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.textbookgreek</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -97,18 +70,9 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
         <teachesLanguage>Cultist_Lang_Phrygian</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.textbookphrygian</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -125,18 +89,9 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
         <teachesLanguage>Cultist_Lang_Aramaic</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.textbookaramaic</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -153,18 +108,9 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <requiredLanguage>Cultist_Lang_Mandaic</requiredLanguage>
         <teachesLanguage>Cultist_Lang_Mandaic</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.textbookmandaic</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -181,18 +127,9 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
         <teachesLanguage>Cultist_Lang_Sanskrit</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.textbooksanskrit</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -209,18 +146,9 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
         <teachesLanguage>Cultist_Lang_Vak</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.textbookvak</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -245,6 +173,7 @@
         <grantsAspect>Moth</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.dehoris1</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -269,6 +198,7 @@
         <grantsAspect>Edge</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.dehoris2</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -294,6 +224,7 @@
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.travellingatnight1</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -319,6 +250,7 @@
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.travellingatnight2</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -344,6 +276,7 @@
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.travellingatnight3</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -368,6 +301,7 @@
         <grantsAspect>Forge</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.sixlettersonnecessity</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -393,6 +327,7 @@
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.locksmithsdream1</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -418,6 +353,7 @@
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.locksmithsdream2</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -443,6 +379,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.locksmithsdream3</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -465,9 +402,13 @@
       </li>
       <li Class="Cultist.CultistBookProperties">
         <grantsAspect>Lantern</grantsAspect>
+        <alternateAspects>
+          <li>Moth</li>
+        </alternateAspects>
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.locksmithsdream4</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -517,6 +458,7 @@
         <grantsAspect>Lantern</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.humoursofagentleman</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -541,6 +483,7 @@
         <grantsAspect>Edge</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.victoryofcrowns</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -558,14 +501,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
+        <aspect>SecretHistories</aspect>
         <loreTier>1</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
+        <grantsAspect>SecretHistories</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.introductiontohistories</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -591,6 +535,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.treatiseonunderplaces</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -615,6 +560,7 @@
         <grantsAspect>Winter</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.onthewhite</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -632,14 +578,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.waroftheroadscensored</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -657,14 +604,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
+        <aspect>SecretHistories</aspect>
         <loreTier>1</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
+        <grantsAspect>SecretHistories</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.queensoftherivers</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -689,6 +637,7 @@
         <grantsAspect>Heart</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.apolloandmarsyas</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -713,6 +662,7 @@
         <grantsAspect>Grail</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.skeletonsongs</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -738,6 +688,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.burningofunburntgod</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -763,6 +714,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.debellismurorum</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -788,6 +740,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.onwhatiscontainedbysilver</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -813,6 +766,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.truecompleteasclepian</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -835,9 +789,14 @@
       </li>
       <li Class="Cultist.CultistBookProperties">
         <grantsAspect>Moth</grantsAspect>
+        <alternateAspects>
+          <li>Grail</li>
+          <li>Heart</li>
+        </alternateAspects>
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.geminiad</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -862,6 +821,7 @@
         <grantsAspect>Grail</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.orchidtransfigurations1</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -887,6 +847,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.orchidtransfigurations2</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -911,6 +872,7 @@
         <grantsAspect>Heart</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <readingKey>Cultist.Reading.orchidtransfigurations3</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -928,14 +890,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.wainscothistories</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -961,6 +924,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.chioneatabydos</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -986,6 +950,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.irreproachabletraditionssocietynobleendeavour</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1008,9 +973,13 @@
       </li>
       <li Class="Cultist.CultistBookProperties">
         <grantsAspect>Knock</grantsAspect>
+        <alternateAspects>
+          <li>Grail</li>
+        </alternateAspects>
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.roseofnuriel</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1033,9 +1002,13 @@
       </li>
       <li Class="Cultist.CultistBookProperties">
         <grantsAspect>Moth</grantsAspect>
+        <alternateAspects>
+          <li>Heart</li>
+        </alternateAspects>
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.roseofhypatia</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1058,9 +1031,13 @@
       </li>
       <li Class="Cultist.CultistBookProperties">
         <grantsAspect>Edge</grantsAspect>
+        <alternateAspects>
+          <li>Lantern</li>
+        </alternateAspects>
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.roseofwaznei</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1086,6 +1063,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.sunsetpassages</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1111,6 +1089,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.gospelzacchaeus</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1136,6 +1115,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.matthiasamethystloss</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1161,6 +1141,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.matthiasamethysttransformation</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1186,6 +1167,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.matthiasamethystpursuit</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1211,6 +1193,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.franklinbancroftdiaries</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1236,6 +1219,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.indignitiesobliviate</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1261,6 +1245,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.furioustantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1286,6 +1271,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.devouredtantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1311,6 +1297,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.ceaselesstantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1336,6 +1323,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.knownunknowntantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1361,6 +1349,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.encirclingtantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1386,6 +1375,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.shavenlocktantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1411,6 +1401,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.tantraworms</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1428,14 +1419,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.bookofcentipede</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1461,6 +1453,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.accountkanishkspidersdoor</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1486,6 +1479,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.stumm</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1511,6 +1505,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.vinzantinscriptions</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1536,6 +1531,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.larquebinecodex</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1553,14 +1549,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.againstsisterhoodknot</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1578,14 +1575,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.morphycodex</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1611,6 +1609,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.leoninetantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1636,6 +1635,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.incandescenttantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1661,6 +1661,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.thirstingtantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1686,6 +1687,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.flayedtantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1711,6 +1713,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.watchfultantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1736,6 +1739,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.twinserpenttantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1761,6 +1765,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.firecircletantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1786,6 +1791,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.asthesunhiscourse</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1811,6 +1817,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.concursumdiaries</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1836,6 +1843,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.ironbook</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1861,6 +1869,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.silverbook</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1886,6 +1895,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.ivorybook</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1911,6 +1921,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.worlddoesnotweep</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1936,6 +1947,7 @@
         <grantsLoreTier>4</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.deedsofthescarredcaptain</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1961,6 +1973,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookofdissolution</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -1986,6 +1999,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.catalogueofunchartedpleasures</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2011,6 +2025,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.thosewhodonotsleep</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2036,6 +2051,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.theskythesoul</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2061,6 +2077,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.onthematterandthedeedsofserpents</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2086,6 +2103,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.serenityofblackwood</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2108,9 +2126,13 @@
       </li>
       <li Class="Cultist.CultistBookProperties">
         <grantsAspect>Edge</grantsAspect>
+        <alternateAspects>
+          <li>SecretHistories</li>
+        </alternateAspects>
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
-        <siteTier>3</siteTier>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookofthrones</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2136,6 +2158,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.secondglory</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2161,6 +2184,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookoftrueblood</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2186,6 +2210,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.burningwoman</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2211,6 +2236,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.twentysixenticementsseventorments</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2233,9 +2259,13 @@
       </li>
       <li Class="Cultist.CultistBookProperties">
         <grantsAspect>Heart</grantsAspect>
+        <alternateAspects>
+          <li>SecretHistories</li>
+        </alternateAspects>
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
-        <siteTier>3</siteTier>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.historyofshadowlesskings</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2261,6 +2291,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.highmysterieschurchsolar</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2286,6 +2317,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.medusaslament</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2311,6 +2343,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookofmasks</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2333,9 +2366,13 @@
       </li>
       <li Class="Cultist.CultistBookProperties">
         <grantsAspect>Moth</grantsAspect>
+        <alternateAspects>
+          <li>SecretHistories</li>
+        </alternateAspects>
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
-        <siteTier>3</siteTier>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.inthemountainsasupontheplain</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2361,6 +2398,7 @@
         <grantsLoreTier>5</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.memoryofgods</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2386,6 +2424,7 @@
         <grantsLoreTier>6</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.sevenfoldslayingsevencoiled</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2411,6 +2450,7 @@
         <grantsLoreTier>6</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bighuff</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2436,6 +2476,7 @@
         <grantsLoreTier>6</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.dreamconspiracyskies</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2461,6 +2502,7 @@
         <grantsLoreTier>6</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookwhitecat</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2486,6 +2528,7 @@
         <grantsLoreTier>6</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.focusamber</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2511,6 +2554,7 @@
         <grantsLoreTier>6</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.songscarapacecross</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2536,6 +2580,7 @@
         <grantsLoreTier>6</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.originsofhours</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2553,14 +2598,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>3</siteTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.wherehasshegone</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2586,6 +2632,7 @@
         <grantsLoreTier>6</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookextinguishedheart</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2611,6 +2658,7 @@
         <grantsLoreTier>7</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.howendwillbegin</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2636,6 +2684,7 @@
         <grantsLoreTier>7</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.manneralchemistspared</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2661,6 +2710,7 @@
         <grantsLoreTier>7</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.fivecreations</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2686,6 +2736,7 @@
         <grantsLoreTier>7</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.commandspreservationallexists</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2711,6 +2762,7 @@
         <grantsLoreTier>7</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.timedivision</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2736,6 +2788,7 @@
         <grantsLoreTier>7</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.manualdeparture</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2761,6 +2814,7 @@
         <grantsLoreTier>7</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.birdsong</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2778,14 +2832,15 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.voyagesfo</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2811,6 +2866,7 @@
         <grantsLoreTier>7</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.scarsky</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2836,6 +2892,7 @@
         <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>1</siteTier>
+        <readingKey>Cultist.Reading.kitlingripe</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2861,6 +2918,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.raptintheking</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2886,6 +2944,7 @@
         <grantsLoreTier>3</grantsLoreTier>
         <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.vienneseconundra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2902,14 +2961,10 @@
       <MarketValue>140</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <studySkill>Intellectual</studySkill>
+        <studyExperience>1000</studyExperience>
+        <readingKey>Cultist.Reading.textbookreason</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2926,14 +2981,10 @@
       <MarketValue>140</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <studySkill>Artistic</studySkill>
+        <studyExperience>1000</studyExperience>
+        <readingKey>Cultist.Reading.textbookpassion</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2951,16 +3002,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
+        <aspect>Moth</aspect>
         <loreTier>1</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
+        <grantsAspect>Moth</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.dehoris1</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -2978,16 +3029,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
+        <aspect>Edge</aspect>
         <loreTier>1</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
+        <grantsAspect>Edge</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.dehoris2</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3005,16 +3056,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.debellismurorum</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3033,15 +3084,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.onwhatiscontainedbysilver</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3059,16 +3110,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Heart</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsAspect>Heart</grantsAspect>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.truecompleteasclepian</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3086,16 +3137,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
+        <aspect>Grail</aspect>
         <loreTier>1</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
+        <grantsAspect>Grail</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.orchidtransfigurations1</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3113,16 +3164,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Grail</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsAspect>Grail</grantsAspect>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.orchidtransfigurations2</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3140,16 +3191,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
+        <aspect>Heart</aspect>
         <loreTier>1</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
+        <grantsAspect>Heart</grantsAspect>
         <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.orchidtransfigurations3</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3167,16 +3218,20 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Moth</grantsAspect>
+        <alternateAspects>
+          <li>Grail</li>
+          <li>Heart</li>
+        </alternateAspects>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.geminiad</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3193,18 +3248,10 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <teachesLanguage>Cultist_Lang_Latin</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <teachesLanguage>Cultist_Lang_Fucine</teachesLanguage>
+        <readingKey>Cultist.Reading.textbookfucine</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3221,18 +3268,10 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <teachesLanguage>Cultist_Lang_Greek</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <teachesLanguage>Cultist_Lang_Phrygian</teachesLanguage>
+        <readingKey>Cultist.Reading.textbookphrygian</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3249,18 +3288,10 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <teachesLanguage>Cultist_Lang_Aramaic</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <teachesLanguage>Cultist_Lang_Mandaic</teachesLanguage>
+        <readingKey>Cultist.Reading.textbookmandaic</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3277,18 +3308,10 @@
       <MarketValue>260</MarketValue>
     </statBases>
     <comps>
-      <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
-      </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <teachesLanguage>Cultist_Lang_Sanskrit</teachesLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <teachesLanguage>Cultist_Lang_Vak</teachesLanguage>
+        <readingKey>Cultist.Reading.textbookvak</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3306,16 +3329,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.irreproachabletraditionssocietynobleendeavour</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3333,16 +3356,19 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsAspect>Knock</grantsAspect>
+        <alternateAspects>
+          <li>Grail</li>
+        </alternateAspects>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.roseofnuriel</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3360,16 +3386,19 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsAspect>Moth</grantsAspect>
+        <alternateAspects>
+          <li>Heart</li>
+        </alternateAspects>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.roseofhypatia</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3387,16 +3416,19 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsAspect>Edge</grantsAspect>
+        <alternateAspects>
+          <li>Lantern</li>
+        </alternateAspects>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.roseofwaznei</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3414,16 +3446,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>2</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>2</grantsLoreTier>
         <grantsInfluenceStrength>2</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.sunsetpassages</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3441,16 +3473,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Knock</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.gospelzacchaeus</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3468,16 +3500,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Moth</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.matthiasamethystloss</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3495,16 +3527,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.matthiasamethysttransformation</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3522,16 +3554,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Grail</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Grail</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.matthiasamethystpursuit</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3550,15 +3582,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.franklinbancroftdiaries</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3576,16 +3608,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.indignitiesobliviate</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3603,16 +3635,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.furioustantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3630,16 +3662,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Grail</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Grail</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.devouredtantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3657,16 +3689,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Heart</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Heart</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.ceaselesstantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3685,15 +3717,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.knownunknowntantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3711,16 +3743,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Knock</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.encirclingtantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3738,16 +3770,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Moth</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.shavenlocktantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3765,16 +3797,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.tantraworms</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3792,16 +3824,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.bookofcentipede</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3819,16 +3851,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.accountkanishkspidersdoor</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3846,16 +3878,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.vinzantinscriptions</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3873,16 +3905,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Heart</aspect>
+        <loreTier>3</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
+        <grantsAspect>Heart</grantsAspect>
+        <grantsLoreTier>3</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
         <siteTier>2</siteTier>
+        <readingKey>Cultist.Reading.larquebinecodex</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3900,16 +3932,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.againstsisterhoodknot</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3927,16 +3959,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.morphycodex</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3954,16 +3986,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.leoninetantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -3981,16 +4013,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.incandescenttantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4008,16 +4040,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Grail</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Grail</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.thirstingtantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4035,16 +4067,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Heart</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Heart</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.flayedtantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4063,15 +4095,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.watchfultantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4089,16 +4121,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Knock</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.twinserpenttantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4116,16 +4148,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Sanskrit</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Moth</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.firecircletantra</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4143,16 +4175,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.asthesunhiscourse</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4171,15 +4203,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.concursumdiaries</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4197,16 +4229,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.ironbook</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4224,16 +4256,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Knock</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.silverbook</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4251,16 +4283,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.ivorybook</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4278,16 +4310,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.worlddoesnotweep</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4305,16 +4337,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>4</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>4</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>3</siteTier>
+        <readingKey>Cultist.Reading.deedsofthescarredcaptain</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4332,16 +4364,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Mandaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookofdissolution</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4359,16 +4391,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Grail</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Grail</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.catalogueofunchartedpleasures</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4386,16 +4418,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Heart</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Heart</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.thosewhodonotsleep</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4414,15 +4446,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.theskythesoul</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4440,16 +4472,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Knock</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.onthematterandthedeedsofserpents</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4467,16 +4499,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Moth</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.serenityofblackwood</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4494,16 +4526,19 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Edge</grantsAspect>
+        <alternateAspects>
+          <li>SecretHistories</li>
+        </alternateAspects>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookofthrones</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4521,16 +4556,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Mandaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.secondglory</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4548,16 +4583,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Latin</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookoftrueblood</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4575,16 +4610,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.burningwoman</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4602,16 +4637,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Grail</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Grail</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.twentysixenticementsseventorments</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4629,16 +4664,19 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Heart</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Aramaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Heart</grantsAspect>
+        <alternateAspects>
+          <li>SecretHistories</li>
+        </alternateAspects>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.historyofshadowlesskings</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4657,15 +4695,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.highmysterieschurchsolar</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4683,16 +4721,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Greek</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Knock</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.medusaslament</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4710,16 +4748,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Moth</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookofmasks</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4737,16 +4775,19 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Moth</grantsAspect>
+        <alternateAspects>
+          <li>SecretHistories</li>
+        </alternateAspects>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.inthemountainsasupontheplain</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4764,16 +4805,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>5</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>5</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.memoryofgods</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4791,16 +4832,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.sevenfoldslayingsevencoiled</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4818,16 +4859,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bighuff</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4845,16 +4886,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Grail</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Grail</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.dreamconspiracyskies</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4872,16 +4913,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Heart</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Heart</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookwhitecat</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4900,15 +4941,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Mandaic</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.focusamber</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4926,16 +4967,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Mandaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Knock</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.songscarapacecross</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4953,16 +4994,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Moth</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.originsofhours</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -4980,16 +5021,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.wherehasshegone</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5007,16 +5048,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>6</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Mandaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>6</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.bookextinguishedheart</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5034,16 +5075,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Edge</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Edge</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.howendwillbegin</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5061,16 +5102,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Forge</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Forge</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.manneralchemistspared</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5088,16 +5129,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Grail</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Grail</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.fivecreations</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5115,16 +5156,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Heart</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Mandaic</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Heart</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.commandspreservationallexists</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5143,15 +5184,15 @@
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
         <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Mandaic</requiredLanguage>
         <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.timedivision</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5169,16 +5210,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Knock</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Vak</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Knock</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.manualdeparture</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5196,16 +5237,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Moth</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Phrygian</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Moth</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.birdsong</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5223,16 +5264,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>SecretHistories</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>SecretHistories</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.voyagesfo</readingKey>
       </li>
     </comps>
   </ThingDef>
@@ -5250,16 +5291,16 @@
     </statBases>
     <comps>
       <li Class="Cultist.RitualMaterialProperties">
-        <aspect>Lantern</aspect>
-        <loreTier>1</loreTier>
+        <aspect>Winter</aspect>
+        <loreTier>7</loreTier>
       </li>
       <li Class="Cultist.CultistBookProperties">
         <requiredLanguage>Cultist_Lang_Fucine</requiredLanguage>
-        <grantsAspect>Lantern</grantsAspect>
-        <grantsLoreTier>1</grantsLoreTier>
-        <grantsLoreDef>Cultist_Lore2Book</grantsLoreDef>
-        <grantsInfluenceStrength>2</grantsInfluenceStrength>
-        <siteTier>2</siteTier>
+        <grantsAspect>Winter</grantsAspect>
+        <grantsLoreTier>7</grantsLoreTier>
+        <grantsInfluenceStrength>6</grantsInfluenceStrength>
+        <siteTier>4</siteTier>
+        <readingKey>Cultist.Reading.scarsky</readingKey>
       </li>
     </comps>
   </ThingDef>

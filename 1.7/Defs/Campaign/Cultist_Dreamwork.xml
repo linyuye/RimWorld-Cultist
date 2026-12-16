@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <Cultist.DreamworkDef>
+    <defName>Cultist_Dreamwork</defName>
+    <canvas>Cultist_PaintingMansus</canvas>
+    <galleryReward>Cultist_RiteTool_SecretHistories3Ready</galleryReward>
+    <fabric>Cloth</fabric>
+    <canvasCost>8</canvasCost>
+    <masterpieceCost>20</masterpieceCost>
+    <artisticSkill>6</artisticSkill>
+    <masterpiecePower>9</masterpiecePower>
+    <canvasNotoriety>3</canvasNotoriety>
+    <masterpieceNotoriety>8</masterpieceNotoriety>
+    <studyTicks>600</studyTicks>
+    <canvasTicks>900</canvasTicks>
+    <masterpieceTicks>1800</masterpieceTicks>
+    <bureauWarningHours>24</bureauWarningHours>
+    <schools>
+      <li>
+        <aspect>Lantern</aspect>
+        <subvertTo>Forge</subvertTo>
+        <masterpiece>Cultist_PaintingLantern</masterpiece>
+      </li>
+      <li>
+        <aspect>Forge</aspect>
+        <subvertTo>Edge</subvertTo>
+        <masterpiece>Cultist_PaintingForge</masterpiece>
+      </li>
+      <li>
+        <aspect>Edge</aspect>
+        <subvertTo>Winter</subvertTo>
+        <masterpiece>Cultist_PaintingEdge</masterpiece>
+      </li>
+      <li>
+        <aspect>Winter</aspect>
+        <subvertTo>Heart</subvertTo>
+        <masterpiece>Cultist_PaintingWinter</masterpiece>
+      </li>
+      <li>
+        <aspect>Heart</aspect>
+        <subvertTo>Grail</subvertTo>
+        <masterpiece>Cultist_PaintingHeart</masterpiece>
+      </li>
+      <li>
+        <aspect>Grail</aspect>
+        <subvertTo>Moth</subvertTo>
+        <masterpiece>Cultist_PaintingGrail</masterpiece>
+      </li>
+      <li>
+        <aspect>Moth</aspect>
+        <subvertTo>Lantern</subvertTo>
+        <masterpiece>Cultist_PaintingMoth</masterpiece>
+      </li>
+      <li>
+        <aspect>Knock</aspect>
+        <masterpiece>Cultist_PaintingKnock</masterpiece>
+      </li>
+    </schools>
+    <rewards>
+      <li><reward>Lore</reward><effect>Lore</effect></li>
+      <li><reward>Light</reward><aspect>Lantern</aspect><strength>6</strength></li>
+      <li><reward>Fascination</reward><effect>Fascination</effect></li>
+      <li><reward>Memory</reward><effect>Memory</effect></li>
+      <li><reward>IntenseLight</reward><aspect>Lantern</aspect><strength>10</strength></li>
+      <li><reward>BrilliantLight</reward><aspect>Lantern</aspect><strength>15</strength></li>
+      <li><reward>Fear</reward><effect>Fear</effect></li>
+      <li><reward>Comfort</reward><effect>Comfort</effect></li>
+      <li><reward>Whisper</reward><aspect>Moth</aspect><strength>2</strength></li>
+      <li><reward>TornPage</reward><effect>Lore</effect></li>
+      <li><reward>Rumor</reward><effect>Lore</effect></li>
+      <li><reward>Appetite</reward><aspect>Grail</aspect><strength>2</strength></li>
+      <li><reward>Vitality</reward><effect>Comfort</effect></li>
+      <li><reward>HiddenAccount</reward><effect>Lore</effect></li>
+      <li><reward>FineCrack</reward><aspect>Knock</aspect><strength>2</strength></li>
+      <li><reward>Shiver</reward><aspect>Edge</aspect><strength>2</strength></li>
+      <li><reward>FrozenAir</reward><aspect>Winter</aspect><strength>6</strength></li>
+      <li><reward>Restless</reward><effect>Fear</effect></li>
+      <li><reward>DoorSliver</reward><aspect>Knock</aspect><strength>2</strength></li>
+      <li><reward>LostHistory</reward><effect>Lore</effect></li>
+      <li><reward>Insight</reward><effect>Memory</effect></li>
+      <li><reward>MarginalNotes</reward><effect>Lore</effect></li>
+      <li><reward>SealOfFavor</reward><effect>Lore</effect></li>
+      <li><reward>Pulse</reward><aspect>Heart</aspect><strength>6</strength></li>
+      <li><reward>BrokenThreshold</reward><aspect>Knock</aspect><strength>2</strength></li>
+      <li><reward>ShakingHeat</reward><aspect>Forge</aspect><strength>6</strength></li>
+      <li><reward>Anger</reward><aspect>Edge</aspect><strength>6</strength></li>
+      <li><reward>Hunger</reward><aspect>Grail</aspect><strength>6</strength></li>
+      <li><reward>BitterCold</reward><aspect>Winter</aspect><strength>6</strength></li>
+      <li><reward>ForbiddenEpic</reward><effect>Lore</effect></li>
+      <li><reward>ScholarsNotes</reward><effect>Lore</effect></li>
+      <li><reward>Famine</reward><aspect>Grail</aspect><strength>10</strength></li>
+      <li><reward>Drumming</reward><aspect>Heart</aspect><strength>6</strength></li>
+      <li><reward>Furnace</reward><aspect>Forge</aspect><strength>10</strength></li>
+      <li><reward>Ambiguity</reward><aspect>Moth</aspect><strength>10</strength></li>
+      <li><reward>RedResidue</reward><effect>Memory</effect></li>
+      <li><reward>WrongDoor</reward><aspect>Knock</aspect><strength>10</strength></li>
+      <li><reward>HeartRoar</reward><aspect>Heart</aspect><strength>10</strength></li>
+      <li><reward>InterpreterNotes</reward><effect>InterpreterNotes</effect></li>
+      <li><reward>RedBody</reward><effect>Comfort</effect></li>
+      <li><reward>Nectar</reward><effect>Comfort</effect></li>
+      <li><reward>WanderingMap</reward><effect>Lore</effect></li>
+      <li><reward>FlawlessIce</reward><aspect>Winter</aspect><strength>15</strength></li>
+      <li><reward>FierceEdge</reward><aspect>Edge</aspect><strength>10</strength></li>
+    </rewards>
+  </Cultist.DreamworkDef>
+  <ThingDef ParentName="Cultist_RiteMaterialBase">
+    <defName>Cultist_PaintingMansus</defName>
+    <label>A Painting of the Outer Mansus</label>
+    <description>Staircases rise in grey rainbows; windows wait. A member may give up this painting at the observatory altar to recover a Fleeting Reminiscence or mislead the Bureau during an investigation.</description>
+    <graphicData>
+      <texPath>Cultist/Dreamwork/paintingmansus</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>48</MarketValue>
+      <MaxHitPoints>65</MaxHitPoints>
+      <Mass>0.5</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>5</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="Cultist_RiteToolBase">
+    <defName>Cultist_PaintingLantern</defName>
+    <label>The Door in the Eye</label>
+    <description>He came from the Glory. We cannot help but see.</description>
+    <graphicData>
+      <texPath>Cultist/Catalog/Tool/paintingmasterlantern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Beauty>15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="Cultist.RitualMaterialProperties">
+        <aspect>Lantern</aspect>
+        <toolLight>8</toolLight>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="Cultist_RiteToolBase">
+    <defName>Cultist_PaintingForge</defName>
+    <label>The Forge of Days</label>
+    <description>If the Forge could regret, it would regret the Intercalate, but in all its other work, it knows joy.</description>
+    <graphicData>
+      <texPath>Cultist/Catalog/Tool/paintingmasterforge</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Beauty>15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="Cultist.RitualMaterialProperties">
+        <aspect>Forge</aspect>
+        <toolLight>8</toolLight>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="Cultist_RiteToolBase">
+    <defName>Cultist_PaintingEdge</defName>
+    <label>Colonel and Lionsmith</label>
+    <description>Since Issus have they striven so.</description>
+    <graphicData>
+      <texPath>Cultist/Catalog/Tool/paintingmasteredge</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Beauty>15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="Cultist.RitualMaterialProperties">
+        <aspect>Edge</aspect>
+        <toolLight>8</toolLight>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="Cultist_RiteToolBase">
+    <defName>Cultist_PaintingWinter</defName>
+    <label>The Wolf-Divided</label>
+    <description>CAPUT GERAT LUPINUM. The Sun was divided, and this is its wound.</description>
+    <graphicData>
+      <texPath>Cultist/Catalog/Tool/paintingmasterwinter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Beauty>15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="Cultist.RitualMaterialProperties">
+        <aspect>Winter</aspect>
+        <toolLight>8</toolLight>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="Cultist_RiteToolBase">
+    <defName>Cultist_PaintingHeart</defName>
+    <label>The Sister-and-Witch</label>
+    <description>She has been a pair of funeral birds, but here she is as she would wish to drown.</description>
+    <graphicData>
+      <texPath>Cultist/Catalog/Tool/paintingmasterheart</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Beauty>15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="Cultist.RitualMaterialProperties">
+        <aspect>Heart</aspect>
+        <toolLight>8</toolLight>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="Cultist_RiteToolBase">
+    <defName>Cultist_PaintingGrail</defName>
+    <label>The Red Grail</label>
+    <description>She did not split the Sun, but here we might imagine how she must have desired it.</description>
+    <graphicData>
+      <texPath>Cultist/Catalog/Tool/paintingmastergrail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Beauty>15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="Cultist.RitualMaterialProperties">
+        <aspect>Grail</aspect>
+        <toolLight>8</toolLight>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="Cultist_RiteToolBase">
+    <defName>Cultist_PaintingMoth</defName>
+    <label>The Moth</label>
+    <description>In the forests of the first continent, our ancestors cursed themselves with their own god.</description>
+    <graphicData>
+      <texPath>Cultist/Catalog/Tool/paintingmastermoth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Beauty>15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="Cultist.RitualMaterialProperties">
+        <aspect>Moth</aspect>
+        <toolLight>8</toolLight>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="Cultist_RiteToolBase">
+    <defName>Cultist_PaintingKnock</defName>
+    <label>The Mother of Ants</label>
+    <description>Even in the days of Elam, she had begun to appear thus.</description>
+    <graphicData>
+      <texPath>Cultist/Catalog/Tool/paintingmasterknock</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Beauty>15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="Cultist.RitualMaterialProperties">
+        <aspect>Knock</aspect>
+        <toolLight>8</toolLight>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

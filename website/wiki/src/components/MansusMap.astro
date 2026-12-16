@@ -1,0 +1,35 @@
+---
+import data from '../data/release.json';
+import { atlas } from '../lib/atlas';
+const {lang, active} = Astro.props;
+const {base, entry, tr, local, regionName} = atlas(lang);
+---
+<figure class="path-map">
+  <div class="map-frame">
+    <img src={base + '/art/mansus.png'} alt={tr('漫宿的五扇门与十五个区域','Five gates and fifteen regions of the Mansus')} width="2048" height="1152"/>
+    {data.pools.map((p,i) => <a class:list={['pin',{ selected: p.id === active }]} href={entry('pools',p.id)}
+      style={{left:p.coords[0]*100+'%',top:p.coords[1]*100+'%',width:p.diameter/2048*100+'%'}}
+      aria-current={active === p.id ? 'page' : undefined} title={regionName(p)} aria-label={regionName(p)}>{i+1}</a>)}
+  </div>
+  <figcaption>{tr('点编号查奖励及概率。下方编号和游戏地图位置一一对应。','Choose a number for its rewards and odds. Each marker uses its position on the in-game map.')}</figcaption>
+  <ol>
+    {data.pools.map((p,i) => <li><a href={entry('pools',p.id)} aria-current={active === p.id ? 'page' : undefined}>
+      <small>{i+1}</small>{local(p.name)}</a></li>)}
+  </ol>
+</figure>
+<style>
+.path-map{margin-inline:0}
+.map-frame{position:relative;isolation:isolate;container-type:inline-size}
+.map-frame img{display:block;border-radius:14px;width:100%;height:auto}
+.pin{margin:0;position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);min-width:clamp(17px,3.6cqw,27px);
+  display:grid;place-items:center;border-radius:50%;border:1.6px solid #ffe6aa;background:#171816c7;color:#fff1c9;
+  box-shadow:0 0 0 1px #301e13,0 2px 10px #040906bf;text-decoration:none;font-size:clamp(10px,2.3cqw,15px);font-weight:600;line-height:1}
+.pin:hover,.pin.selected,.pin:focus-visible{background:#ffe6aa;color:#33220b;z-index:1;box-shadow:0 0 0 4px #fff0b952}
+figcaption{font-size:.85em;color:var(--sl-color-gray-2)}
+ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem .65rem;margin:1rem 0;padding:0;list-style:none}
+ol li,ol a,ol small{margin:0}
+ol li a{display:flex;gap:.4rem;align-items:center;border-radius:8px;background:var(--sl-color-gray-6);text-decoration:none;padding:.35rem .45rem;font-size:.9em;height:100%}
+ol a small{min-width:1.4rem;color:var(--sl-color-gray-2);text-align:center;font-variant-numeric:tabular-nums}
+ol a[aria-current],ol a:hover{background:var(--sl-color-accent-low);color:var(--sl-color-accent-high)}
+@media(max-width:35rem){ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

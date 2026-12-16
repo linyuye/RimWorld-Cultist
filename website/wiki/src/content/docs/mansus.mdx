@@ -4,7 +4,7 @@ description: "查阅五个入口、十五个区域与入梦风险。"
 ---
 
 import Reference from '../../components/Reference.astro';
-export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import MansusMap from '../../components/MansusMap.astro';
 
 ## 夜间入梦
 
@@ -12,9 +12,13 @@ export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 进入后游戏暂停。选入口与区域，再从三张候选中带回一份奖励。每张独立抽取，可能重复，未选中的牌仍可在以后抽到。
 
+第一张牌正面朝上。灯相能力可让下一场梦额外展示一张。教主身上有[一瞬追忆](../entries/influences/fleeting/)时，可以选一张暗牌「窥看」，每场梦限一次。窥看后仍然可以选别的牌。直接翻开并带回会立刻结束选择。
+
+例如去[古井](../entries/pools/wood-1/)找安逸。「回返的生机」单张概率 25%，三张中至少出现一次的概率约 57.8%。能抽到与看得见是两件事，窥看能帮你决定带回哪一张。
+
 ## 漫宿地图与解锁
 
-<figure><img src={base + '/art/mansus.png'} alt="Cultist 游戏中的漫宿地图" width="2048" height="1152" /></figure>
+<MansusMap lang="zh" />
 
 | 入口 | 所需印记 |
 | --- | --- |
@@ -31,14 +35,14 @@ export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 | 3 份恐惧 | 绝望，剩 6 个游戏小时 | 消耗 1 份安逸，移除 1 份恐惧。 |
 | 3 份入迷 | 入迷危机，剩 6 个游戏小时 | 消耗 1 份追忆或恐惧，移除 1 份入迷。 |
 
-降到三份以下即可解除对应危机。到期仍有三份或更多，教主死亡。两份时已有警告。影响会逐级变弱，部分影响耗尽时会转为入迷或恐惧。
+降到三份以下即可解除对应危机。到期仍有三份或更多，当事人死亡。两份时已有警告。影响会逐级变弱，部分影响耗尽时会转为入迷或恐惧。
 
 :::tip[哪里能拿安逸]
 去**林地 → 古井**找「回返的生机」。相关时节也可能提供安逸。已进入绝望时，右键观测祭坛可查看剩余时间，缺少安逸的选项仍会显示为灰色。
 :::
 
+普通教徒也可能因研读获得会衰变的影响。请**选中受影响的本人**。恐惧与入迷相抵能同时去掉两者各一份。缺少安逸时，艺术工作可用的教徒可以用 8 份布料[画出一份恐惧](../dreamwork/)。[查看全部 36 张卡与时限](../influences/)。
+
 ## 各区域奖励
 
 <Reference kind="pools" lang="zh" />
-
-[Cultist v0.9.7 发布记录](https://github.com/linyuye/RimWorld-Cultist/releases/tag/v0.9.7)
