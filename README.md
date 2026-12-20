@@ -31,9 +31,9 @@ Keep a separate save before updating. This update preserves existing society nam
 3. 在模组列表中将本 Mod 排序在 `Ideology` 之后启用即可。 / Place after `Ideology` in your mod load order.
 
 ## 作者的话 / Author's Note
-目前该 Mod 是我利用 **Gemini** 与 **ChatGPT** 工作一晚上 + 一白天做出来的，质量上难免难以保证尽善尽美。由于没有美术员工，本项目所有的美术素材均取自原游戏《密教模拟器》与 AIGC 生图工具，对于其余 Mod 的兼容也难以一一保证。本项目以 **MIT** 开源准则开源，欢迎大家游玩并提出 Bug，我会不时更新，同时也非常欢迎大家来 GitHub 提出新的 PR 与 Issue！
+目前该 Mod 是我利用 **Gemini** 与 **ChatGPT** 工作一晚上 + 一白天做出来的，质量上难免难以保证尽善尽美。由于没有美术员工，本项目所有的美术素材均取自原游戏《密教模拟器》与 AIGC 生图工具，对于其余 Mod 的兼容也难以一一保证。本 Mod 中由 linyuye 持有版权的代码和文档采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)，游戏素材、第三方材料和其他美术素材不在授权范围内。欢迎大家游玩并提出 Bug，我会不时更新，同时也非常欢迎大家来 GitHub 提出新的 PR 与 Issue！
 
-This mod was created in one night and one day with the help of **Gemini** and **ChatGPT**, so it is inevitably not perfect in every detail. Without a dedicated artist, all visual assets are sourced from the original *Cultist Simulator* and AIGC image tools, and compatibility with other mods cannot be fully guaranteed. The project is open-sourced under the **MIT License**—feel free to play, report bugs (I will keep updating it from time to time), and open Issues or PRs on GitHub!
+This mod was created in one night and one day with the help of **Gemini** and **ChatGPT**, so it is inevitably not perfect in every detail. Without a dedicated artist, all visual assets are sourced from the original *Cultist Simulator* and AIGC image tools, and compatibility with other mods cannot be fully guaranteed. Mod code and documentation copyrighted by linyuye are licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), excluding game assets, third-party materials, and other art assets. Feel free to play, report bugs (I will keep updating it from time to time), and open Issues or PRs on GitHub!
 
 ## 特别鸣谢 / Credits
 感谢 **Gemini** 与 **ChatGPT** 在策划、代码与资源制作过程中的共同协作。  
