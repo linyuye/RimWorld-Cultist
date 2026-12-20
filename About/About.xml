@@ -33,8 +33,8 @@ A RimWorld 1.7 (Ideology) expansion inspired by Cultist Simulator: nine Aspects,
 • 高阶门徒专属技能与随机词条、5 种总部圣所特质、长生者小胜 &amp; 使徒大胜结局
   Exalted disciple abilities &amp; random traits, 5 HQ sanctuary traits, Long Minor &amp; Apostle Major Victories.
 
-作者的话：本 Mod 是我借助 Gemini 与 ChatGPT 用一晚上加一白天制作出来的，难免存在不足；因没有专职美术，美术素材来自原游戏《密教模拟器》与 AIGC 生图工具，对其他 Mod 的兼容也难以一一保证。本项目按 MIT 协议开源，欢迎游玩并反馈 Bug，我会不时更新，也欢迎到 GitHub 提 Issue 与 PR！
-Author's Note: Built in a single night and day with Gemini and ChatGPT, so rough edges and mod-compatibility quirks may exist. Visual assets come from Cultist Simulator and AIGC tools. Open-sourced under the MIT License—feedback, bug reports, issues, and PRs on GitHub are warmly welcome!
+作者的话：本 Mod 是我借助 Gemini 与 ChatGPT 用一晚上加一白天制作出来的，难免存在不足；因没有专职美术，美术素材来自原游戏《密教模拟器》与 AIGC 生图工具，对其他 Mod 的兼容也难以一一保证。由 linyuye 持有版权的本 Mod 代码与文档采用 MIT + NO CLAUDE（MITNC-1.0）。游戏素材、第三方材料及其他美术素材不在此许可范围内。欢迎游玩并反馈 Bug，我会不时更新，也欢迎到 GitHub 提 Issue 与 PR！
+Author's Note: Built in a single night and day with Gemini and ChatGPT, so rough edges and mod-compatibility quirks may exist. Visual assets come from Cultist Simulator and AIGC tools. Mod code and documentation copyrighted by linyuye are licensed under MIT + NO CLAUDE (MITNC-1.0). Game assets, third-party materials, and other art assets are outside this license. Feedback, bug reports, issues, and PRs on GitHub are warmly welcome!
 
 GitHub: https://github.com/linyuye/RimWorld-Cultist</description>
 </ModMetaData>
